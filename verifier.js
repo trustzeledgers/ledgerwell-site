@@ -1188,7 +1188,13 @@
   async function runVerification() {
     const myRun = ++runSeq;
     const btn = $('verify-btn');
+    const panel = $('verify-results');
     if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    if (panel) panel.setAttribute('aria-busy', 'true');
+    const finish = (model) => {
+      if (myRun !== runSeq) return;
+      renderResults(model, myRun);
+    };
 
     try {
       const primaryText = $('receipt-input').value;
@@ -1208,7 +1214,7 @@
       }
 
       if (parseErr !== null) {
-        renderResults({
+        finish({
           badge: 'REFUSED',
           statusCode: 'INVALID-JSON',
           headline: 'Input is not valid JSON',
@@ -1310,7 +1316,7 @@
         if (doc.custody) details.push(['custody', doc.custody, false]);
 
         if (!sealOk) {
-          renderResults({
+          finish({
             badge: 'REFUSED',
             statusCode: 'SEAL-HASH-MISMATCH',
             headline: 'Seal SHA-256 mismatch — seal integrity REFUSED',
@@ -1321,7 +1327,7 @@
           return;
         }
 
-        renderResults({
+        finish({
           badge: 'VALID',
           statusCode: 'SEAL-HASH-VALID',
           headline: 'Seal commitment SHA-256 verified — pre-run commitment intact',
@@ -1636,7 +1642,7 @@
         }
       }
 
-      renderResults({
+      finish({
         badge,
         statusCode,
         headline,
@@ -1649,7 +1655,7 @@
         kind
       });
     } catch (err) {
-      renderResults({
+      finish({
         badge: 'REFUSED',
         statusCode: 'VERIFIER-ERROR',
         headline: 'Verification could not complete — fail closed',
@@ -1661,7 +1667,10 @@
         limitsNote: ''
       });
     } finally {
-      if (myRun === runSeq && btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+      if (myRun === runSeq) {
+        if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+        if (panel) panel.setAttribute('aria-busy', 'false');
+      }
     }
   }
 
@@ -1669,7 +1678,7 @@
     return isPlainObj(doc) && isPlainObj(doc.source_fit) && typeof doc.source_fit_sha256 === 'string';
   }
 
-  function renderResults(model) {
+  function renderResults(model, seq) {
     const banner = $('verdict-banner');
     const badge = $('verdict-badge');
     const codeEl = $('verdict-status-code');
@@ -1710,6 +1719,8 @@
 
     resultsPanel.dataset.badge = model.badge;
     resultsPanel.dataset.status = model.statusCode;
+    if (typeof seq === 'number') resultsPanel.dataset.runSeq = String(seq);
+    resultsPanel.setAttribute('aria-busy', 'false');
     if (model.kind) resultsPanel.dataset.kind = model.kind;
     else delete resultsPanel.dataset.kind;
   }

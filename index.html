@@ -37,6 +37,7 @@
         <li><a href="#proof">Proof</a></li>
         <li><a href="#verifier">Live Verifier</a></li>
         <li><a href="#pillars">Offerings</a></li>
+        <li><a href="#governance" title="Formalized Decision, Governance &amp; Compliance">G · C · D</a></li>
         <li><a href="#quickstart">Quickstart</a></li>
         <li><a href="#intake" class="nav-cta">Pilot Audit</a></li>
       </ul>
@@ -328,6 +329,259 @@
       </div>
     </section>
 
+    <!-- 4b. Formalized Decision, Governance & Compliance (Three Lines, One Rail) -->
+    <section class="section gcd-section" id="governance" aria-labelledby="gcd-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Formalized Decision · Governance · Compliance</span>
+          <h2 id="gcd-heading">Three Lines. One Formal Rail. Verified Offline.</h2>
+          <p>Decision, Governance, and Compliance are three product lines over one Lean 4.36 formal rail — not separate silos. Below is the exact build and publication status of each line today, what is proven versus what remains an operator premise, and a live offline verifier for Governance receipts.</p>
+        </div>
+
+        <div class="gcd-legend" aria-label="Status badge legend">
+          <span class="gcd-legend-item"><span class="pill pill-valid">Live &amp; Public</span> Installable on GitHub / Marketplaces today</span>
+          <span class="gcd-legend-item"><span class="pill pill-warn">Pre-release</span> Implemented and tested locally, not yet published</span>
+          <span class="gcd-legend-item"><span class="pill pill-gold">Pilot</span> Delivered over shared tools and licensed pilot scope</span>
+        </div>
+
+        <div class="gcd-lines-grid">
+          <!-- Line 1: Decision -->
+          <article class="gcd-line-card" id="line-decision">
+            <div class="gcd-line-top">
+              <span class="gcd-line-num">LINE 01 · DECISION</span>
+              <div class="gcd-badges">
+                <span class="pill pill-valid">Public modes live</span>
+                <span class="pill pill-warn">Exact-rational core: pilot</span>
+              </div>
+            </div>
+            <h3>Formalized Decision</h3>
+            <p class="gcd-line-desc">Turns scored evidence into an explicit disposition — <code>recommend</code>, <code>reject</code>, <code>abstain</code>, or <code>escalate</code> — under explicit threshold policies, with abstention and escalation always available.</p>
+            <h4 class="gcd-subhead">Where it stands today</h4>
+            <ul class="pillar-list gcd-list">
+              <li><strong>Live and public now:</strong> <code>ledgerwell-predict-mcp</code> ships <code>16</code> Free and <code>36</code> Certified modes (<code>certify_floor</code>, <code>certify_ceiling</code>, <code>certify_interval</code>, <code>certify_discrimination</code>, <code>preflight_gate</code>, <code>predict_verify_receipt</code>), plus the 13-tool <code>ledgerwell-mcp</code> guardrails.</li>
+              <li><strong>In pre-release Governance Core:</strong> exact-rational step and run-budget authority via <code>lwg_authorize_step</code> and <code>lwg_allocate_run_budget</code> (exact rational strings like <code>"1/20"</code> or <code>"0.05"</code>; JSON float numbers rejected to prevent drift).</li>
+              <li><strong>Lean anchors:</strong> <code>UniversalDecisionProblem.thresholdVerdict_accept_iff</code>, <code>HighRiskRunEvidence.missing_control_blocks_recommendation</code>, <code>recommendation_requires_approval</code>, and <code>abstain_always_authorized</code> (<code>DecisionMaking.lean</code>), plus <code>Compose.andGate_eq_ladderMin</code> and <code>Compose.green_iff</code>.</li>
+            </ul>
+            <div class="pillar-links">
+              <a href="https://github.com/trustzeledgers/ledgerwell-predict-mcp" target="_blank" rel="noopener noreferrer" class="inline-link">Predict MCP GitHub ↗</a>
+              <a href="https://github.com/trustzeledgers/ledgerwell-mcp" target="_blank" rel="noopener noreferrer" class="inline-link">13-Tool MCP GitHub ↗</a>
+              <a href="https://marketplace.visualstudio.com/items?itemName=trustzeledgers.ledgerwell-predict" target="_blank" rel="noopener noreferrer" class="inline-link">VS Marketplace ↗</a>
+              <button type="button" class="gcd-link-btn" data-gov-jump="decision">Verify Decision sample receipt ↓</button>
+            </div>
+          </article>
+
+          <!-- Line 2: Governance -->
+          <article class="gcd-line-card" id="line-governance">
+            <div class="gcd-line-top">
+              <span class="gcd-line-num">LINE 02 · GOVERNANCE</span>
+              <div class="gcd-badges">
+                <span class="pill pill-warn">Pre-release · 0.1.0-dev</span>
+                <span class="pill pill-valid">Offline verifier public (MIT)</span>
+              </div>
+            </div>
+            <h3>Governance</h3>
+            <p class="gcd-line-desc">Fail-closed execution governance for agents and human approval desks: step authorization, chain budgets, deployment gates, weakest-link safety cases, oversight capacity, and digest-only attested receipts.</p>
+            <h4 class="gcd-subhead">Where it stands today</h4>
+            <ul class="pillar-list gcd-list">
+              <li><strong>Status: local build, pre-release (<code>0.1.0-dev</code>).</strong> Not yet published to GitHub, VS Marketplace, or Open VSX. Directory is currently untracked locally and absent from the public repositories.</li>
+              <li><strong>8 MCP tools wired and tested locally:</strong> <code>lwg_authorize_step</code>, <code>lwg_allocate_run_budget</code>, <code>lwg_deploy_verdict</code>, <code>lwg_eval_certificate</code>, <code>lwg_safety_case</code>, <code>lwg_oversight_capacity</code>, <code>lwg_seal_receipt</code>, and public <code>lwg_verify_receipt</code>.</li>
+              <li><strong>Local verification green:</strong> 31 governed-execution checks and 45/45 scenario checks passed locally, including 8/8 tools exercised over stdio JSON-RPC.</li>
+              <li><strong>Proprietary boundary enforced:</strong> 7 tools fail closed with <code>LICENSE-REQUIRED</code> unless a licensed private core matching the pinned <code>coreSha256</code> is supplied. Only <code>lwg_verify_receipt</code> runs unlicensed. Kernel logic is never shipped to this page.</li>
+            </ul>
+            <div class="pillar-links">
+              <button type="button" class="gcd-link-btn" data-gov-jump="governance">Verify Governance sample receipt ↓</button>
+              <a href="#intake" class="inline-link" data-intake-preset="Governance Core Pilot">Request Governance Core pilot access</a>
+            </div>
+          </article>
+
+          <!-- Line 3: Compliance -->
+          <article class="gcd-line-card" id="line-compliance">
+            <div class="gcd-line-top">
+              <span class="gcd-line-num">LINE 03 · COMPLIANCE</span>
+              <div class="gcd-badges">
+                <span class="pill pill-gold">Pilot · shared-rail dossier</span>
+                <span class="pill">No standalone package yet</span>
+              </div>
+            </div>
+            <h3>Compliance</h3>
+            <p class="gcd-line-desc">Conformance and evaluation dossiers built from sized red-team evidence, weakest-link claim discipline, oversight-load checks, and receipts an auditor can check offline.</p>
+            <h4 class="gcd-subhead">Where it stands today</h4>
+            <ul class="pillar-list gcd-list">
+              <li><strong>Product boundary approved, package not yet standalone:</strong> there is no separate Compliance-only MCP server or Marketplace listing yet. Conformance dossiers are assembled over shared public and Governance tools.</li>
+              <li><strong>Public 13-tool rail today:</strong> <code>ledgerwell_carbon_audit</code> (carbon registry consistency and double-count screening) and <code>ledgerwell_privacy_attest</code> (commitment predicate attestations).</li>
+              <li><strong>In pre-release Governance Core (pilot):</strong> <code>lwg_eval_certificate</code> (zero-failure sizing and evaluation price — e.g. <code>A=1/4, B=1/10, τ=3/10</code> gives <code>w* = 5/4</code> and 60-run sizing at <code>ε=δ=1/20</code>), <code>lwg_safety_case</code> (13-rung evidence ladder), and <code>lwg_oversight_capacity</code>.</li>
+              <li><strong>Honest claim ceiling:</strong> a dossier claiming <code>established</code> (rank 11) while citing a retracted item (rank 0) is capped at rank 0 — <code>honest = false</code>.</li>
+            </ul>
+            <div class="pillar-links">
+              <button type="button" class="gcd-link-btn" data-gov-jump="compliance">Verify Compliance sample receipt ↓</button>
+              <a href="#intake" class="inline-link" data-intake-preset="Compliance Dossier Pilot">Scope a Compliance pilot</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Shared substrate, L1-L7, canonical unit, entitlement matrix, selective disclosure -->
+        <div class="gcd-two-col">
+          <article class="gcd-panel">
+            <h3 class="gcd-panel-title">Included with every line: L1–L7 Defence &amp; One Canonical Unit</h3>
+            <p class="gcd-panel-note">An attack on a certificate must pass <strong>every</strong> layer of the stack. There is no separate “Security” SKU — L1–L7 physical-cost conservation and the Assurance &amp; Evidence Package ship with every entitlement.</p>
+            <ul class="l7-list">
+              <li class="l7-item"><span class="l7-tag">L1</span><div><strong>Verification</strong> — the verdict must equal the proven rule applied to the certificate’s own numbers; a tampered verdict is rejected unconditionally at any budget.</div></li>
+              <li class="l7-item"><span class="l7-tag">L2</span><div><strong>Input binding</strong> — numbers are bound to their data by a digest; tampered inputs are rejected under the explicit digest-binding premise (<code>QCDPC.Disclosure.Binding</code>).</div></li>
+              <li class="l7-item"><span class="l7-tag">L3</span><div><strong>Ledger commitment</strong> — membership in the committed record (<code>QCDPC</code> opening soundness under the same binding premise).</div></li>
+              <li class="l7-item"><span class="l7-tag">L4</span><div><strong>Physical burn</strong> — dependency-chain depth cost <code>≥ min(c, g)·k</code> and depth renewal per layer (physical parameters <code>c</code>, <code>g</code> are measured).</div></li>
+              <li class="l7-item"><span class="l7-tag">L5</span><div><strong>Coherent gate</strong> — threshold boundary <code>p* = 1/√35</code> for coherent routes (<code>QCDPC.pStar_sq</code> proves <code>p*² = 1/35</code>); real-world threshold <code>p_th</code> is an operator measurement.</div></li>
+              <li class="l7-item"><span class="l7-tag">L6</span><div><strong>Secret-extraction floor</strong> — a simulatable, zero-conversion transcript lowers the floor of no function of the protected secret.</div></li>
+              <li class="l7-item"><span class="l7-tag">L7</span><div><strong>Burn binding</strong> — each certificate bound to its own burn: forging <code>m</code> certificates requires <code>m</code> distinct burns (no amortization, under the L2 digest-binding premise).</div></li>
+            </ul>
+            <p class="gcd-panel-note"><strong>One currency:</strong> every layer’s cost is mapped through <code>UnitSpec</code> into a shared canonical unit (<code>LayeredDefence.UnitCost.canonical</code>). <code>LayeredDefence.reexpress_canonical</code> and <code>LayeredDefence.stack_unit_invariant</code> prove that re-expressing layers in any compatible units leaves <code>stackCanonical</code> unchanged, and <code>security(p) = −ln p</code> is additive over <code>stackPass p = ∏ p</code> (<code>LayeredDefence.security_adds</code>).</p>
+          </article>
+
+          <article class="gcd-panel">
+            <h3 class="gcd-panel-title">Entitlement Matrix &amp; Selective Disclosure</h3>
+            <p class="gcd-panel-note">Combine lines freely. Every tier below already includes L1–L7 defence and the Assurance &amp; Evidence Package.</p>
+            <div class="ent-matrix" role="list" aria-label="Entitlement combinations">
+              <div class="ent-row ent-head" role="listitem"><span class="ent-tier">Entitlement tier</span><span class="ent-detail">What is included</span></div>
+              <div class="ent-row" role="listitem"><span class="ent-tier">Single line</span><span class="ent-detail">Decision <em>or</em> Governance <em>or</em> Compliance + L1–L7 + Assurance Package</span></div>
+              <div class="ent-row" role="listitem"><span class="ent-tier">Any pair</span><span class="ent-detail">Decision + Governance, Decision + Compliance, or Governance + Compliance + L1–L7 + Assurance Package</span></div>
+              <div class="ent-row" role="listitem"><span class="ent-tier">All-three bundle</span><span class="ent-detail">Decision + Governance + Compliance on one canonical unit + L1–L7 + Assurance Package</span></div>
+            </div>
+            <h4 class="gcd-subhead gcd-mt">Selective disclosure under a binding premise</h4>
+            <p class="gcd-panel-note">Public receipts expose a <code>PublicTranscript</code> of nine public fields (payload, signature, public key, registry entry, registry head, burn binding, security register, metadata, other public observables) while keeping <code>protectedInput = (applicationSecret, burnWitness)</code> private.</p>
+            <p class="gcd-panel-note">Inside a sealed decision payload, a verifier opens <strong>one chosen leaf</strong> (such as <code>decision</code> or <code>verdict</code>) and checks it against its SHA-256 digest, while every other leaf stays closed as a digest. Formal anchor: <code>AttestationPrivacy.public_only_output_simulatable</code> and <code>QCDPC.Disclosure.opening_iff_member</code>. This is selective disclosure under a digest-binding premise — not a blanket claim of absolute secrecy from arbitrary computation.</p>
+            <div class="pillar-links">
+              <a href="#intake" class="inline-link" data-intake-preset="GCD Full Bundle">Request a G · C · D bundle pilot</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Proven vs Operator premises -->
+        <div class="gcd-two-col gcd-boundary-grid">
+          <article class="gcd-panel gcd-proven">
+            <h3 class="gcd-panel-title"><span class="gcd-col-dot proven" aria-hidden="true"></span>Proven in Lean 4.36 (kernel-checked)</h3>
+            <ul class="pillar-list gcd-list">
+              <li><strong>Zero placeholders, standard axioms:</strong> <code>0 sorry</code> / <code>admit</code>; depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>; export groups cross-checked under <code>lake check --paranoid</code>.</li>
+              <li><strong>Stack blocking needs no independence premise:</strong> <code>LayeredDefence.blocked_if_any</code> and <code>LayeredDefence.stack_floor</code> — if any layer blocks, the stack blocks and its cost is bounded by layer floors; <code>LayeredDefence.pass_all_le_pass_one</code> bounds joint pass probability by any single layer’s.</li>
+              <li><strong>Unit invariance:</strong> <code>LayeredDefence.stack_unit_invariant</code> and <code>UnitSpec.convert_preserves_canonical_value</code> — compatible unit conversions never change a stack total.</li>
+              <li><strong>Union-bound run budgets (no independence needed):</strong> <code>AgenticSafety.run_risk_le</code> and <code>AISecurityAdvanced.chain_budget</code> — per-step budgets of <code>ε/k</code> keep total failure probability <code>≤ ε</code> relative to per-step calibration hypotheses.</li>
+              <li><strong>Decision &amp; release rules:</strong> <code>UniversalDecisionProblem.thresholdVerdict_accept_iff</code>, <code>HighRiskRunEvidence.missing_control_blocks_recommendation</code>, <code>AgenticSafety.unapproved_irreversible_never_executes</code>, <code>AgenticSafety.unknown_check_escalates</code>, <code>AISecurity.deployVerdict</code>, <code>AISecurity.deployVerdict_eq_R</code>.</li>
+              <li><strong>Evidence honesty &amp; sizing:</strong> <code>AIRiskSafety.safetyCase_honest_iff</code> (claim rank ≤ every evidence rank), <code>AIRiskSafety.retracted_caps</code> (rank 0), <code>AISecurityAdvanced.zero_failure_certificate</code> (<code>(1−ε)^n ≤ δ</code> when <code>ln(1/δ)/ε ≤ n</code>).</li>
+            </ul>
+          </article>
+          <article class="gcd-panel gcd-premises">
+            <h3 class="gcd-panel-title"><span class="gcd-col-dot warn" aria-hidden="true"></span>Operator premises &amp; not claimed</h3>
+            <ul class="pillar-list gcd-list">
+              <li><strong>Physical parameters are measured, not proved:</strong> error threshold <code>p_th</code>, exponents <code>β</code>, growth/burn rates <code>g</code>, <code>p₀</code>, and physical cost <code>c</code> are operator measurements, not kernel conclusions.</li>
+              <li><strong>Derated margins are assumptions:</strong> <code>p* = 1/√35 ≈ 0.16903</code> derated to <code>0.14003</code> uses an <strong>assumed</strong> <code>0.816</code> margin factor; buildable ceiling <code>R ≈ 51</code> at <code>p_th ≈ 0.14</code> and placeholder <code>α = 1</code> are model parameters, not physical measurements.</li>
+              <li><strong>Independence scope:</strong> stack blocking and floors need no independence, and union-bound budgets do not either — but interpreting <code>security(p) = −ln p</code> sums as joint failure-probability exponents <em>does</em> assume independent layers.</li>
+              <li><strong>Finite horizons &amp; open items:</strong> guarantees hold over a finite energy-bounded horizon <code>T_max</code> with renewal-by-<code>N</code>; a secure-schedule constant-margin claim is not formalized here.</li>
+              <li><strong>Offline receipts do not verify signatures:</strong> <code>lwg_verify_receipt</code> always returns <code>signatureVerified: false</code>. Asymmetric Ed25519 verification belongs to the production authority pipeline (Section 3 above).</li>
+              <li><strong>No legal or regulatory sign-off:</strong> receipts and dossiers are mathematical checks of stated inputs, not a legal opinion or regulatory approval.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Governance Receipt Offline Verifier -->
+        <article class="gcd-verifier card-glow" id="lwg-verifier" aria-labelledby="lwg-verifier-heading">
+          <div class="lwg-head">
+            <span class="section-kicker">MIT Reference Verifier Port · Web Crypto · Offline</span>
+            <h3 id="lwg-verifier-heading">Governance Receipt Offline Verifier</h3>
+            <p class="lwg-lead">A 1:1 JavaScript port of the public MIT <code>lwg_verifier.py</code> function <code>verify_receipt</code>, pinned to the public <code>trust_manifest.json</code> and computed with Web Crypto <code>SHA-256</code>. This card is separate from Section 3’s Ed25519 receipt pipeline: it checks manifest binding, canonical body digest, selective disclosure, and attestation format — and explicitly reports <code>signatureVerified: false</code>.</p>
+            <div class="lwg-meta-chips">
+              <span class="lwg-chip">Lean <strong>4.36.0</strong></span>
+              <span class="lwg-chip">Manifest pinned: <code>ddb5ed94…ad18f</code></span>
+              <span class="lwg-chip">Theorem: <code>AttestationPrivacy.public_only_output_simulatable</code></span>
+            </div>
+          </div>
+
+          <div class="presets-bar">
+            <div class="presets-label" id="lwg-presets-label">Sample Governance receipts (produced by real lwg_seal_receipt calls in local dev mode):</div>
+            <div class="presets-buttons" role="group" aria-labelledby="lwg-presets-label">
+              <button type="button" class="preset-btn lwg-preset-btn active" data-lwg-preset="decision" id="lwg-preset-decision" aria-pressed="true">
+                Decision — Step authorization
+                <span class="lwg-preset-sub">lwg_authorize_step → execute; opens only "decision"</span>
+              </button>
+              <button type="button" class="preset-btn lwg-preset-btn" data-lwg-preset="governance" id="lwg-preset-governance" aria-pressed="false">
+                Governance — Release gate
+                <span class="lwg-preset-sub">lwg_deploy_verdict → go; opens only "verdict"</span>
+              </button>
+              <button type="button" class="preset-btn lwg-preset-btn" data-lwg-preset="compliance" id="lwg-preset-compliance" aria-pressed="false">
+                Compliance — Dossier honesty
+                <span class="lwg-preset-sub">lwg_eval_certificate + lwg_safety_case; opens only "safety_case_honest"</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lwg-toolbar">
+            <div class="lwg-toolbar-actions">
+              <button type="button" class="btn btn-gold btn-small" id="lwg-verify-btn">Verify Receipt Offline</button>
+              <button type="button" class="btn btn-ghost btn-small" id="lwg-tamper-btn">Tamper Body Value</button>
+              <button type="button" class="btn btn-ghost btn-small" id="lwg-reset-btn">Reset Sample</button>
+            </div>
+            <div class="lwg-active-wrap">
+              <span class="lwg-active-caption">Loaded:</span>
+              <span class="lwg-active-label" id="lwg-active-label">Decision: Step Authorization (execute)</span>
+            </div>
+          </div>
+
+          <div class="lwg-editor-grid">
+            <div class="lwg-editor-pane">
+              <label class="editor-label" for="lwg-input">Input JSON — expected shape <code>{"receipt": …, "body": …}</code></label>
+              <textarea id="lwg-input" class="code-textarea lwg-textarea" rows="18" spellcheck="false" aria-describedby="lwg-input-hint"></textarea>
+              <div class="editor-foot" id="lwg-input-hint">
+                <span id="lwg-byte-counter">0 bytes</span>
+                <span>Paste your own sealed pair · Ctrl/Cmd + Enter to verify</span>
+              </div>
+              <details class="lwg-trace-details">
+                <summary>View originating tool outputs &amp; theorem bindings (not needed for hash checks)</summary>
+                <pre class="lwg-trace-pre" id="lwg-trace" tabindex="0"></pre>
+              </details>
+            </div>
+
+            <div class="lwg-results-pane">
+              <div id="lwg-results" class="lwg-results" aria-busy="true">
+                <div class="verdict-banner" id="lwg-verdict-banner">
+                  <div class="verdict-banner-top">
+                    <span class="verdict-badge" id="lwg-verdict-badge">…</span>
+                    <div class="verdict-titles">
+                      <div class="verdict-status-code" id="lwg-verdict-code">RUNNING</div>
+                      <div class="verdict-headline" id="lwg-verdict-headline">Computing Web Crypto digests locally…</div>
+                    </div>
+                  </div>
+                  <p class="verdict-summary" id="lwg-verdict-summary">All hashes are computed in your browser. Nothing is uploaded.</p>
+                </div>
+
+                <div class="check-card">
+                  <h4 class="check-card-title">lwg_verifier.py check breakdown</h4>
+                  <ul class="check-list" id="lwg-checks"></ul>
+                </div>
+
+                <div class="hash-section">
+                  <h4 class="sub-head">Digests &amp; disclosure root (Web Crypto SHA-256)</h4>
+                  <dl class="hash-list" id="lwg-hashes"></dl>
+                </div>
+
+                <div class="details-section">
+                  <h4 class="sub-head">Disclosure scope</h4>
+                  <dl class="detail-grid" id="lwg-details"></dl>
+                </div>
+
+                <p class="limits-note" id="lwg-limits-note">Offline <code>verify_receipt</code> always returns <code>signatureVerified: false</code>. It proves manifest, digest, and disclosure consistency — never that an Ed25519 authority signed the receipt.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lwg-disclosure-box">
+            <p><strong>Sample provenance (honest disclosure):</strong> the three bundled samples were produced by calling the real <code>lwg_seal_receipt</code> and public <code>lwg_verify_receipt</code> tools over stdio JSON-RPC against local <code>governance_mcp.py</code> in development mode (<code>LWG_DEV_MODE=1</code>). Their <code>attestation</code> tag is <code>HMAC-SHA256-dev-binding; production uses LedgerWell Ed25519 authority</code> — <strong>not</strong> a production Ed25519 signature. They return <code>verified: true</code> and <code>signatureVerified: false</code> from the reference verifier.</p>
+            <p><strong>Production signatures &amp; proprietary core:</strong> to verify production Ed25519 signatures from the public proof bundle, use the <a href="#verifier" class="inline-link">Live Receipt Verifier</a> above. Only the MIT reference verifier and public trust manifest are embedded on this page — never <code>lwg_private_core.py</code> or kernel methodology.</p>
+            <div class="lwg-pinned-hashes">
+              <span><strong>Manifest SHA-256:</strong> <code id="lwg-manifest-hash-full">ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f</code></span>
+              <span><strong>Manifest-pinned coreSha256:</strong> <code>b3da29444a7bf4b879802c8fc8a5526b27f5d97a8b4808ba01d8c0c6e9d81718</code> (hash pin only; core not shipped)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- 5. 1-Click IDE & Agent Quickstart Copy-Paste Tabs -->
     <section class="section quickstart-section" id="quickstart" aria-labelledby="quickstart-heading">
       <div class="container">
@@ -479,6 +733,10 @@ python3 verifier/verify_bundle.py</code></pre>
                 <option value="Carbon Registry">Carbon Registry</option>
                 <option value="Quant Risk Floor">Quant Risk Floor</option>
                 <option value="Enterprise API Key">Enterprise API Key</option>
+                <option value="Governance Core Pilot">Governance Core Pilot (pre-release)</option>
+                <option value="Decision Line Pilot">Formalized Decision Pilot</option>
+                <option value="Compliance Dossier Pilot">Compliance Conformance Dossier Pilot</option>
+                <option value="GCD Full Bundle">G · C · D Bundle (Decision + Governance + Compliance)</option>
               </select>
             </div>
             <div class="field field-full">

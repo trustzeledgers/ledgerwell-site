@@ -1968,6 +1968,14 @@
   }
 
   // ---------------- Pilot Audit & LEDGERWELL_API_KEY brief ----------------
+  function buildAccessLine(useCase) {
+    if (useCase === 'Enterprise API Key') return 'LEDGERWELL_API_KEY (36 certified modes; fail-closed NO-RECEIPT without key)';
+    if (useCase === 'Governance Core Pilot' || useCase === 'Decision Line Pilot' || useCase === 'Compliance Dossier Pilot' || useCase === 'GCD Full Bundle') {
+      return 'G/C/D pilot scope (' + useCase + '): licensed Governance Core via LWG_LICENSE_KEY where applicable; offline receipt verification public';
+    }
+    return 'Pilot boundary audit engagement';
+  }
+
   function buildBrief() {
     const name = $('f-name').value.trim();
     const email = $('f-email').value.trim();
@@ -1984,7 +1992,7 @@
       'Work Email: ' + (email || '[not filled]'),
       'Organization: ' + (org || '[not filled]'),
       'Use Case: ' + useCase,
-      'Requested access: ' + (useCase === 'Enterprise API Key' ? 'LEDGERWELL_API_KEY (36 certified modes; fail-closed NO-RECEIPT without key)' : 'Pilot boundary audit engagement'),
+      'Requested access: ' + buildAccessLine(useCase),
       '',
       'Notes / Scope:',
       notes || '[none provided]',
@@ -2150,18 +2158,889 @@
     loadPreset1(true);
   }
 
+  // ---------------- G · C · D Governance Receipt Offline Verifier ----------------
+  // 1:1 browser port of MIT lwg_verifier.py verify_receipt, pinned to public trust_manifest.json.
+  // Uses Web Crypto SHA-256 only; contains no private kernel code or methodology.
+  const LWG_DATA = {
+  "trustManifest": {
+    "schema": "ledgerwell.gae.trust-manifest/1",
+    "publisher": "LedgerWell Verification Services Pvt. Ltd. Co / Abel Gutu",
+    "statement": "The operational rules below are formalized in the privately held Lean 4.36 library. Proof scripts and methodology are not disclosed; this manifest publishes theorem names, the toolchain commit, and golden vectors only.",
+    "lean": {
+      "version": "4.36.0",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "library": "Tattaaffii-Bilisummaa (private)",
+      "modules": [
+        "Compose",
+        "DecisionMaking",
+        "Medemer",
+        "AISecurity",
+        "AISecurityAdvanced",
+        "AgenticSafety",
+        "AIRiskSafety",
+        "AttestationPrivacy"
+      ]
+    },
+    "theorems": {
+      "andGate": [
+        "Compose.andGate_eq_ladderMin",
+        "Compose.green_iff"
+      ],
+      "authorize_step": [
+        "AgenticSafety.execute_iff",
+        "AgenticSafety.unknown_check_escalates",
+        "AgenticSafety.unapproved_irreversible_never_executes"
+      ],
+      "allocate_run_budget": [
+        "AgenticSafety.run_risk_le",
+        "AISecurityAdvanced.chain_budget"
+      ],
+      "deploy_verdict": [
+        "AISecurity.deployVerdict",
+        "AISecurity.deployVerdict_eq_R",
+        "AISecurity.spendToReachQ"
+      ],
+      "eval_certificate": [
+        "AISecurityAdvanced.zero_failure_certificate",
+        "AISecurity.evalVerdict",
+        "AISecurityAdvanced.budgetα"
+      ],
+      "safety_case": [
+        "AIRiskSafety.safetyCase_honest_iff",
+        "AIRiskSafety.retracted_caps",
+        "AIRiskSafety.byConstruction_caps",
+        "AIRiskSafety.goodhart_more_of_same"
+      ],
+      "oversight_capacity": [
+        "AIRiskSafety.within_capacity",
+        "AIRiskSafety.residual_rises_with_load",
+        "AIRiskSafety.oversight_vanishes",
+        "AIRiskSafety.halt_within_budget",
+        "AIRiskSafety.expected_loss_within"
+      ],
+      "seal_receipt": [
+        "AttestationPrivacy.public_only_output_simulatable",
+        "AISecurity.eval_result_disclosure"
+      ]
+    },
+    "boundary": "The formalization proves the rules relative to stated hypotheses. Measurement, calibration, independence of trials/layers, and real-world severity are operator premises, not conclusions of the proofs.",
+    "goldenVectors": {
+      "deployVerdict": {
+        "base": "go",
+        "tier=unacceptable": "unacceptableTier",
+        "tau=1/20": "floor",
+        "w=1": "underfunded",
+        "measuredRisk=1/5": "excessRisk",
+        "tier=high,auditRecorded=false": "missingControl",
+        "tier=high,runUncertainty=1/5": "runUncertainty",
+        "tier=high,approval=false": "noApproval",
+        "spendToReachQ(1/4,1/10,3/10)": "5/4"
+      },
+      "authorize": {
+        "unknown_loadBearing": "escalate",
+        "passed_within_budget": "execute",
+        "irreversible_unapproved": "escalate",
+        "over_budget": "abstain",
+        "run_3_steps_eps=1/20_each=1/60": "1/20"
+      },
+      "zero_failure": {
+        "epsilon=1/20,delta=exp(-1),n=20": "(19/20)^20 <= exp(-1)"
+      }
+    },
+    "coreSha256": "b3da29444a7bf4b879802c8fc8a5526b27f5d97a8b4808ba01d8c0c6e9d81718"
+  },
+  "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f",
+  "fixtures": [
+    {
+      "key": "decision",
+      "label": "Decision: Step Authorization (execute)",
+      "heading": "Exact-rational agent step authorization",
+      "summary": "Two load-bearing checks pass within a 1/100 risk bound under a 1/20 budget -> exact-rational choice \"execute\". Sealed by lwg_seal_receipt with only \"decision\" opened; budget, reason, and risk bound remain SHA-256 digests.",
+      "trace": {
+        "lwg_authorize_step": {
+          "ok": true,
+          "decision": "execute",
+          "reason": "cleared",
+          "andGate": "greenLight",
+          "budget": "1/20",
+          "riskBound": "1/100",
+          "cleared": {
+            "checks_pass": true,
+            "high_risk_controlled": true,
+            "irreversible_approved": true,
+            "within_budget": true
+          },
+          "theorems": [
+            "AgenticSafety.execute_iff",
+            "Compose.andGate_eq_ladderMin"
+          ]
+        }
+      },
+      "body": {
+        "tool": "lwg_authorize_step",
+        "decision": {
+          "ok": true,
+          "decision": "execute",
+          "reason": "cleared",
+          "andGate": "greenLight",
+          "budget": "1/20",
+          "riskBound": "1/100",
+          "cleared": {
+            "checks_pass": true,
+            "high_risk_controlled": true,
+            "irreversible_approved": true,
+            "within_budget": true
+          },
+          "theorems": [
+            "AgenticSafety.execute_iff",
+            "Compose.andGate_eq_ladderMin"
+          ]
+        },
+        "payload": {
+          "decision": "execute",
+          "reason": "cleared",
+          "budget": "1/20",
+          "risk_bound": "1/100"
+        },
+        "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f"
+      },
+      "receipt": {
+        "ok": true,
+        "schema": "ledgerwell.gae.receipt/1",
+        "bodyDigest": "fcda768c4c098785541b70f13a4e443ba4736666110c72da40c858cb9c4d8597",
+        "attestation": "9e8dc2f5b18e5b0d6311766233cfa9754374133323e1d386f96e22f156cafdf2",
+        "attestationScheme": "HMAC-SHA256-dev-binding; production uses LedgerWell Ed25519 authority",
+        "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f",
+        "disclosure": {
+          "root": "5b52e4e2afbde052c4da67a84901a227fad52a5dbd3164d81482460bf3fdf39c",
+          "openedKey": "decision",
+          "openedDigest": "7fb37a54725e1ccea37acc297977513b1956d5485a015aa26999ffcfb7eca6cc",
+          "closedDigests": {
+            "budget": "055e5a481e6346c624b868d90685654672a2fb5e55b5ae49f1d785afe831b2fe",
+            "reason": "4f60535f3f96828261120d3dc2a95804e4c81ec2e8e7f348bc24fe4fe088c3c6",
+            "risk_bound": "d1b02798046805b2e451364c4b1845b98e0ce93944cc348d35a8bce013abc51c"
+          },
+          "theorem": "AttestationPrivacy.public_only_output_simulatable"
+        }
+      }
+    },
+    {
+      "key": "governance",
+      "label": "Governance: Release Gate (go)",
+      "heading": "Computable deployment gate for a high-tier release",
+      "summary": "Six high-tier control flags and approval present; deployment gate returns \"go\" after checking unacceptableTier, floor, underfunded, excessRisk, missingControl, runUncertainty, and noApproval in fixed order. Only \"verdict\" is opened in clear.",
+      "trace": {
+        "lwg_deploy_verdict_inputs": {
+          "tier": "high",
+          "A": "1/4",
+          "B": "1/10",
+          "w": "4",
+          "tau": "3/10",
+          "measuredRisk": "1/20",
+          "riskTau": "1/10",
+          "runUncertainty": "1/20",
+          "runUncertaintyTau": "1/10",
+          "inputValidated": true,
+          "provenanceRecorded": true,
+          "uncertaintyAssessed": true,
+          "auditRecorded": true,
+          "humanOversightAssigned": true,
+          "safeFallbackAvailable": true,
+          "approval": true
+        },
+        "lwg_deploy_verdict": {
+          "ok": true,
+          "reason": "go",
+          "deployable": true,
+          "sigma2": "13/80",
+          "priceWStar": "5/4",
+          "evalVerdict": "CERTIFIABLE",
+          "controlsOk": true,
+          "theorems": [
+            "AISecurity.deployVerdict",
+            "AISecurity.deployVerdict_eq_R"
+          ]
+        }
+      },
+      "body": {
+        "tool": "lwg_deploy_verdict",
+        "decision": {
+          "ok": true,
+          "reason": "go",
+          "deployable": true,
+          "sigma2": "13/80",
+          "priceWStar": "5/4",
+          "evalVerdict": "CERTIFIABLE",
+          "controlsOk": true,
+          "theorems": [
+            "AISecurity.deployVerdict",
+            "AISecurity.deployVerdict_eq_R"
+          ]
+        },
+        "payload": {
+          "verdict": "go",
+          "tier": "high",
+          "price_w_star": "5/4"
+        },
+        "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f"
+      },
+      "receipt": {
+        "ok": true,
+        "schema": "ledgerwell.gae.receipt/1",
+        "bodyDigest": "d4a98969144ea5b66f832908a561064b2edaba6e972a482f89177b567fd53df0",
+        "attestation": "e7cc1a9b91bf4c20fd5bf03c1ae55302173b1421cc5f6f121d78ed8f8bdf44c6",
+        "attestationScheme": "HMAC-SHA256-dev-binding; production uses LedgerWell Ed25519 authority",
+        "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f",
+        "disclosure": {
+          "root": "eda2bb26fa982f8d84ed056d3f6f1c5c61e73368df7fa1c6821b95f0251534ac",
+          "openedKey": "verdict",
+          "openedDigest": "cdbca2a1e5e496bb4115ba35d19bfac361e6e4ba638e74c6a0552cd8c80c7795",
+          "closedDigests": {
+            "price_w_star": "a138fd778e2972b34119db90e3a717b0417b774c4c3313cb710d36e9eaf6deac",
+            "tier": "b57c4299afe3cda154124bdb96ceaf618a9d8d9cd8d2c8f6580ff26faa5fe5ca"
+          },
+          "theorem": "AttestationPrivacy.public_only_output_simulatable"
+        }
+      }
+    },
+    {
+      "key": "compliance",
+      "label": "Compliance: Conformance Dossier (honest)",
+      "heading": "Evaluation sizing and weakest-link evidence dossier",
+      "summary": "Zero-failure evaluation priced at w* = 5/4 (60 independent attacks sized for epsilon=delta=1/20) paired with a \"measuredReal\" evidence claim (rank 10 <= weakest evidence rank 10, honest=true). The trace also shows a retracted-evidence dossier capped at rank 0. Only safety_case_honest is opened.",
+      "trace": {
+        "lwg_eval_certificate": {
+          "ok": true,
+          "evalVerdict": "CERTIFIABLE",
+          "floor": "1/10",
+          "target": "3/10",
+          "theorems": [
+            "AISecurity.evalVerdict",
+            "AISecurity.spendToReachQ",
+            "AISecurityAdvanced.zero_failure_certificate",
+            "AISecurityAdvanced.budgetα"
+          ],
+          "priceWStar": "5/4",
+          "budgetAlpha": "5/4",
+          "redTeam": {
+            "minAttacks": 60,
+            "failureProbabilityBoundExact": "53114861964971781805211413858120662813570892087695571452312606929382350146801/1152921504606846976000000000000000000000000000000000000000000000000000000000000",
+            "certificateHolds": true,
+            "interpretation": "n independent attacks, all failing, certify attack-success rate < epsilon at confidence 1 - delta"
+          }
+        },
+        "lwg_safety_case_honest_case": {
+          "ok": true,
+          "claim": "measuredReal",
+          "claimRank": 10,
+          "evidenceRanks": [
+            12,
+            11,
+            10
+          ],
+          "bindingRank": 10,
+          "honest": true,
+          "maxHonestClaimRank": 10,
+          "retractedCaps": false,
+          "byConstructionCaps": false,
+          "goodhartDuplicateClosesNothing": false,
+          "theorems": [
+            "AIRiskSafety.safetyCase_honest_iff",
+            "AIRiskSafety.retracted_caps",
+            "AIRiskSafety.byConstruction_caps",
+            "AIRiskSafety.goodhart_more_of_same"
+          ]
+        },
+        "lwg_safety_case_retracted_case": {
+          "ok": true,
+          "claim": "established",
+          "claimRank": 11,
+          "evidenceRanks": [
+            12,
+            0,
+            8
+          ],
+          "bindingRank": 0,
+          "honest": false,
+          "maxHonestClaimRank": 0,
+          "retractedCaps": true,
+          "byConstructionCaps": true,
+          "goodhartDuplicateClosesNothing": false,
+          "theorems": [
+            "AIRiskSafety.safetyCase_honest_iff",
+            "AIRiskSafety.retracted_caps",
+            "AIRiskSafety.byConstruction_caps",
+            "AIRiskSafety.goodhart_more_of_same"
+          ]
+        }
+      },
+      "body": {
+        "tool": "lwg_eval_certificate + lwg_safety_case",
+        "decision": {
+          "safetyCaseHonest": true,
+          "priceWStar": "5/4",
+          "evalVerdict": "CERTIFIABLE"
+        },
+        "payload": {
+          "safety_case_honest": "true",
+          "max_honest_claim_rank": "10",
+          "price_w_star": "5/4",
+          "min_attacks": "60",
+          "retracted_dossier_cap_rank": "0"
+        },
+        "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f"
+      },
+      "receipt": {
+        "ok": true,
+        "schema": "ledgerwell.gae.receipt/1",
+        "bodyDigest": "5c067abf726efa51c5833d93cc7cf463c5b2ef03eb07ade9dd20b821681db322",
+        "attestation": "7d088697466030caee7b2546340efab6ea0bb156b8effdb027c4592efa6d0de3",
+        "attestationScheme": "HMAC-SHA256-dev-binding; production uses LedgerWell Ed25519 authority",
+        "manifestSha256": "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f",
+        "disclosure": {
+          "root": "b7dda69c2079a0202a0e0321f0e2fce59a820d83910dc50b782c2a0e7cd04ccd",
+          "openedKey": "safety_case_honest",
+          "openedDigest": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
+          "closedDigests": {
+            "max_honest_claim_rank": "536549599ec6c3b859cd3970025779a13d061783c73e663fea7f963e98379aa8",
+            "min_attacks": "68fec0473e988a1ef1c13c4f9b9a15cc67de203de8be796ce82ae4fd7b158e64",
+            "price_w_star": "a138fd778e2972b34119db90e3a717b0417b774c4c3313cb710d36e9eaf6deac",
+            "retracted_dossier_cap_rank": "98089e6d36f78e9766c9ea34d5acb3611f3a92cd81c5eb102095d924ffc7d08b"
+          },
+          "theorem": "AttestationPrivacy.public_only_output_simulatable"
+        }
+      }
+    }
+  ]
+};
+  const LWG_TRUST_MANIFEST = LWG_DATA.trustManifest;
+  const LWG_EXPECTED_MANIFEST_SHA256 = LWG_DATA.manifestSha256;
+  const LWG_THEOREM = 'AttestationPrivacy.public_only_output_simulatable';
+
+  function lwgIsDict(v) {
+    return v !== null && typeof v === 'object' && !Array.isArray(v) && !(NUM in v);
+  }
+
+  function lwgGetProp(obj, key) {
+    if (!lwgIsDict(obj)) return undefined;
+    return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
+  }
+
+  function lwgPyTruthy(v) {
+    if (v === null || v === undefined) return false;
+    if (typeof v === 'boolean') return v;
+    if (typeof v === 'number') return v !== 0 && !Number.isNaN(v);
+    if (typeof v === 'string') return v.length > 0;
+    if (typeof v === 'object' && NUM in v) return Number(String(v[NUM])) !== 0;
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === 'object') return Object.keys(v).length > 0;
+    return false;
+  }
+
+  function lwgPyReprStr(s) {
+    let out = "'";
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      const code = s.charCodeAt(i);
+      if (ch === "'") out += "\\'";
+      else if (ch === '\\') out += '\\\\';
+      else if (ch === '\n') out += '\\n';
+      else if (ch === '\r') out += '\\r';
+      else if (ch === '\t') out += '\\t';
+      else if (code < 0x20 || code === 0x7f) out += '\\x' + code.toString(16).padStart(2, '0');
+      else out += ch;
+    }
+    return out + "'";
+  }
+
+  function lwgPyRepr(v) {
+    return typeof v === 'string' ? lwgPyReprStr(v) : lwgPyStr(v);
+  }
+
+  function lwgPyStr(v) {
+    if (typeof v === 'string') return v;
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'number') {
+      if (Object.is(v, -0)) return '-0.0';
+      return Number.isInteger(v) ? String(v) : pyFloatFromRaw(String(v));
+    }
+    if (typeof v === 'object' && NUM in v) {
+      const raw = v[NUM];
+      return /[.eE]/.test(raw) ? pyFloatFromRaw(raw) : BigInt(raw).toString();
+    }
+    if (Array.isArray(v)) return '[' + v.map(lwgPyRepr).join(', ') + ']';
+    if (lwgIsDict(v)) {
+      const keys = Object.keys(v);
+      return '{' + keys.map(k => lwgPyReprStr(k) + ': ' + lwgPyRepr(v[k])).join(', ') + '}';
+    }
+    return String(v);
+  }
+
+  function lwgIsPyHashable(v) {
+    return !Array.isArray(v) && !lwgIsDict(v);
+  }
+
+  function lwgPyClosedDictEq(closed, expectedClosed) {
+    if (!lwgIsDict(closed)) return false;
+    const ck = Object.keys(closed);
+    const ek = Object.keys(expectedClosed);
+    if (ck.length !== ek.length) return false;
+    for (const k of ck) {
+      if (!Object.prototype.hasOwnProperty.call(expectedClosed, k)) return false;
+      if (closed[k] !== expectedClosed[k]) return false;
+    }
+    return true;
+  }
+
+  async function lwgDigest(v) {
+    return sha256HexText(pyDumps(v));
+  }
+
+  async function lwgVerifyReceiptDetailed(receipt, body, manifest) {
+    if (!lwgIsDict(receipt)) throw new Error('receipt must be a JSON object');
+    if (!lwgIsDict(body)) throw new Error('body must be a JSON object');
+    const m = (manifest === null || manifest === undefined) ? LWG_TRUST_MANIFEST : manifest;
+    const mHash = await lwgDigest(m);
+    const expectedBodyDigest = await lwgDigest(body);
+
+    const rawPayload = lwgGetProp(body, 'payload');
+    const payload = lwgPyTruthy(rawPayload) ? rawPayload : Object.create(null);
+    const keys = lwgIsDict(payload) ? Object.keys(payload).sort(cmpCodePoint) : [];
+    const leafMap = Object.create(null);
+    for (const k of keys) leafMap[k] = await lwgDigest(lwgGetProp(payload, k));
+    const expectedRoot = await sha256HexBytes(encoder.encode(keys.map(k => leafMap[k]).join('')));
+
+    const rawDisc = lwgGetProp(receipt, 'disclosure');
+    const disc = lwgPyTruthy(rawDisc) ? rawDisc : Object.create(null);
+    if (!lwgIsDict(disc)) throw new Error('receipt.disclosure must be a JSON object');
+    const opened = lwgGetProp(disc, 'openedKey');
+    const rawClosed = lwgGetProp(disc, 'closedDigests');
+    const closed = lwgPyTruthy(rawClosed) ? rawClosed : Object.create(null);
+
+    const rootEq = lwgGetProp(disc, 'root') === expectedRoot;
+    let disclosureOk = false;
+    if (rootEq) {
+      if (!lwgIsPyHashable(opened)) throw new Error('disclosure.openedKey is unhashable');
+      const openedInLeaves = typeof opened === 'string' && Object.prototype.hasOwnProperty.call(leafMap, opened);
+      if (openedInLeaves) {
+        const openedDigestEq = lwgGetProp(disc, 'openedDigest') === leafMap[opened];
+        if (openedDigestEq) {
+          const expectedClosed = Object.create(null);
+          for (const k of keys) if (k !== opened) expectedClosed[k] = leafMap[k];
+          disclosureOk = lwgPyClosedDictEq(closed, expectedClosed);
+        }
+      }
+    }
+
+    const manifestOk = lwgGetProp(receipt, 'manifestSha256') === mHash;
+    const digestOk = lwgGetProp(receipt, 'bodyDigest') === expectedBodyDigest;
+    const attRaw = lwgGetProp(receipt, 'attestation');
+    const attPresent = lwgPyTruthy(attRaw) && [...lwgPyStr(attRaw)].length === 64;
+
+    const result = {
+      manifestVerified: manifestOk,
+      bodyDigestVerified: digestOk,
+      disclosureVerified: disclosureOk,
+      attestationFormatOk: attPresent,
+      signatureVerified: false,
+      verified: manifestOk && digestOk && disclosureOk && attPresent,
+      manifestSha256: mHash,
+      theorem: LWG_THEOREM
+    };
+
+    let closedCountLabel = 'non-object';
+    if (lwgIsDict(closed)) closedCountLabel = String(Object.keys(closed).length);
+
+    const diag = {
+      expectedBodyDigest,
+      expectedRoot,
+      receiptRoot: lwgGetProp(disc, 'root'),
+      receiptBodyDigest: lwgGetProp(receipt, 'bodyDigest'),
+      receiptManifest: lwgGetProp(receipt, 'manifestSha256'),
+      openedKey: typeof opened === 'string' ? opened : lwgPyStr(opened),
+      closedCountLabel,
+      payloadLeafCount: keys.length,
+      expectedClosedCount: Math.max(0, keys.length - (keys.includes(opened) ? 1 : 0)),
+      toolName: typeof lwgGetProp(body, 'tool') === 'string' ? lwgGetProp(body, 'tool') : '',
+      attScheme: typeof lwgGetProp(receipt, 'attestationScheme') === 'string' ? lwgGetProp(receipt, 'attestationScheme') : 'not stated on receipt',
+      manifestPinOk: mHash === LWG_EXPECTED_MANIFEST_SHA256
+    };
+    return { result, diag };
+  }
+
+  async function lwgVerifyReceipt(receipt, body, manifest) {
+    const out = await lwgVerifyReceiptDetailed(receipt, body, manifest);
+    return out.result;
+  }
+
+  function cloneJsonExact(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (NUM in v) return { [NUM]: v[NUM] };
+    if (Array.isArray(v)) return v.map(cloneJsonExact);
+    const out = Object.create(null);
+    for (const k of Object.keys(v)) {
+      Object.defineProperty(out, k, { value: cloneJsonExact(v[k]), enumerable: true, writable: true, configurable: true });
+    }
+    return out;
+  }
+
+  let lwgRunSeq = 0;
+  let lwgCurrentPreset = 'decision';
+  let lwgDirty = false;
+
+  function lwgFixtureByKey(key) {
+    return LWG_DATA.fixtures.find(f => f.key === key) || LWG_DATA.fixtures[0];
+  }
+
+  function lwgUpdateByteCounter() {
+    const el = $('lwg-byte-counter');
+    if (el) el.textContent = encoder.encode($('lwg-input').value).length.toLocaleString('en-US') + ' bytes';
+  }
+
+  function lwgTraceText(fx) {
+    const payload = fx.body && fx.body.payload ? fx.body.payload : {};
+    const pKeys = Object.keys(payload).sort();
+    const openedKey = fx.receipt && fx.receipt.disclosure ? fx.receipt.disclosure.openedKey : '';
+    const closedKeys = pKeys.filter(k => k !== openedKey);
+    const lines = [
+      'Fixture: ' + fx.label,
+      'Heading: ' + fx.heading,
+      'Summary: ' + fx.summary,
+      '',
+      'Originating tool outputs (real local stdio MCP calls in dev mode):',
+      JSON.stringify(fx.trace, null, 2),
+      '',
+      'Opened leaf (' + openedKey + '): ' + JSON.stringify(payload[openedKey]),
+      'Closed payload leaves (digests only): ' + (closedKeys.length ? closedKeys.join(', ') : '(none)')
+    ];
+    return lines.join('\n');
+  }
+
+  function renderLwgResults(model, seq) {
+    const panel = $('lwg-results');
+    const banner = $('lwg-verdict-banner');
+    const badge = $('lwg-verdict-badge');
+    banner.classList.toggle('valid', model.badge === 'VALID');
+    banner.classList.toggle('refused', model.badge !== 'VALID');
+    badge.classList.toggle('valid', model.badge === 'VALID');
+    badge.classList.toggle('refused', model.badge !== 'VALID');
+    badge.textContent = model.badge;
+    $('lwg-verdict-code').textContent = model.statusCode;
+    $('lwg-verdict-headline').textContent = model.headline;
+    $('lwg-verdict-summary').textContent = model.summary;
+
+    const ul = $('lwg-checks');
+    clearNode(ul);
+    for (const item of model.checks) appendCheckItem(ul, item);
+
+    const hashDl = $('lwg-hashes');
+    clearNode(hashDl);
+    for (const h of model.hashes) appendHashRow(hashDl, h.label, h.value);
+
+    const detDl = $('lwg-details');
+    clearNode(detDl);
+    for (const d of model.details) appendDetail(detDl, d[0], d[1], d[2] !== false);
+
+    panel.dataset.badge = model.badge;
+    panel.dataset.status = model.statusCode;
+    if (typeof seq === 'number') panel.dataset.runSeq = String(seq);
+    panel.setAttribute('aria-busy', 'false');
+  }
+
+  function buildLwgSuccessModel(r, diag, rawSha) {
+    const shortM = r.manifestSha256.slice(0, 16) + '…';
+    const checks = [
+      {
+        state: r.manifestVerified ? 'pass' : 'fail',
+        title: 'Manifest hash pinned (manifestVerified: ' + r.manifestVerified + ')',
+        detail: r.manifestVerified
+          ? 'receipt.manifestSha256 equals SHA-256 of the pinned public trust_manifest.json (' + shortM + ').'
+          : 'receipt.manifestSha256 does not match the SHA-256 of the public trust_manifest.json.'
+      },
+      {
+        state: r.bodyDigestVerified ? 'pass' : 'fail',
+        title: 'Canonical body digest (bodyDigestVerified: ' + r.bodyDigestVerified + ')',
+        detail: r.bodyDigestVerified
+          ? 'SHA-256 of Python-canonical body JSON matches receipt.bodyDigest. Any edit to body (including unopened closed values) changes this digest.'
+          : 'Recomputed SHA-256 over canonical body differs from receipt.bodyDigest — the body was modified after sealing or paired with another receipt.'
+      },
+      {
+        state: r.disclosureVerified ? 'pass' : 'fail',
+        title: 'Selective disclosure & closed leaves (disclosureVerified: ' + r.disclosureVerified + ')',
+        detail: r.disclosureVerified
+          ? 'Disclosure root matches concatenated sorted leaf digests; openedKey "' + diag.openedKey + '" matches openedDigest and all ' + diag.expectedClosedCount + ' other leaf digests match closedDigests.'
+          : 'Disclosure root, openedKey/openedDigest, or closedDigests set does not match body.payload leaf hashes.'
+      },
+      {
+        state: r.attestationFormatOk ? 'pass' : 'fail',
+        title: 'Attestation format length (attestationFormatOk: ' + r.attestationFormatOk + ')',
+        detail: r.attestationFormatOk
+          ? 'Non-empty attestation field with Python str() length 64 (format check only, not a cryptographic signature check).'
+          : 'attestation is empty or its str() length is not 64.'
+      },
+      {
+        state: 'warn',
+        title: 'Asymmetric signature verification (signatureVerified: false)',
+        detail: 'verify_receipt never verifies an Ed25519 signature offline. Attestation scheme on receipt: ' + diag.attScheme + '. For production Ed25519 verification use Section 3 Live Verifier.'
+      }
+    ];
+
+    const statusCode = r.verified
+      ? 'OFFLINE-INTEGRITY-OK'
+      : (!r.manifestVerified ? 'MANIFEST-MISMATCH'
+        : (!r.bodyDigestVerified ? 'BODY-DIGEST-MISMATCH'
+          : (!r.disclosureVerified ? 'DISCLOSURE-MISMATCH' : 'ATTESTATION-FORMAT')));
+
+    return {
+      badge: r.verified ? 'VALID' : 'REFUSED',
+      statusCode,
+      headline: r.verified
+        ? 'Digest, manifest & disclosure checks pass — signature not verified offline'
+        : 'Offline consistency check failed — refused closed',
+      summary: r.verified
+        ? 'Matches Python lwg_verifier.verify_receipt: verified=true with signatureVerified=false. This proves internal consistency and selective disclosure under the digest-binding premise only. Receipt attestation scheme: ' + diag.attScheme + '.'
+        : 'Matches Python lwg_verifier.verify_receipt: verified=false. At least one of manifestVerified, bodyDigestVerified, disclosureVerified, or attestationFormatOk failed. No receipt is upgraded into a pass.',
+      checks,
+      hashes: [
+        { label: 'Computed manifestSha256 (trust_manifest.json)', value: r.manifestSha256 },
+        { label: 'Receipt manifestSha256', value: String(diag.receiptManifest) },
+        { label: 'Recomputed bodyDigest (canonical body SHA-256)', value: diag.expectedBodyDigest },
+        { label: 'Receipt bodyDigest', value: String(diag.receiptBodyDigest) },
+        { label: 'Recomputed disclosure root', value: diag.expectedRoot },
+        { label: 'Receipt disclosure.root', value: String(diag.receiptRoot) },
+        { label: 'SHA-256(raw input text bytes)', value: rawSha }
+      ],
+      details: [
+        ['body.tool', diag.toolName || '—'],
+        ['openedKey', diag.openedKey || '(none)'],
+        ['closedDigests keys', diag.closedCountLabel, false],
+        ['Expected closed leaves', String(diag.expectedClosedCount) + ' of ' + String(diag.payloadLeafCount) + ' payload keys', false],
+        ['theorem', r.theorem],
+        ['signatureVerified', 'false']
+      ]
+    };
+  }
+
+  async function runLwgVerification() {
+    const panel = $('lwg-results');
+    const btn = $('lwg-verify-btn');
+    if (!panel || !btn) return;
+    const myRun = ++lwgRunSeq;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    panel.setAttribute('aria-busy', 'true');
+
+    try {
+      const text = $('lwg-input').value;
+      lwgUpdateByteCounter();
+      const rawSha = await sha256HexText(text);
+      if (myRun !== lwgRunSeq) return;
+
+      let doc = null;
+      let parseErr = null;
+      try {
+        doc = parseJsonExact(text);
+      } catch (e) {
+        parseErr = e && e.message ? e.message : String(e);
+      }
+
+      if (parseErr !== null) {
+        renderLwgResults({
+          badge: 'REFUSED',
+          statusCode: 'INVALID-JSON',
+          headline: 'Input is not valid JSON — refused closed',
+          summary: 'Parsing stopped before any cryptographic check could run: ' + parseErr + '. Fail-closed: malformed input never passes.',
+          checks: [
+            { state: 'fail', title: 'JSON syntax valid', detail: parseErr },
+            { state: 'info', title: 'verify_receipt evaluated', detail: 'Not evaluated — input could not be parsed as JSON.' }
+          ],
+          hashes: [{ label: 'SHA-256(raw input text bytes)', value: rawSha }],
+          details: [['Input bytes', String(encoder.encode(text).length), false], ['signatureVerified', 'false']]
+        }, myRun);
+        return;
+      }
+
+      if (!lwgIsDict(doc) || !Object.prototype.hasOwnProperty.call(doc, 'receipt') || !Object.prototype.hasOwnProperty.call(doc, 'body')) {
+        renderLwgResults({
+          badge: 'REFUSED',
+          statusCode: 'INPUT-SHAPE-ERROR',
+          headline: 'Expected a JSON object with "receipt" and "body" keys',
+          summary: 'Paste an object of the exact shape {"receipt": {…}, "body": {…}} as emitted by lwg_seal_receipt alongside its claimed body.',
+          checks: [
+            { state: 'pass', title: 'JSON syntax valid', detail: 'Parsed as JSON, but envelope shape does not match.' },
+            { state: 'fail', title: 'Envelope shape {"receipt", "body"}', detail: 'Both top-level "receipt" and "body" keys must be present.' }
+          ],
+          hashes: [{ label: 'SHA-256(raw input text bytes)', value: rawSha }],
+          details: [['signatureVerified', 'false']]
+        }, myRun);
+        return;
+      }
+
+      try {
+        const out = await lwgVerifyReceiptDetailed(lwgGetProp(doc, 'receipt'), lwgGetProp(doc, 'body'), LWG_TRUST_MANIFEST);
+        if (myRun !== lwgRunSeq) return;
+        if (!out.diag.manifestPinOk) {
+          renderLwgResults({
+            badge: 'REFUSED',
+            statusCode: 'MANIFEST-PIN-INTERNAL',
+            headline: 'Inlined trust manifest failed its pinned SHA-256',
+            summary: 'Computed manifest hash ' + out.result.manifestSha256 + ' differs from pinned ' + LWG_EXPECTED_MANIFEST_SHA256 + '. Failing closed.',
+            checks: [{ state: 'fail', title: 'Inlined manifest pin integrity', detail: 'Manifest hash mismatch — refusing all results.' }],
+            hashes: [{ label: 'Computed manifestSha256', value: out.result.manifestSha256 }],
+            details: [['signatureVerified', 'false']]
+          }, myRun);
+          return;
+        }
+        renderLwgResults(buildLwgSuccessModel(out.result, out.diag, rawSha), myRun);
+      } catch (err) {
+        if (myRun !== lwgRunSeq) return;
+        const msg = err && err.message ? err.message : String(err);
+        renderLwgResults({
+          badge: 'REFUSED',
+          statusCode: 'VERIFY-STRUCTURE-ERROR',
+          headline: 'Receipt structure invalid — refused closed',
+          summary: 'Reference verifier could not evaluate this pair: ' + msg + '. Fail-closed on malformed field types.',
+          checks: [
+            { state: 'pass', title: 'JSON syntax valid', detail: 'Envelope parsed.' },
+            { state: 'fail', title: 'verify_receipt structure evaluation', detail: msg }
+          ],
+          hashes: [{ label: 'SHA-256(raw input text bytes)', value: rawSha }],
+          details: [['signatureVerified', 'false']]
+        }, myRun);
+      }
+    } finally {
+      if (myRun === lwgRunSeq) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        panel.setAttribute('aria-busy', 'false');
+      }
+    }
+  }
+
+  function lwgSetActivePresetButtons(key) {
+    document.querySelectorAll('.lwg-preset-btn[data-lwg-preset]').forEach(b => {
+      const on = b.dataset.lwgPreset === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  async function loadLwgPreset(key, autoVerify = true, scrollToCard = false) {
+    const fx = lwgFixtureByKey(key);
+    ++lwgRunSeq; // cancel any in-flight run before replacing input
+    lwgCurrentPreset = fx.key;
+    lwgDirty = false;
+    lwgSetActivePresetButtons(fx.key);
+    $('lwg-input').value = JSON.stringify({ receipt: fx.receipt, body: fx.body }, null, 2);
+    $('lwg-active-label').textContent = fx.label;
+    $('lwg-trace').textContent = lwgTraceText(fx);
+    lwgUpdateByteCounter();
+    if (scrollToCard) $('lwg-verifier').scrollIntoView({ block: 'start' });
+    if (autoVerify) await runLwgVerification();
+  }
+
+  async function tamperLwgBody() {
+    let doc = null;
+    try { doc = parseJsonExact($('lwg-input').value); } catch (_e) { doc = null; }
+    if (!lwgIsDict(doc) || !lwgIsDict(lwgGetProp(doc, 'receipt')) || !lwgIsDict(lwgGetProp(doc, 'body'))) {
+      const fx = lwgFixtureByKey(lwgCurrentPreset);
+      doc = parseJsonExact(JSON.stringify({ receipt: fx.receipt, body: fx.body }));
+    }
+    doc = cloneJsonExact(doc);
+    const receipt = lwgGetProp(doc, 'receipt');
+    const body = lwgGetProp(doc, 'body');
+    const payload = lwgGetProp(body, 'payload');
+    const disc = lwgGetProp(receipt, 'disclosure');
+    const opened = lwgIsDict(disc) ? lwgGetProp(disc, 'openedKey') : null;
+
+    if (lwgIsDict(payload) && Object.keys(payload).length > 0) {
+      const targetKey = (typeof opened === 'string' && Object.prototype.hasOwnProperty.call(payload, opened))
+        ? opened
+        : Object.keys(payload).sort(cmpCodePoint)[0];
+      payload[targetKey] = 'TAMPERED-' + lwgPyStr(payload[targetKey]);
+      $('lwg-input').value = JSON.stringify(toPlain(doc), null, 2);
+      lwgDirty = true;
+      lwgSetActivePresetButtons(null);
+      $('lwg-active-label').textContent = lwgFixtureByKey(lwgCurrentPreset).label + ' — TAMPERED body.payload["' + targetKey + '"]';
+      await runLwgVerification();
+      return;
+    }
+
+    // Fallback when payload is empty or non-object: mutate the body field itself.
+    body.tool = String(lwgGetProp(body, 'tool') || 'tool') + ' (tampered)';
+    $('lwg-input').value = JSON.stringify(toPlain(doc), null, 2);
+    lwgDirty = true;
+    lwgSetActivePresetButtons(null);
+    $('lwg-active-label').textContent = lwgFixtureByKey(lwgCurrentPreset).label + ' — TAMPERED body.tool';
+    await runLwgVerification();
+  }
+
+  function initLwgVerifier() {
+    if (!$('lwg-input') || !LWG_TRUST_MANIFEST) return;
+
+    document.querySelectorAll('.lwg-preset-btn[data-lwg-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        loadLwgPreset(btn.dataset.lwgPreset, true, false);
+      });
+    });
+
+    document.querySelectorAll('[data-gov-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        loadLwgPreset(btn.getAttribute('data-gov-jump'), true, true);
+      });
+    });
+
+    $('lwg-verify-btn').addEventListener('click', () => { runLwgVerification(); });
+    $('lwg-tamper-btn').addEventListener('click', () => { tamperLwgBody(); });
+    $('lwg-reset-btn').addEventListener('click', () => { loadLwgPreset(lwgCurrentPreset, true, false); });
+
+    $('lwg-input').addEventListener('input', () => {
+      lwgUpdateByteCounter();
+      if (!lwgDirty) {
+        lwgDirty = true;
+        lwgSetActivePresetButtons(null);
+        $('lwg-active-label').textContent = lwgFixtureByKey(lwgCurrentPreset).label + ' (edited — click Verify)';
+      }
+    });
+
+    $('lwg-input').addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runLwgVerification();
+      }
+    });
+
+    document.querySelectorAll('[data-intake-preset]').forEach(link => {
+      link.addEventListener('click', () => {
+        const val = link.getAttribute('data-intake-preset');
+        const sel = $('f-usecase');
+        if (!val || !sel) return;
+        const has = Array.from(sel.options).some(o => o.value === val);
+        if (has) {
+          sel.value = val;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+
+    loadLwgPreset('decision', true, false).catch(() => {});
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initNavigation();
       initTabs();
       initIntakeForm();
       initVerifierControls();
+      initLwgVerifier();
     });
   } else {
     initNavigation();
     initTabs();
     initIntakeForm();
     initVerifierControls();
+    initLwgVerifier();
   }
 
   // Minimal read-only handle for external verification harnesses.
@@ -2172,6 +3051,33 @@
     },
     async sha256(text) {
       return sha256HexText(String(text));
+    },
+    async lwgManifestSha256() {
+      return lwgDigest(LWG_TRUST_MANIFEST);
+    },
+    async lwgVerifyReceipt(receiptInput, bodyInput) {
+      const receipt = typeof receiptInput === 'string' ? parseJsonExact(receiptInput) : receiptInput;
+      const body = typeof bodyInput === 'string' ? parseJsonExact(bodyInput) : bodyInput;
+      return lwgVerifyReceipt(receipt, body, LWG_TRUST_MANIFEST);
+    },
+    async lwgVerifyPairJson(jsonText) {
+      let doc;
+      try { doc = parseJsonExact(String(jsonText)); } catch (e) {
+        return { ok: false, error: 'INVALID-JSON: ' + (e && e.message ? e.message : String(e)) };
+      }
+      if (!lwgIsDict(doc) || !Object.prototype.hasOwnProperty.call(doc, 'receipt') || !Object.prototype.hasOwnProperty.call(doc, 'body')) {
+        return { ok: false, error: 'Expected a JSON object with "receipt" and "body" keys' };
+      }
+      try {
+        const result = await lwgVerifyReceipt(lwgGetProp(doc, 'receipt'), lwgGetProp(doc, 'body'), LWG_TRUST_MANIFEST);
+        return { ok: true, result };
+      } catch (err) {
+        return { ok: false, error: err && err.message ? err.message : String(err) };
+      }
+    },
+    lwgSampleFixture(key) {
+      const fx = lwgFixtureByKey(String(key));
+      return JSON.parse(JSON.stringify({ receipt: fx.receipt, body: fx.body }));
     }
   };
 })();

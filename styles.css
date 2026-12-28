@@ -144,6 +144,7 @@ button { cursor: pointer; }
 }
 
 .brand-mark { flex: 0 0 auto; display: inline-flex; }
+.brand-logo { width: 40px; height: 40px; border-radius: 9px; display: block; object-fit: cover; border: 1px solid rgba(212, 175, 55, 0.38); background: #0C1C2F; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .brand-company {
@@ -944,6 +945,8 @@ button { cursor: pointer; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-deep); border-top: 1px solid var(--border-gold); padding: 38px 0 26px; }
 .footer-inner { display: flex; flex-direction: column; gap: 22px; }
+.footer-brand-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.footer-logo { width: 32px; height: 32px; border-radius: 7px; display: block; object-fit: cover; border: 1px solid rgba(212, 175, 55, 0.32); background: #0C1C2F; }
 .footer-brand strong { color: var(--offwhite); }
 .footer-brand p { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; max-width: 48ch; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.86rem; color: var(--muted); }

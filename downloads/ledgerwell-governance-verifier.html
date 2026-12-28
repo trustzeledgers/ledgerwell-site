@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Governance Receipt Offline Verifier — Ledgerwell Verification Services PLC</title>
+<style>
+:root {
+  --bg: #0B1526;
+  --panel: #111E36;
+  --gold: #D4AF37;
+  --text: #F4F6F9;
+  --muted: #94A3B8;
+  --pass: #34D399;
+  --fail: #F87171;
+  --line: rgba(148, 163, 184, 0.2);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+code, pre, .mono {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+a { color: var(--gold); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+.topbar {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; flex-direction: row; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 38px; height: 38px; flex: 0 0 38px; border-radius: 9px;
+  background: var(--gold); color: var(--bg); font-weight: 800;
+  display: flex; align-items: center; justify-content: center; font-size: 15px; letter-spacing: -0.5px;
+}
+.brand-name { font-weight: 700; font-size: 1rem; letter-spacing: 0.01em; }
+.brand-sub { color: var(--muted); font-size: 0.82rem; }
+.env-chip {
+  border: 1px solid rgba(212, 175, 55, 0.45); color: var(--gold);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600;
+  background: rgba(212, 175, 55, 0.08); white-space: nowrap;
+}
+.hero { padding: 28px 0 18px; }
+.kicker { color: var(--gold); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.12em; font-weight: 700; margin: 0 0 8px; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.35rem); line-height: 1.2; margin: 0 0 12px; color: var(--text); }
+.lead { color: var(--muted); max-width: 920px; margin: 0; font-size: 1rem; }
+.honesty-banner {
+  margin: 18px 0 22px; padding: 16px 18px; border-radius: 12px;
+  background: rgba(212, 175, 55, 0.09); border: 1px solid rgba(212, 175, 55, 0.5);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.honesty-banner strong { color: var(--gold); }
+.honesty-banner p { margin: 0; font-size: 0.94rem; color: var(--text); }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px; margin-bottom: 22px; min-width: 0;
+}
+.card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.card-sub { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+.toolbar {
+  display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: center;
+  justify-content: space-between; margin-bottom: 14px;
+}
+.preset-group { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.btn {
+  appearance: none; border: 1px solid var(--line); background: rgba(11, 21, 38, 0.65);
+  color: var(--text); border-radius: 9px; padding: 10px 15px; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  font-family: inherit; line-height: 1.3;
+}
+.btn:hover { border-color: var(--gold); }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.preset-btn.is-active { border-color: var(--gold); background: rgba(212, 175, 55, 0.16); color: var(--gold); }
+.btn-primary { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 700; }
+.btn-primary:hover { background: var(--gold); }
+.btn-warn { border-color: rgba(248, 113, 113, 0.55); color: var(--fail); }
+.action-group { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.active-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 16px; font-size: 0.92rem; color: var(--muted); }
+.active-row strong { color: var(--text); }
+.input-grid { display: flex; flex-direction: row; flex-wrap: wrap; gap: 18px; }
+.input-col { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; }
+.input-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.input-head label { font-weight: 700; font-size: 0.92rem; }
+.byte-count { color: var(--muted); font-size: 0.8rem; }
+textarea {
+  width: 100%; min-height: 340px; resize: vertical; background: #0B1526; color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+  font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.82rem; line-height: 1.5;
+}
+textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.hint { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
+.verdict-bar {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 10px; background: rgba(11, 21, 38, 0.7);
+  border: 1px solid var(--line); margin-bottom: 14px;
+}
+.verdict-badge {
+  display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 800;
+  font-size: 0.9rem; letter-spacing: 0.06em;
+}
+.verdict-badge.is-valid { background: rgba(52, 211, 153, 0.15); color: var(--pass); border: 1px solid rgba(52, 211, 153, 0.55); }
+.verdict-badge.is-refused { background: rgba(248, 113, 113, 0.15); color: var(--fail); border: 1px solid rgba(248, 113, 113, 0.55); }
+.verdict-code { font-weight: 700; font-size: 0.92rem; color: var(--gold); }
+#verdict-summary { flex: 1 1 100%; margin: 0; color: var(--text); font-size: 0.94rem; }
+.check-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; }
+.check-item {
+  display: flex; flex-direction: row; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; background: rgba(11, 21, 38, 0.55);
+  border: 1px solid var(--line); min-width: 0;
+}
+.check-mark {
+  flex: 0 0 auto; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+  padding: 3px 8px; border-radius: 6px; margin-top: 2px;
+}
+.check-pass .check-mark { color: var(--pass); background: rgba(52, 211, 153, 0.12); }
+.check-warn .check-mark { color: var(--gold); background: rgba(212, 175, 55, 0.14); }
+.check-fail .check-mark { color: var(--fail); background: rgba(248, 113, 113, 0.14); }
+.check-body { min-width: 0; flex: 1 1 auto; }
+.check-body strong { display: block; font-size: 0.92rem; margin-bottom: 3px; overflow-wrap: anywhere; }
+.check-body p { margin: 0; color: var(--muted); font-size: 0.84rem; overflow-wrap: anywhere; }
+.meta-grid { display: flex; flex-direction: row; flex-wrap: wrap; gap: 18px; }
+.meta-col { flex: 1 1 340px; min-width: 0; }
+.meta-col h3 { margin: 0 0 10px; font-size: 0.96rem; color: var(--gold); }
+pre {
+  margin: 0; padding: 14px; background: #0B1526; border: 1px solid var(--line);
+  border-radius: 10px; font-size: 0.8rem; line-height: 1.5; overflow-x: auto; max-width: 100%;
+  white-space: pre; color: var(--text);
+}
+.trace-list { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.trace-list dt { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.trace-list dd { margin: 2px 0 0; font-size: 0.8rem; overflow-wrap: anywhere; word-break: break-all; font-family: "Cascadia Mono", Consolas, monospace; }
+.facts-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fact-chip {
+  border: 1px solid var(--line); background: rgba(11, 21, 38, 0.6); border-radius: 8px;
+  padding: 7px 11px; font-size: 0.8rem; color: var(--text);
+  max-width: 100%; min-width: 0; overflow-wrap: anywhere;
+}
+.fact-chip code { overflow-wrap: anywhere; word-break: break-all; }
+.pin-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; }
+.pin-ok { background: rgba(52, 211, 153, 0.15); color: var(--pass); border: 1px solid rgba(52, 211, 153, 0.5); }
+.pin-bad { background: rgba(248, 113, 113, 0.15); color: var(--fail); border: 1px solid rgba(248, 113, 113, 0.5); }
+.hash-block { margin: 8px 0 14px; }
+.hash-block span.lbl { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 4px; }
+.hash-block code { display: block; font-size: 0.8rem; overflow-wrap: anywhere; word-break: break-all; color: var(--text); background: rgba(11, 21, 38, 0.7); padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line); }
+.boundary-note { margin: 0 0 10px; font-size: 0.9rem; color: var(--text); }
+.footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px; }
+.footer p { margin: 0; }
+@media (max-width: 560px) {
+  .wrap { padding: 18px 14px 36px; }
+  .card { padding: 16px; }
+  .btn { padding: 9px 12px; font-size: 0.84rem; }
+  .preset-group, .action-group { width: 100%; }
+  .preset-group .btn, .action-group .btn { flex: 1 1 auto; }
+  textarea { min-height: 260px; font-size: 0.76rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">LW</div>
+      <div>
+        <div class="brand-name">Ledgerwell Verification Services PLC</div>
+        <div class="brand-sub">Governed Execution · Public MIT Verification Surface</div>
+      </div>
+    </div>
+    <span class="env-chip">Single-file offline · Zero network requests</span>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Offline Verifier · Web Crypto SHA-256 · File protocol ready</p>
+    <h1>Governance Receipt Offline Verifier</h1>
+    <p class="lead">A standalone, self-contained build of the public MIT <code>lwg_verifier.py</code> function <code>verify_receipt</code> with the public <code>trust_manifest.json</code> embedded and pinned. Open this file directly from disk — no server, no installation, and no internet connection required.</p>
+  </section>
+
+  <div class="honesty-banner" role="note" aria-label="Honest verification boundary">
+    <strong>Read before citing any result: <code>signatureVerified</code> is always <code>false</code> here.</strong>
+    <p>This offline verifier checks manifest hash binding, canonical body digest, selective disclosure under a binding premise, and 64-character attestation format. It does <strong>not</strong> verify a production Ed25519 authority signature. The 3 bundled samples are development receipts sealed with <code>HMAC-SHA256-dev-binding</code> (attestation scheme field: <code>HMAC-SHA256-dev-binding; production uses LedgerWell Ed25519 authority</code>), not production Ed25519-signed receipts. Production Ed25519 verification belongs to the public <code>ledgerwell-proof-bundle</code> verifier (<code>verifier/verify_bundle.py</code>).</p>
+  </div>
+
+  <section class="card" aria-labelledby="workbench-heading">
+    <h2 id="workbench-heading">Verify a receipt and body pair</h2>
+    <p class="card-sub">Paste any receipt JSON and its claimed body JSON below, or load one of the three development samples. <code>body</code> must be <code>{"tool": ..., "decision": ..., "payload": ..., "manifestSha256": ...}</code>.</p>
+
+    <div class="toolbar">
+      <div class="preset-group" role="group" aria-label="Sample presets">
+        <button type="button" class="btn preset-btn" data-preset="decision" aria-pressed="true">Decision sample</button>
+        <button type="button" class="btn preset-btn" data-preset="governance" aria-pressed="false">Governance sample</button>
+        <button type="button" class="btn preset-btn" data-preset="compliance" aria-pressed="false">Compliance sample</button>
+      </div>
+      <div class="action-group">
+        <button type="button" class="btn btn-primary" id="verify-btn">Verify offline</button>
+        <button type="button" class="btn btn-warn" id="tamper-btn">Tamper sample</button>
+        <button type="button" class="btn" id="reset-btn">Reset</button>
+      </div>
+    </div>
+
+    <div class="active-row">
+      <span>Active sample:</span> <strong id="active-label">Decision: Step Authorization (execute)</strong>
+      <span aria-hidden="true">·</span> <span>Ctrl/Cmd + Enter in either editor runs verification</span>
+    </div>
+
+    <div class="input-grid">
+      <div class="input-col">
+        <div class="input-head">
+          <label for="receipt-input">Receipt JSON</label>
+          <span class="byte-count" id="receipt-bytes">0 bytes</span>
+        </div>
+        <textarea id="receipt-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Receipt JSON input"></textarea>
+      </div>
+      <div class="input-col">
+        <div class="input-head">
+          <label for="body-input">Body JSON</label>
+          <span class="byte-count" id="body-bytes">0 bytes</span>
+        </div>
+        <textarea id="body-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Body JSON input"></textarea>
+      </div>
+    </div>
+    <p class="hint">Number lexemes (fractions/exponents/integer widths) are preserved with a Python-exact parser so canonical JSON hashing matches <code>lwg_verifier.py</code> bit-for-bit. Nothing you paste leaves this file.</p>
+  </section>
+
+  <section class="card" id="results" aria-labelledby="results-heading" aria-live="polite" aria-busy="true" data-badge="" data-status="" data-run-seq="0" data-signature-verified="false">
+    <h2 id="results-heading">Offline verification result</h2>
+    <p class="card-sub">Exact 8-key return shape of MIT <code>verify_receipt</code> plus plain-language check breakdown.</p>
+    <div class="verdict-bar">
+      <span class="verdict-badge is-valid" id="verdict-badge">…</span>
+      <span class="verdict-code mono" id="verdict-code">INIT</span>
+      <p id="verdict-summary">Running offline verification…</p>
+    </div>
+    <ul class="check-list" id="check-list"></ul>
+    <div class="meta-grid">
+      <div class="meta-col">
+        <h3>Exact verifier output</h3>
+        <pre id="result-json">{}</pre>
+      </div>
+      <div class="meta-col">
+        <h3>Disclosure &amp; digest trace</h3>
+        <dl class="trace-list" id="trace-list"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="manifest-heading">
+    <h2 id="manifest-heading">Pinned Trust Manifest &amp; formal boundary</h2>
+    <p class="card-sub">Embedded byte-preserved from public <code>trust_manifest.json</code>. Hash is computed locally via Web Crypto <code>crypto.subtle.digest('SHA-256', …)</code> over canonical JSON.</p>
+    <div class="facts-row">
+      <span class="fact-chip">Lean <strong>4.36.0</strong></span>
+      <span class="fact-chip">Theorem: <code id="theorem-name">AttestationPrivacy.public_only_output_simulatable</code></span>
+      <span class="pin-badge pin-ok" id="manifest-pin-badge">CHECKING MANIFEST PIN…</span>
+    </div>
+    <div class="hash-block">
+      <span class="lbl">Expected pinned manifest SHA-256 (canonical JSON)</span>
+      <code id="expected-manifest-hash">ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f</code>
+    </div>
+    <div class="hash-block">
+      <span class="lbl">Computed manifest SHA-256 in this file</span>
+      <code id="computed-manifest-hash">computing…</code>
+    </div>
+    <h3 style="font-size: 0.95rem; color: var(--gold); margin: 14px 0 8px;">Formal boundary (verbatim from public Trust Manifest)</h3>
+    <p class="boundary-note" id="boundary-text"></p>
+    <p class="card-sub" style="margin-bottom: 0;">Provenance terminology: theorems anchor the stated rules relative to hypotheses; measurement, calibration, independence of trials/layers, and real-world severity remain operator premises. Zero-conversion transcript and selective disclosure under a binding premise describe the disclosure design.</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Ledgerwell Verification Services PLC</strong> — Public MIT verification surface (<code>lwg_verifier.py</code>, <code>LICENSE-PUBLIC</code>). Private governance core and proof scripts are not included.</p>
+    <p>Verification is free forever offline. Site: trustzeledgers.github.io/ledgerwell-site · Public Ed25519 bundle verifier: ledgerwell-proof-bundle.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+  const LWG_MANIFEST_HEX = "7b0a202022736368656d61223a20226c656467657277656c6c2e6761652e74727573742d6d616e69666573742f31222c0a2020227075626c6973686572223a20224c656467657257656c6c20566572696669636174696f6e205365727669636573205076742e204c74642e20436f202f204162656c2047757475222c0a20202273746174656d656e74223a2022546865206f7065726174696f6e616c2072756c65732062656c6f772061726520666f726d616c697a656420696e2074686520707269766174656c792068656c64204c65616e20342e3336206c6962726172792e2050726f6f66207363726970747320616e64206d6574686f646f6c6f677920617265206e6f7420646973636c6f7365643b2074686973206d616e6966657374207075626c6973686573207468656f72656d206e616d65732c2074686520746f6f6c636861696e20636f6d6d69742c20616e6420676f6c64656e20766563746f7273206f6e6c792e222c0a2020226c65616e223a207b0a202020202276657273696f6e223a2022342e33362e30222c0a2020202022636f6d6d6974223a202236313163313137626661663762376165316366636632343663653666626133316538663530396539222c0a20202020226c696272617279223a2022546174746161666669692d42696c6973756d6d616120287072697661746529222c0a20202020226d6f64756c6573223a205b0a20202020202022436f6d706f7365222c0a202020202020224465636973696f6e4d616b696e67222c0a202020202020224d6564656d6572222c0a2020202020202241495365637572697479222c0a2020202020202241495365637572697479416476616e636564222c0a202020202020224167656e746963536166657479222c0a2020202020202241495269736b536166657479222c0a202020202020224174746573746174696f6e50726976616379220a202020205d0a20207d2c0a2020227468656f72656d73223a207b0a2020202022616e6447617465223a205b0a20202020202022436f6d706f73652e616e64476174655f65715f6c61646465724d696e222c0a20202020202022436f6d706f73652e677265656e5f696666220a202020205d2c0a2020202022617574686f72697a655f73746570223a205b0a202020202020224167656e7469635361666574792e657865637574655f696666222c0a202020202020224167656e7469635361666574792e756e6b6e6f776e5f636865636b5f657363616c61746573222c0a202020202020224167656e7469635361666574792e756e617070726f7665645f697272657665727369626c655f6e657665725f6578656375746573220a202020205d2c0a2020202022616c6c6f636174655f72756e5f627564676574223a205b0a202020202020224167656e7469635361666574792e72756e5f7269736b5f6c65222c0a2020202020202241495365637572697479416476616e6365642e636861696e5f627564676574220a202020205d2c0a20202020226465706c6f795f76657264696374223a205b0a20202020202022414953656375726974792e6465706c6f7956657264696374222c0a20202020202022414953656375726974792e6465706c6f79566572646963745f65715f52222c0a20202020202022414953656375726974792e7370656e64546f526561636851220a202020205d2c0a20202020226576616c5f6365727469666963617465223a205b0a2020202020202241495365637572697479416476616e6365642e7a65726f5f6661696c7572655f6365727469666963617465222c0a20202020202022414953656375726974792e6576616c56657264696374222c0a2020202020202241495365637572697479416476616e6365642e627564676574ceb1220a202020205d2c0a20202020227361666574795f63617365223a205b0a2020202020202241495269736b5361666574792e736166657479436173655f686f6e6573745f696666222c0a2020202020202241495269736b5361666574792e7265747261637465645f63617073222c0a2020202020202241495269736b5361666574792e6279436f6e737472756374696f6e5f63617073222c0a2020202020202241495269736b5361666574792e676f6f64686172745f6d6f72655f6f665f73616d65220a202020205d2c0a20202020226f76657273696768745f6361706163697479223a205b0a2020202020202241495269736b5361666574792e77697468696e5f6361706163697479222c0a2020202020202241495269736b5361666574792e726573696475616c5f72697365735f776974685f6c6f6164222c0a2020202020202241495269736b5361666574792e6f76657273696768745f76616e6973686573222c0a2020202020202241495269736b5361666574792e68616c745f77697468696e5f627564676574222c0a2020202020202241495269736b5361666574792e65787065637465645f6c6f73735f77697468696e220a202020205d2c0a20202020227365616c5f72656365697074223a205b0a202020202020224174746573746174696f6e507269766163792e7075626c69635f6f6e6c795f6f75747075745f73696d756c617461626c65222c0a20202020202022414953656375726974792e6576616c5f726573756c745f646973636c6f73757265220a202020205d0a20207d2c0a202022626f756e64617279223a202254686520666f726d616c697a6174696f6e2070726f766573207468652072756c65732072656c617469766520746f20737461746564206879706f7468657365732e204d6561737572656d656e742c2063616c6962726174696f6e2c20696e646570656e64656e6365206f6620747269616c732f6c61796572732c20616e64207265616c2d776f726c6420736576657269747920617265206f70657261746f72207072656d697365732c206e6f7420636f6e636c7573696f6e73206f66207468652070726f6f66732e222c0a202022676f6c64656e566563746f7273223a207b0a20202020226465706c6f7956657264696374223a207b0a2020202020202262617365223a2022676f222c0a20202020202022746965723d756e61636365707461626c65223a2022756e61636365707461626c6554696572222c0a202020202020227461753d312f3230223a2022666c6f6f72222c0a20202020202022773d31223a2022756e64657266756e646564222c0a202020202020226d656173757265645269736b3d312f35223a20226578636573735269736b222c0a20202020202022746965723d686967682c61756469745265636f726465643d66616c7365223a20226d697373696e67436f6e74726f6c222c0a20202020202022746965723d686967682c72756e556e6365727461696e74793d312f35223a202272756e556e6365727461696e7479222c0a20202020202022746965723d686967682c617070726f76616c3d66616c7365223a20226e6f417070726f76616c222c0a202020202020227370656e64546f52656163685128312f342c312f31302c332f313029223a2022352f34220a202020207d2c0a2020202022617574686f72697a65223a207b0a20202020202022756e6b6e6f776e5f6c6f616442656172696e67223a2022657363616c617465222c0a202020202020227061737365645f77697468696e5f627564676574223a202265786563757465222c0a20202020202022697272657665727369626c655f756e617070726f766564223a2022657363616c617465222c0a202020202020226f7665725f627564676574223a20226162737461696e222c0a2020202020202272756e5f335f73746570735f6570733d312f32305f656163683d312f3630223a2022312f3230220a202020207d2c0a20202020227a65726f5f6661696c757265223a207b0a20202020202022657073696c6f6e3d312f32302c64656c74613d657870282d31292c6e3d3230223a20222831392f3230295e3230203c3d20657870282d3129220a202020207d0a20207d2c0a202022636f7265536861323536223a202262336461323934343461376266346238373938303263386663386135353236623237663564393761386234383038626130316438633063366539643831373138220a7d";
+  function hexToUtf8Text(hex) {
+    const clean = String(hex).trim();
+    if (clean.length % 2 !== 0 || !/^[0-9a-f]*$/.test(clean)) throw new Error("Embedded manifest hex invalid");
+    const bytes = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  }
+
+  const NUM = Symbol('rawNumber');
+
+  function parseJsonExact(text) {
+    let i = 0;
+    const n = text.length;
+
+    function ws() {
+      while (i < n) {
+        const c = text.charCodeAt(i);
+        if (c === 32 || c === 9 || c === 10 || c === 13) i++;
+        else break;
+      }
+    }
+
+    function parseString() {
+      const start = i;
+      i++;
+      while (i < n) {
+        const code = text.charCodeAt(i);
+        if (code === 34) {
+          i++;
+          return JSON.parse(text.slice(start, i));
+        }
+        if (code === 92) {
+          i += 2;
+          if (text[i - 1] === 'u') i += 4;
+        } else {
+          if (code < 0x20) throw new Error('Invalid control character in string at position ' + i);
+          i++;
+        }
+      }
+      throw new Error('Unterminated string at position ' + start);
+    }
+
+    function parseNumber() {
+      const re = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+      re.lastIndex = i;
+      const m = re.exec(text);
+      if (!m) throw new Error('Invalid number at position ' + i);
+      i += m[0].length;
+      return { [NUM]: m[0] };
+    }
+
+    function parseArray() {
+      i++;
+      const arr = [];
+      ws();
+      if (text[i] === ']') { i++; return arr; }
+      while (true) {
+        arr.push(parseValue());
+        ws();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === ']') { i++; break; }
+        throw new Error('Expected , or ] in array at position ' + i);
+      }
+      return arr;
+    }
+
+    function parseObject() {
+      i++;
+      const obj = Object.create(null);
+      ws();
+      if (text[i] === '}') { i++; return obj; }
+      while (true) {
+        ws();
+        if (text[i] !== '"') throw new Error('Expected string key in object at position ' + i);
+        const key = parseString();
+        ws();
+        if (text[i] !== ':') throw new Error('Expected : after key at position ' + i);
+        i++;
+        const val = parseValue();
+        Object.defineProperty(obj, key, { value: val, enumerable: true, writable: true, configurable: true });
+        ws();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === '}') { i++; break; }
+        throw new Error('Expected , or } in object at position ' + i);
+      }
+      return obj;
+    }
+
+    function parseValue() {
+      ws();
+      if (i >= n) throw new Error('Unexpected end of JSON input');
+      const ch = text[i];
+      if (ch === '"') return parseString();
+      if (ch === '{') return parseObject();
+      if (ch === '[') return parseArray();
+      if (ch === 't' && text.startsWith('true', i)) { i += 4; return true; }
+      if (ch === 'f' && text.startsWith('false', i)) { i += 5; return false; }
+      if (ch === 'n' && text.startsWith('null', i)) { i += 4; return null; }
+      if (ch === '-' || (ch >= '0' && ch <= '9')) return parseNumber();
+      throw new Error('Unexpected character "' + ch + '" at position ' + i);
+    }
+
+    const value = parseValue();
+    ws();
+    if (i !== n) throw new Error('Unexpected trailing content at position ' + i);
+    return value;
+  }
+
+  function toPlain(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (NUM in v) {
+      const raw = v[NUM];
+      return /[.eE]/.test(raw) ? Number(raw) : Number(BigInt(raw));
+    }
+    if (Array.isArray(v)) return v.map(toPlain);
+    const out = {};
+    for (const k of Object.keys(v)) out[k] = toPlain(v[k]);
+    return out;
+  }
+
+  // ---------------- Python-exact canonical JSON (json.dumps sort_keys=True) ----------------
+  function pyFloatFromRaw(raw) {
+    const x = Number(raw);
+    if (!Number.isFinite(x)) throw new Error('Non-finite float in JSON');
+    if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+    const neg = x < 0;
+    const es = Math.abs(x).toExponential();
+    const m = es.match(/^(\d)(?:\.(\d+))?e([+-]\d+)$/);
+    if (!m) throw new Error('Unexpected float exponent format: ' + es);
+    const digits = m[1] + (m[2] || '');
+    const exp = parseInt(m[3], 10);
+    let out;
+    if (exp < -4 || exp >= 16) {
+      let mant = digits[0];
+      if (digits.length > 1) mant += '.' + digits.slice(1);
+      out = mant + 'e' + (exp < 0 ? '-' : '+') + String(Math.abs(exp)).padStart(2, '0');
+    } else if (exp >= 0) {
+      out = digits.length > exp + 1
+        ? digits.slice(0, exp + 1) + '.' + digits.slice(exp + 1)
+        : digits + '0'.repeat(exp + 1 - digits.length) + '.0';
+    } else {
+      out = '0.' + '0'.repeat(-exp - 1) + digits;
+    }
+    return (neg ? '-' : '') + out;
+  }
+
+  function escapeJsonString(s, ensureAscii) {
+    let out = '"';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      const code = s.charCodeAt(i);
+      if (ch === '"') out += '\\"';
+      else if (ch === '\\') out += '\\\\';
+      else if (ch === '\b') out += '\\b';
+      else if (ch === '\f') out += '\\f';
+      else if (ch === '\n') out += '\\n';
+      else if (ch === '\r') out += '\\r';
+      else if (ch === '\t') out += '\\t';
+      else if (code < 0x20 || (ensureAscii && code >= 0x7f) || (code >= 0xd800 && code <= 0xdfff)) {
+        if (code >= 0xd800 && code <= 0xdbff && i + 1 < s.length) {
+          const next = s.charCodeAt(i + 1);
+          if (next >= 0xdc00 && next <= 0xdfff) {
+            out += ensureAscii
+              ? '\\u' + code.toString(16).padStart(4, '0') + '\\u' + next.toString(16).padStart(4, '0')
+              : ch + s[i + 1];
+            i++;
+            continue;
+          }
+        }
+        out += '\\u' + code.toString(16).padStart(4, '0');
+      } else {
+        out += ch;
+      }
+    }
+    return out + '"';
+  }
+
+  function cmpCodePoint(a, b) {
+    let i = 0, j = 0;
+    while (i < a.length && j < b.length) {
+      const ca = a.codePointAt(i), cb = b.codePointAt(j);
+      if (ca !== cb) return ca < cb ? -1 : 1;
+      i += ca > 0xFFFF ? 2 : 1;
+      j += cb > 0xFFFF ? 2 : 1;
+    }
+    return i === a.length && j === b.length ? 0 : (i === a.length ? -1 : 1);
+  }
+
+  function pyDumps(val, opts = {}) {
+    const prettySep = !!opts.prettySep;
+    const ensureAscii = !!opts.ensureAscii;
+    const comma = prettySep ? ', ' : ',';
+    const colon = prettySep ? ': ' : ':';
+
+    function ser(v) {
+      if (v === null || v === undefined) return 'null';
+      if (typeof v === 'object' && NUM in v) {
+        const raw = v[NUM];
+        if (/[.eE]/.test(raw)) return pyFloatFromRaw(raw);
+        return BigInt(raw).toString();
+      }
+      if (typeof v === 'string') return escapeJsonString(v, ensureAscii);
+      if (typeof v === 'boolean') return v ? 'true' : 'false';
+      if (typeof v === 'number') {
+        if (Number.isInteger(v) && !Object.is(v, -0)) return String(v);
+        return pyFloatFromRaw(String(v));
+      }
+      if (Array.isArray(v)) return '[' + v.map(ser).join(comma) + ']';
+      if (typeof v === 'object') {
+        const keys = Object.keys(v).sort(cmpCodePoint);
+        return '{' + keys.map(k => escapeJsonString(k, ensureAscii) + colon + ser(v[k])).join(comma) + '}';
+      }
+      throw new Error('Unsupported JSON value type: ' + typeof v);
+    }
+    return ser(val);
+  }
+
+  // ---------------- Web Crypto helpers ----------------
+  const encoder = new TextEncoder();
+
+  function bytesToHex(buf) {
+    const b = new Uint8Array(buf);
+    let s = '';
+    for (let i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, '0');
+    return s;
+  }
+
+  function hexToBytes(hex) {
+    const clean = hex.trim();
+    if (clean.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(clean)) throw new Error('Invalid hex string');
+    const out = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function subtle() {
+    return (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+  }
+
+  async function sha256HexBytes(data) {
+    const s = subtle();
+    if (!s) throw new Error('Web Crypto (crypto.subtle) is unavailable — open this page over HTTPS or localhost.');
+    // Real Web Crypto digest call required by the specification.
+    const digest = await crypto.subtle.digest('SHA-256', data);
+    return bytesToHex(digest);
+  }
+
+  async function sha256HexText(str) {
+    return sha256HexBytes(encoder.encode(str));
+  }
+
+  const LWG_TRUST_MANIFEST = parseJsonExact(hexToUtf8Text(LWG_MANIFEST_HEX));
+  const LWG_EXPECTED_MANIFEST_SHA256 = "ddb5ed94a225e648c87848a5c9e20ac0989eaa010b16c5cb3fc1f03b806ad18f";
+  const LWG_THEOREM = 'AttestationPrivacy.public_only_output_simulatable';
+
+  function lwgIsDict(v) {
+    return v !== null && typeof v === 'object' && !Array.isArray(v) && !(NUM in v);
+  }
+
+  function lwgGetProp(obj, key) {
+    if (!lwgIsDict(obj)) return undefined;
+    return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
+  }
+
+  function lwgPyTruthy(v) {
+    if (v === null || v === undefined) return false;
+    if (typeof v === 'boolean') return v;
+    if (typeof v === 'number') return v !== 0 && !Number.isNaN(v);
+    if (typeof v === 'string') return v.length > 0;
+    if (typeof v === 'object' && NUM in v) return Number(String(v[NUM])) !== 0;
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === 'object') return Object.keys(v).length > 0;
+    return false;
+  }
+
+  function lwgPyReprStr(s) {
+    let out = "'";
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      const code = s.charCodeAt(i);
+      if (ch === "'") out += "\\'";
+      else if (ch === '\\') out += '\\\\';
+      else if (ch === '\n') out += '\\n';
+      else if (ch === '\r') out += '\\r';
+      else if (ch === '\t') out += '\\t';
+      else if (code < 0x20 || code === 0x7f) out += '\\x' + code.toString(16).padStart(2, '0');
+      else out += ch;
+    }
+    return out + "'";
+  }
+
+  function lwgPyRepr(v) {
+    return typeof v === 'string' ? lwgPyReprStr(v) : lwgPyStr(v);
+  }
+
+  function lwgPyStr(v) {
+    if (typeof v === 'string') return v;
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'number') {
+      if (Object.is(v, -0)) return '-0.0';
+      return Number.isInteger(v) ? String(v) : pyFloatFromRaw(String(v));
+    }
+    if (typeof v === 'object' && NUM in v) {
+      const raw = v[NUM];
+      return /[.eE]/.test(raw) ? pyFloatFromRaw(raw) : BigInt(raw).toString();
+    }
+    if (Array.isArray(v)) return '[' + v.map(lwgPyRepr).join(', ') + ']';
+    if (lwgIsDict(v)) {
+      const keys = Object.keys(v);
+      return '{' + keys.map(k => lwgPyReprStr(k) + ': ' + lwgPyRepr(v[k])).join(', ') + '}';
+    }
+    return String(v);
+  }
+
+  function lwgIsPyHashable(v) {
+    return !Array.isArray(v) && !lwgIsDict(v);
+  }
+
+  function lwgPyClosedDictEq(closed, expectedClosed) {
+    if (!lwgIsDict(closed)) return false;
+    const ck = Object.keys(closed);
+    const ek = Object.keys(expectedClosed);
+    if (ck.length !== ek.length) return false;
+    for (const k of ck) {
+      if (!Object.prototype.hasOwnProperty.call(expectedClosed, k)) return false;
+      if (closed[k] !== expectedClosed[k]) return false;
+    }
+    return true;
+  }
+
+  async function lwgDigest(v) {
+    return sha256HexText(pyDumps(v));
+  }
+
+  async function lwgVerifyReceiptDetailed(receipt, body, manifest) {
+    if (!lwgIsDict(receipt)) throw new Error('receipt must be a JSON object');
+    if (!lwgIsDict(body)) throw new Error('body must be a JSON object');
+    const m = (manifest === null || manifest === undefined) ? LWG_TRUST_MANIFEST : manifest;
+    const mHash = await lwgDigest(m);
+    const expectedBodyDigest = await lwgDigest(body);
+
+    const rawPayload = lwgGetProp(body, 'payload');
+    const payload = lwgPyTruthy(rawPayload) ? rawPayload : Object.create(null);
+    const keys = lwgIsDict(payload) ? Object.keys(payload).sort(cmpCodePoint) : [];
+    const leafMap = Object.create(null);
+    for (const k of keys) leafMap[k] = await lwgDigest(lwgGetProp(payload, k));
+    const expectedRoot = await sha256HexBytes(encoder.encode(keys.map(k => leafMap[k]).join('')));
+
+    const rawDisc = lwgGetProp(receipt, 'disclosure');
+    const disc = lwgPyTruthy(rawDisc) ? rawDisc : Object.create(null);
+    if (!lwgIsDict(disc)) throw new Error('receipt.disclosure must be a JSON object');
+    const opened = lwgGetProp(disc, 'openedKey');
+    const rawClosed = lwgGetProp(disc, 'closedDigests');
+    const closed = lwgPyTruthy(rawClosed) ? rawClosed : Object.create(null);
+
+    const rootEq = lwgGetProp(disc, 'root') === expectedRoot;
+    let disclosureOk = false;
+    if (rootEq) {
+      if (!lwgIsPyHashable(opened)) throw new Error('disclosure.openedKey is unhashable');
+      const openedInLeaves = typeof opened === 'string' && Object.prototype.hasOwnProperty.call(leafMap, opened);
+      if (openedInLeaves) {
+        const openedDigestEq = lwgGetProp(disc, 'openedDigest') === leafMap[opened];
+        if (openedDigestEq) {
+          const expectedClosed = Object.create(null);
+          for (const k of keys) if (k !== opened) expectedClosed[k] = leafMap[k];
+          disclosureOk = lwgPyClosedDictEq(closed, expectedClosed);
+        }
+      }
+    }
+
+    const manifestOk = lwgGetProp(receipt, 'manifestSha256') === mHash;
+    const digestOk = lwgGetProp(receipt, 'bodyDigest') === expectedBodyDigest;
+    const attRaw = lwgGetProp(receipt, 'attestation');
+    const attPresent = lwgPyTruthy(attRaw) && [...lwgPyStr(attRaw)].length === 64;
+
+    const result = {
+      manifestVerified: manifestOk,
+      bodyDigestVerified: digestOk,
+      disclosureVerified: disclosureOk,
+      attestationFormatOk: attPresent,
+      signatureVerified: false,
+      verified: manifestOk && digestOk && disclosureOk && attPresent,
+      manifestSha256: mHash,
+      theorem: LWG_THEOREM
+    };
+
+    let closedCountLabel = 'non-object';
+    if (lwgIsDict(closed)) closedCountLabel = String(Object.keys(closed).length);
+
+    const diag = {
+      expectedBodyDigest,
+      expectedRoot,
+      receiptRoot: lwgGetProp(disc, 'root'),
+      receiptBodyDigest: lwgGetProp(receipt, 'bodyDigest'),
+      receiptManifest: lwgGetProp(receipt, 'manifestSha256'),
+      openedKey: typeof opened === 'string' ? opened : lwgPyStr(opened),
+      closedCountLabel,
+      payloadLeafCount: keys.length,
+      expectedClosedCount: Math.max(0, keys.length - (keys.includes(opened) ? 1 : 0)),
+      toolName: typeof lwgGetProp(body, 'tool') === 'string' ? lwgGetProp(body, 'tool') : '',
+      attScheme: typeof lwgGetProp(receipt, 'attestationScheme') === 'string' ? lwgGetProp(receipt, 'attestationScheme') : 'not stated on receipt',
+      manifestPinOk: mHash === LWG_EXPECTED_MANIFEST_SHA256
+    };
+    return { result, diag };
+  }
+
+  async function lwgVerifyReceipt(receipt, body, manifest) {
+    const out = await lwgVerifyReceiptDetailed(receipt, body, manifest);
+    return out.result;
+  }
+
+  // ---------------- Offline standalone page UI (flexbox-only, zero network) ----------------
+  const FIXTURE_TEXTS = JSON.parse(hexToUtf8Text("7b226465636973696f6e223a207b226c6162656c223a20224465636973696f6e3a205374657020417574686f72697a6174696f6e20286578656375746529222c202268656164696e67223a202245786163742d726174696f6e616c206167656e74207374657020617574686f72697a6174696f6e222c202273756d6d617279223a202254776f206c6f61642d62656172696e6720636865636b7320706173732077697468696e206120312f313030207269736b20626f756e6420756e646572206120312f323020627564676574202d3e2065786163742d726174696f6e616c2063686f696365205c22657865637574655c222e205365616c6564206279206c77675f7365616c5f726563656970742077697468206f6e6c79205c226465636973696f6e5c22206f70656e65643b206275646765742c20726561736f6e2c20616e64207269736b20626f756e642072656d61696e205348412d32353620646967657374732e222c20227265636569707454657874223a20227b5c6e20205c226174746573746174696f6e5c223a205c22396538646332663562313865356230643633313137363632333363666139373534333734313333333233653164333836663936653232663135366361666466325c222c5c6e20205c226174746573746174696f6e536368656d655c223a205c22484d41432d5348413235362d6465762d62696e64696e673b2070726f64756374696f6e2075736573204c656467657257656c6c204564323535313920617574686f726974795c222c5c6e20205c22626f64794469676573745c223a205c22666364613736386334633039383738353534316237306631336134653434336261343733363636363131306337326461343063383538636239633464383539375c222c5c6e20205c22646973636c6f737572655c223a207b5c6e202020205c22636c6f736564446967657374735c223a207b5c6e2020202020205c226275646765745c223a205c22303535653561343831653633343663363234623836386439303638353635343637326132666235653535623561653439663164373835616665383331623266655c222c5c6e2020202020205c22726561736f6e5c223a205c22346636303533356633663936383238323631313230643364633261393538303465346338316563326538653766333438626332346665346665303838633363365c222c5c6e2020202020205c227269736b5f626f756e645c223a205c22643162303237393830343638303562326534353133363463346231383435623938653063653933393434636333343864333561386263653031336162633531635c225c6e202020207d2c5c6e202020205c226f70656e65644469676573745c223a205c22376662333761353437323565316363656133376163633239373937373531336231393536643534383561303135616132363939396666636662376563613663635c222c5c6e202020205c226f70656e65644b65795c223a205c226465636973696f6e5c222c5c6e202020205c22726f6f745c223a205c22356235326534653261666264653035326334646136376138343930316132323766616435326135646264333136346438313438323436306266336664663339635c222c5c6e202020205c227468656f72656d5c223a205c224174746573746174696f6e507269766163792e7075626c69635f6f6e6c795f6f75747075745f73696d756c617461626c655c225c6e20207d2c5c6e20205c226d616e69666573745368613235365c223a205c22646462356564393461323235653634386338373834386135633965323061633039383965616130313062313663356362336663316630336238303661643138665c222c5c6e20205c226f6b5c223a20747275652c5c6e20205c22736368656d615c223a205c226c656467657277656c6c2e6761652e726563656970742f315c225c6e7d222c2022626f647954657874223a20227b5c6e20205c226465636973696f6e5c223a207b5c6e202020205c22616e64476174655c223a205c22677265656e4c696768745c222c5c6e202020205c226275646765745c223a205c22312f32305c222c5c6e202020205c22636c65617265645c223a207b5c6e2020202020205c22636865636b735f706173735c223a20747275652c5c6e2020202020205c22686967685f7269736b5f636f6e74726f6c6c65645c223a20747275652c5c6e2020202020205c22697272657665727369626c655f617070726f7665645c223a20747275652c5c6e2020202020205c2277697468696e5f6275646765745c223a20747275655c6e202020207d2c5c6e202020205c226465636973696f6e5c223a205c22657865637574655c222c5c6e202020205c226f6b5c223a20747275652c5c6e202020205c22726561736f6e5c223a205c22636c65617265645c222c5c6e202020205c227269736b426f756e645c223a205c22312f3130305c222c5c6e202020205c227468656f72656d735c223a205b5c6e2020202020205c224167656e7469635361666574792e657865637574655f6966665c222c5c6e2020202020205c22436f6d706f73652e616e64476174655f65715f6c61646465724d696e5c225c6e202020205d5c6e20207d2c5c6e20205c226d616e69666573745368613235365c223a205c22646462356564393461323235653634386338373834386135633965323061633039383965616130313062313663356362336663316630336238303661643138665c222c5c6e20205c227061796c6f61645c223a207b5c6e202020205c226275646765745c223a205c22312f32305c222c5c6e202020205c226465636973696f6e5c223a205c22657865637574655c222c5c6e202020205c22726561736f6e5c223a205c22636c65617265645c222c5c6e202020205c227269736b5f626f756e645c223a205c22312f3130305c225c6e20207d2c5c6e20205c22746f6f6c5c223a205c226c77675f617574686f72697a655f737465705c225c6e7d227d2c2022676f7665726e616e6365223a207b226c6162656c223a2022476f7665726e616e63653a2052656c6561736520476174652028676f29222c202268656164696e67223a2022436f6d70757461626c65206465706c6f796d656e74206761746520666f72206120686967682d746965722072656c65617365222c202273756d6d617279223a202253697820686967682d7469657220636f6e74726f6c20666c61677320616e6420617070726f76616c2070726573656e743b206465706c6f796d656e7420676174652072657475726e73205c22676f5c2220616674657220636865636b696e6720756e61636365707461626c65546965722c20666c6f6f722c20756e64657266756e6465642c206578636573735269736b2c206d697373696e67436f6e74726f6c2c2072756e556e6365727461696e74792c20616e64206e6f417070726f76616c20696e206669786564206f726465722e204f6e6c79205c22766572646963745c22206973206f70656e656420696e20636c6561722e222c20227265636569707454657874223a20227b5c6e20205c226174746573746174696f6e5c223a205c22653763633161396239316266346332306664356266303363316165353533303231373362313432316363356636663132316437386564386638626466343463365c222c5c6e20205c226174746573746174696f6e536368656d655c223a205c22484d41432d5348413235362d6465762d62696e64696e673b2070726f64756374696f6e2075736573204c656467657257656c6c204564323535313920617574686f726974795c222c5c6e20205c22626f64794469676573745c223a205c22643461393839363931343465613562363666383332393038613536313036346232656461626136653937326134383266383931373762353637666435336466305c222c5c6e20205c22646973636c6f737572655c223a207b5c6e202020205c22636c6f736564446967657374735c223a207b5c6e2020202020205c2270726963655f775f737461725c223a205c22613133386664373738653239373262333431313964623930653361373137623034313762373734633463333331336362373130643336653965616636646561635c222c5c6e2020202020205c22746965725c223a205c22623537633432393961666533636461313534313234626462393663656166363138613964386439636438643263386636353830666632366661613566653563615c225c6e202020207d2c5c6e202020205c226f70656e65644469676573745c223a205c22636462636132613165356534393662623431313562613335643139626661633336316536653462613633386537346336613035353263643863383063373739355c222c5c6e202020205c226f70656e65644b65795c223a205c22766572646963745c222c5c6e202020205c22726f6f745c223a205c22656461326262323666613938326638643834656430353664336636663163356336316537333336386466376661316336383231623935663032353135333461635c222c5c6e202020205c227468656f72656d5c223a205c224174746573746174696f6e507269766163792e7075626c69635f6f6e6c795f6f75747075745f73696d756c617461626c655c225c6e20207d2c5c6e20205c226d616e69666573745368613235365c223a205c22646462356564393461323235653634386338373834386135633965323061633039383965616130313062313663356362336663316630336238303661643138665c222c5c6e20205c226f6b5c223a20747275652c5c6e20205c22736368656d615c223a205c226c656467657277656c6c2e6761652e726563656970742f315c225c6e7d222c2022626f647954657874223a20227b5c6e20205c226465636973696f6e5c223a207b5c6e202020205c22636f6e74726f6c734f6b5c223a20747275652c5c6e202020205c226465706c6f7961626c655c223a20747275652c5c6e202020205c226576616c566572646963745c223a205c224345525449464941424c455c222c5c6e202020205c226f6b5c223a20747275652c5c6e202020205c22707269636557537461725c223a205c22352f345c222c5c6e202020205c22726561736f6e5c223a205c22676f5c222c5c6e202020205c227369676d61325c223a205c2231332f38305c222c5c6e202020205c227468656f72656d735c223a205b5c6e2020202020205c22414953656375726974792e6465706c6f79566572646963745c222c5c6e2020202020205c22414953656375726974792e6465706c6f79566572646963745f65715f525c225c6e202020205d5c6e20207d2c5c6e20205c226d616e69666573745368613235365c223a205c22646462356564393461323235653634386338373834386135633965323061633039383965616130313062313663356362336663316630336238303661643138665c222c5c6e20205c227061796c6f61645c223a207b5c6e202020205c2270726963655f775f737461725c223a205c22352f345c222c5c6e202020205c22746965725c223a205c22686967685c222c5c6e202020205c22766572646963745c223a205c22676f5c225c6e20207d2c5c6e20205c22746f6f6c5c223a205c226c77675f6465706c6f795f766572646963745c225c6e7d227d2c2022636f6d706c69616e6365223a207b226c6162656c223a2022436f6d706c69616e63653a20436f6e666f726d616e636520446f73736965722028686f6e65737429222c202268656164696e67223a20224576616c756174696f6e2073697a696e6720616e64207765616b6573742d6c696e6b2065766964656e636520646f7373696572222c202273756d6d617279223a20225a65726f2d6661696c757265206576616c756174696f6e2070726963656420617420772a203d20352f342028363020696e646570656e64656e742061747461636b732073697a656420666f7220657073696c6f6e3d64656c74613d312f3230292070616972656420776974682061205c226d656173757265645265616c5c222065766964656e636520636c61696d202872616e6b203130203c3d207765616b6573742065766964656e63652072616e6b2031302c20686f6e6573743d74727565292e2054686520747261636520616c736f2073686f77732061207265747261637465642d65766964656e636520646f7373696572206361707065642061742072616e6b20302e204f6e6c79207361666574795f636173655f686f6e657374206973206f70656e65642e222c20227265636569707454657874223a20227b5c6e20205c226174746573746174696f6e5c223a205c22376430383836393734363630333063616565376232353436333430656661623665613062623135366238656666646230323763343539326566613664306465335c222c5c6e20205c226174746573746174696f6e536368656d655c223a205c22484d41432d5348413235362d6465762d62696e64696e673b2070726f64756374696f6e2075736573204c656467657257656c6c204564323535313920617574686f726974795c222c5c6e20205c22626f64794469676573745c223a205c22356330363761626637323665666135316335383333643933636337636634363363356232656630336562303761646539646432306238323136383164623332325c222c5c6e20205c22646973636c6f737572655c223a207b5c6e202020205c22636c6f736564446967657374735c223a207b5c6e2020202020205c226d61785f686f6e6573745f636c61696d5f72616e6b5c223a205c22353336353439353939656336633362383539636433393730303235373739613133643036313738336337336536363366656137663936336539383337396161385c222c5c6e2020202020205c226d696e5f61747461636b735c223a205c22363866656330343733653938386131656631633133633466396239613135636336376465323033646538626537393663653832616534666437623135386536345c222c5c6e2020202020205c2270726963655f775f737461725c223a205c22613133386664373738653239373262333431313964623930653361373137623034313762373734633463333331336362373130643336653965616636646561635c222c5c6e2020202020205c227265747261637465645f646f73736965725f6361705f72616e6b5c223a205c22393830383965366433366637386539373636633965613334643561636233363131663361393263643831633565623130323039356439323466666337643038625c225c6e202020207d2c5c6e202020205c226f70656e65644469676573745c223a205c22313864313063376432623462303461616630343235346431616535643635356135646330343037636263646435613863333938366539383533373066333665655c222c5c6e202020205c226f70656e65644b65795c223a205c227361666574795f636173655f686f6e6573745c222c5c6e202020205c22726f6f745c223a205c22623764646136396332303739613032303261306530333231663065326663653539613832306438333931306463353062373832633261306537636430346363645c222c5c6e202020205c227468656f72656d5c223a205c224174746573746174696f6e507269766163792e7075626c69635f6f6e6c795f6f75747075745f73696d756c617461626c655c225c6e20207d2c5c6e20205c226d616e69666573745368613235365c223a205c22646462356564393461323235653634386338373834386135633965323061633039383965616130313062313663356362336663316630336238303661643138665c222c5c6e20205c226f6b5c223a20747275652c5c6e20205c22736368656d615c223a205c226c656467657277656c6c2e6761652e726563656970742f315c225c6e7d222c2022626f647954657874223a20227b5c6e20205c226465636973696f6e5c223a207b5c6e202020205c226576616c566572646963745c223a205c224345525449464941424c455c222c5c6e202020205c22707269636557537461725c223a205c22352f345c222c5c6e202020205c2273616665747943617365486f6e6573745c223a20747275655c6e20207d2c5c6e20205c226d616e69666573745368613235365c223a205c22646462356564393461323235653634386338373834386135633965323061633039383965616130313062313663356362336663316630336238303661643138665c222c5c6e20205c227061796c6f61645c223a207b5c6e202020205c226d61785f686f6e6573745f636c61696d5f72616e6b5c223a205c2231305c222c5c6e202020205c226d696e5f61747461636b735c223a205c2236305c222c5c6e202020205c2270726963655f775f737461725c223a205c22352f345c222c5c6e202020205c227265747261637465645f646f73736965725f6361705f72616e6b5c223a205c22305c222c5c6e202020205c227361666574795f636173655f686f6e6573745c223a205c22747275655c225c6e20207d2c5c6e20205c22746f6f6c5c223a205c226c77675f6576616c5f6365727469666963617465202b206c77675f7361666574795f636173655c225c6e7d227d7d"));
+  const $ = id => document.getElementById(id);
+  let lwgRunSeq = 0;
+  let lwgCurrentPreset = 'decision';
+  let lwgComputedManifestSha = '';
+
+  function setByteCounters() {
+    const rEl = $('receipt-input'), bEl = $('body-input');
+    if (rEl && $('receipt-bytes')) $('receipt-bytes').textContent = encoder.encode(rEl.value).length.toLocaleString('en-US') + ' bytes';
+    if (bEl && $('body-bytes')) $('body-bytes').textContent = encoder.encode(bEl.value).length.toLocaleString('en-US') + ' bytes';
+  }
+
+  function renderOutcome(opts) {
+    const panel = $('results');
+    if (!panel) return;
+    const badge = opts.badge;
+    const code = opts.code;
+    panel.dataset.badge = badge;
+    panel.dataset.status = code;
+    panel.dataset.runSeq = String(opts.seq);
+    panel.dataset.signatureVerified = 'false';
+    panel.setAttribute('aria-busy', 'false');
+
+    const badgeEl = $('verdict-badge');
+    badgeEl.textContent = badge;
+    badgeEl.className = 'verdict-badge ' + (badge === 'VALID' ? 'is-valid' : 'is-refused');
+    $('verdict-code').textContent = code;
+    $('verdict-summary').textContent = opts.summary;
+
+    const list = $('check-list');
+    list.textContent = '';
+    for (const c of opts.checks) {
+      const li = document.createElement('li');
+      li.className = 'check-item ' + (c.state === 'pass' ? 'check-pass' : (c.state === 'warn' ? 'check-warn' : 'check-fail'));
+      const mark = document.createElement('span');
+      mark.className = 'check-mark';
+      mark.textContent = c.state === 'pass' ? 'PASS' : (c.state === 'warn' ? 'NOTE' : 'FAIL');
+      const body = document.createElement('div');
+      body.className = 'check-body';
+      const title = document.createElement('strong');
+      title.textContent = c.label;
+      const detail = document.createElement('p');
+      detail.textContent = c.detail;
+      body.appendChild(title);
+      body.appendChild(detail);
+      li.appendChild(mark);
+      li.appendChild(body);
+      list.appendChild(li);
+    }
+
+    $('result-json').textContent = opts.jsonText;
+    const trace = opts.trace || [];
+    const tList = $('trace-list');
+    tList.textContent = '';
+    for (const row of trace) {
+      const dt = document.createElement('dt');
+      dt.textContent = row[0];
+      const dd = document.createElement('dd');
+      dd.textContent = row[1];
+      tList.appendChild(dt);
+      tList.appendChild(dd);
+    }
+  }
+
+  async function runVerification() {
+    const btn = $('verify-btn');
+    const panel = $('results');
+    const myRun = ++lwgRunSeq;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    panel.setAttribute('aria-busy', 'true');
+    setByteCounters();
+
+    try {
+      const rText = $('receipt-input').value;
+      const bText = $('body-input').value;
+      await sha256HexText(rText);
+      await sha256HexText(bText);
+
+      let receipt = null, body = null, parseErr = null;
+      try {
+        receipt = parseJsonExact(rText);
+      } catch (e) {
+        parseErr = 'receipt JSON: ' + (e && e.message ? e.message : String(e));
+      }
+      if (parseErr === null) {
+        try {
+          body = parseJsonExact(bText);
+        } catch (e) {
+          parseErr = 'body JSON: ' + (e && e.message ? e.message : String(e));
+        }
+      }
+
+      if (myRun !== lwgRunSeq) return;
+
+      if (parseErr !== null) {
+        renderOutcome({
+          seq: myRun,
+          badge: 'REFUSED',
+          code: 'INVALID-JSON',
+          summary: 'Input could not be parsed as JSON and was refused closed before any cryptographic check ran: ' + parseErr,
+          checks: [
+            { state: 'fail', label: 'Valid JSON inputs', detail: parseErr },
+            { state: 'warn', label: 'Offline signature status (always false)', detail: 'signatureVerified is always false in this offline verifier — even well-formed receipts never have an authority signature verified here.' }
+          ],
+          jsonText: JSON.stringify({ verified: false, statusCode: 'INVALID-JSON', error: parseErr, signatureVerified: false }, null, 2),
+          trace: [['Fail-closed rule', 'Malformed JSON is never treated as a pass.']]
+        });
+        return;
+      }
+
+      let detailed;
+      try {
+        detailed = await lwgVerifyReceiptDetailed(receipt, body, LWG_TRUST_MANIFEST);
+      } catch (e) {
+        const msg = e && e.message ? e.message : String(e);
+        if (myRun !== lwgRunSeq) return;
+        renderOutcome({
+          seq: myRun,
+          badge: 'REFUSED',
+          code: 'INPUT-REFUSED',
+          summary: 'Verifier refused this structure closed: ' + msg + '. Non-object receipts/bodies, non-object disclosures, or unhashable keys never pass.',
+          checks: [
+            { state: 'fail', label: 'Structural preconditions of verify_receipt', detail: msg },
+            { state: 'warn', label: 'Offline signature status (always false)', detail: 'signatureVerified is always false in this offline verifier.' }
+          ],
+          jsonText: JSON.stringify({ verified: false, statusCode: 'INPUT-REFUSED', error: msg, signatureVerified: false }, null, 2),
+          trace: [['Fail-closed rule', 'Verifier exceptions are surfaced as refusals, never converted into passes.']]
+        });
+        return;
+      }
+
+      if (myRun !== lwgRunSeq) return;
+      const r = detailed.result;
+      const d = detailed.diag;
+      let code = 'CONSISTENT-OFFLINE';
+      if (!r.verified) {
+        if (!r.manifestVerified) code = 'MANIFEST-MISMATCH';
+        else if (!r.bodyDigestVerified) code = 'BODY-DIGEST-MISMATCH';
+        else if (!r.disclosureVerified) code = 'DISCLOSURE-MISMATCH';
+        else if (!r.attestationFormatOk) code = 'ATTESTATION-FORMAT';
+      }
+
+      const summary = r.verified
+        ? 'Manifest binding, canonical body digest, digest-only selective disclosure, and 64-character attestation format all match offline. This is NOT an Ed25519 signature verification (signatureVerified is false).'
+        : 'At least one offline integrity gate failed. This receipt/body pair is refused closed — never upgrade a mismatch to a pass.';
+
+      renderOutcome({
+        seq: myRun,
+        badge: r.verified ? 'VALID' : 'REFUSED',
+        code,
+        summary,
+        checks: [
+          { state: r.manifestVerified ? 'pass' : 'fail', label: 'manifestVerified — Trust Manifest hash binding', detail: 'Receipt manifestSha256 ' + (r.manifestVerified ? 'matches' : 'does not match') + ' computed canonical manifest digest.' },
+          { state: r.bodyDigestVerified ? 'pass' : 'fail', label: 'bodyDigestVerified — canonical body digest', detail: 'Expected ' + d.expectedBodyDigest + (d.receiptBodyDigest !== undefined ? ' · receipt states ' + String(d.receiptBodyDigest) : '') },
+          { state: r.disclosureVerified ? 'pass' : 'fail', label: 'disclosureVerified — selective disclosure under a binding premise', detail: 'Opened key "' + d.openedKey + '"; ' + d.closedCountLabel + ' closed digests supplied vs ' + d.expectedClosedCount + ' expected; Merkle-style root ' + (d.receiptRoot === d.expectedRoot ? 'matches' : 'mismatch') + '.' },
+          { state: r.attestationFormatOk ? 'pass' : 'fail', label: 'attestationFormatOk — 64-character attestation field format', detail: r.attestationFormatOk ? 'Attestation field is a 64-character string (format only, not a signature check).' : 'Attestation field is missing or not 64 characters long.' },
+          { state: 'warn', label: 'signatureVerified: false — production Ed25519 authority check not performed offline', detail: 'Attestation scheme on receipt: ' + d.attScheme + '. For production Ed25519 authority signature verification use the public ledgerwell-proof-bundle verifier (verifier/verify_bundle.py).' }
+        ],
+        jsonText: JSON.stringify(r, null, 2),
+        trace: [
+          ['Tool (body.tool)', d.toolName || '(not stated)'],
+          ['Opened key', d.openedKey],
+          ['Payload leaf digests', String(d.payloadLeafCount)],
+          ['Closed digests', d.closedCountLabel + ' supplied / ' + d.expectedClosedCount + ' expected'],
+          ['Expected disclosure root', d.expectedRoot],
+          ['Attestation scheme (receipt field)', d.attScheme]
+        ]
+      });
+    } catch (e) {
+      if (myRun !== lwgRunSeq) return;
+      const msg = e && e.message ? e.message : String(e);
+      renderOutcome({
+        seq: myRun,
+        badge: 'REFUSED',
+        code: 'VERIFIER-ERROR',
+        summary: 'Offline verifier stopped closed due to an environment or runtime error: ' + msg,
+        checks: [{ state: 'fail', label: 'Verifier execution', detail: msg }],
+        jsonText: JSON.stringify({ verified: false, statusCode: 'VERIFIER-ERROR', error: msg, signatureVerified: false }, null, 2)
+      });
+    } finally {
+      if (myRun === lwgRunSeq) {
+        btn.disabled = false;
+        btn.setAttribute('aria-busy', 'false');
+      }
+    }
+  }
+
+  function loadPreset(key, autoVerify) {
+    if (!FIXTURE_TEXTS[key]) key = 'decision';
+    lwgCurrentPreset = key;
+    const fx = FIXTURE_TEXTS[key];
+    $('receipt-input').value = fx.receiptText;
+    $('body-input').value = fx.bodyText;
+    $('active-label').textContent = fx.label;
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      const on = b.getAttribute('data-preset') === key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    setByteCounters();
+    if (autoVerify !== false) runVerification();
+  }
+
+  function tamperCurrent() {
+    const el = $('receipt-input');
+    const txt = el.value;
+    const re = /("bodyDigest"\s*:\s*")([0-9a-fA-F])([0-9a-fA-F]{63})(")/;
+    const m = re.exec(txt);
+    if (m) {
+      const replacementChar = m[2].toLowerCase() === '0' ? '1' : '0';
+      el.value = txt.slice(0, m.index) + m[1] + replacementChar + m[3] + m[4] + txt.slice(m.index + m[0].length);
+    } else {
+      // No 64-hex bodyDigest field to flip: perturb first string digit inside payload region or mark bodyDigest tampered
+      const alt = /("bodyDigest"\s*:\s*")([^"]*)(")/.exec(txt);
+      if (alt) {
+        el.value = txt.replace(alt[0], alt[1] + (alt[2] === 'tampered' ? 'tampered-x' : 'tampered') + alt[3]);
+      } else {
+        el.value = txt + '\n';
+      }
+    }
+    setByteCounters();
+    runVerification();
+  }
+
+  function boot() {
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.addEventListener('click', () => loadPreset(b.getAttribute('data-preset'), true));
+    });
+    $('verify-btn').addEventListener('click', () => runVerification());
+    $('tamper-btn').addEventListener('click', () => tamperCurrent());
+    $('reset-btn').addEventListener('click', () => loadPreset(lwgCurrentPreset, true));
+    for (const id of ['receipt-input', 'body-input']) {
+      const el = $(id);
+      el.addEventListener('input', setByteCounters);
+      el.addEventListener('keydown', ev => {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+          ev.preventDefault();
+          runVerification();
+        }
+      });
+    }
+
+    // Populate manifest metadata from embedded manifest WITHOUT ever rendering publisher/entity strings
+    $('theorem-name').textContent = LWG_THEOREM;
+    $('boundary-text').textContent = String(lwgGetProp(LWG_TRUST_MANIFEST, 'boundary') || '');
+    $('expected-manifest-hash').textContent = LWG_EXPECTED_MANIFEST_SHA256;
+
+    (async () => {
+      try {
+        lwgComputedManifestSha = await lwgDigest(LWG_TRUST_MANIFEST);
+        $('computed-manifest-hash').textContent = lwgComputedManifestSha;
+        const ok = lwgComputedManifestSha === LWG_EXPECTED_MANIFEST_SHA256;
+        const pin = $('manifest-pin-badge');
+        pin.textContent = ok ? 'MANIFEST PIN MATCH' : 'MANIFEST PIN MISMATCH';
+        pin.className = 'pin-badge ' + (ok ? 'pin-ok' : 'pin-bad');
+        if (!ok) {
+          // Fail closed: refuse preset auto-load as VALID if embedded manifest pin is broken
+          $('verdict-badge').textContent = 'REFUSED';
+          $('verdict-code').textContent = 'MANIFEST-PIN-MISMATCH';
+        }
+      } catch (e) {
+        $('computed-manifest-hash').textContent = 'error: ' + (e && e.message ? e.message : String(e));
+        $('manifest-pin-badge').textContent = 'MANIFEST PIN ERROR';
+        $('manifest-pin-badge').className = 'pin-badge pin-bad';
+      }
+    })();
+
+    loadPreset('decision', true);
+
+    window.LedgerwellOfflineVerifier = {
+      verifyReceipt: lwgVerifyReceipt,
+      verifyPairDetailed: (receipt, body) => lwgVerifyReceiptDetailed(receipt, body, LWG_TRUST_MANIFEST),
+      async verifyPairJson(jsonText) {
+        let doc;
+        try { doc = parseJsonExact(String(jsonText)); } catch (e) {
+          return { ok: false, error: 'INVALID-JSON: ' + (e && e.message ? e.message : String(e)) };
+        }
+        if (!lwgIsDict(doc) || !Object.prototype.hasOwnProperty.call(doc, 'receipt') || !Object.prototype.hasOwnProperty.call(doc, 'body')) {
+          return { ok: false, error: 'Expected a JSON object with "receipt" and "body" keys' };
+        }
+        try {
+          const result = await lwgVerifyReceipt(lwgGetProp(doc, 'receipt'), lwgGetProp(doc, 'body'), LWG_TRUST_MANIFEST);
+          return { ok: true, result };
+        } catch (err) {
+          return { ok: false, error: err && err.message ? err.message : String(err) };
+        }
+      },
+      manifestSha256: LWG_EXPECTED_MANIFEST_SHA256,
+      sampleKeys: Object.keys(FIXTURE_TEXTS),
+      loadPreset: (k) => loadPreset(k, false),
+      isSecureContext: () => window.isSecureContext === true
+    };
+    document.documentElement.dataset.verifierReady = '1';
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>

@@ -1970,6 +1970,18 @@
   // ---------------- Pilot Audit & LEDGERWELL_API_KEY brief ----------------
   function buildAccessLine(useCase) {
     if (useCase === 'Enterprise API Key') return 'LEDGERWELL_API_KEY (36 certified modes; fail-closed NO-RECEIPT without key)';
+    if (useCase.indexOf('Mix:') === 0) {
+      return 'G/C/D two-line mix (' + useCase.slice(5).trim() + '): shared L1–L7 + Assurance & Evidence Package on one canonical unit; per-line delivery per public or licensed pilot scope';
+    }
+    if (useCase === 'Decision Standalone') {
+      return 'G/C/D standalone line (Decision): public ledgerwell-predict-mcp modes available now; exact-rational disposition core via licensed pilot';
+    }
+    if (useCase === 'Governance Standalone') {
+      return 'G/C/D standalone line (Governance): pre-release Governance Core standalone MCP via LWG_LICENSE_KEY (pilot); lwg_verify_receipt public';
+    }
+    if (useCase === 'Compliance Standalone') {
+      return 'G/C/D standalone line (Compliance): conformance dossier over public 13-tool rail + licensed pilot dossier tools; lwg_verify_receipt public';
+    }
     if (useCase === 'Governance Core Pilot' || useCase === 'Decision Line Pilot' || useCase === 'Compliance Dossier Pilot' || useCase === 'GCD Full Bundle') {
       return 'G/C/D pilot scope (' + useCase + '): licensed Governance Core via LWG_LICENSE_KEY where applicable; offline receipt verification public';
     }
@@ -2782,7 +2794,7 @@
       {
         state: 'warn',
         title: 'Asymmetric signature verification (signatureVerified: false)',
-        detail: 'verify_receipt never verifies an Ed25519 signature offline. Attestation scheme on receipt: ' + diag.attScheme + '. For production Ed25519 verification use Section 3 Live Verifier.'
+        detail: 'verify_receipt never verifies an Ed25519 signature offline. Attestation scheme on receipt: ' + diag.attScheme + '. For production Ed25519 verification use the Live Receipt Verifier section on this page.'
       }
     ];
 

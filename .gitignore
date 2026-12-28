@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.agent-memory/
+node_modules/

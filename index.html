@@ -14,6 +14,24 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./verifier.js" defer></script>
+  <link rel="canonical" href="https://trustzeledgers.github.io/ledgerwell-site/">
+  <meta property="og:url" content="https://trustzeledgers.github.io/ledgerwell-site/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LedgerWell Verification Service (Abel Gutu Jemal) — Verify OS">
+  <meta name="twitter:description" content="Deterministic Lean 4.36 boundary audits, fail-closed MCP infrastructure, and offline cryptographic receipts.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "LedgerWell Verification Service",
+    "url": "https://trustzeledgers.github.io/ledgerwell-site/",
+    "email": "trustledgers@gmail.com",
+    "telephone": "+251911157857",
+    "address": {"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"},
+    "founder": {"@type":"Person","name":"Abel Gutu Jemal"},
+    "description": "Deterministic Lean 4.36 boundary audits, offline cryptographic receipts, and fail-closed MCP infrastructure."
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -418,7 +436,7 @@
           <article class="gcd-panel gcd-proven">
             <h3 class="gcd-panel-title"><span class="gcd-col-dot proven" aria-hidden="true"></span>Proven in Lean 4.36 (kernel-checked)</h3>
             <ul class="pillar-list gcd-list">
-              <li><strong>Zero placeholders, standard axioms:</strong> <code>1,313 theorems</code>, <code>103 modules</code>, <code>0 sorry</code> / <code>admit</code>, <code>0</code> axiom issues. They are under one math arc. Depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</li>
+              <li><strong>Zero placeholders, standard axioms:</strong> <code>1,313 theorems</code>, <code>103 modules</code> (<code>101</code> checked roots in the recorded replay), <code>0 sorry</code> / <code>admit</code>, <code>0</code> axiom issues. They are under one math arc. Depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</li>
               <li><strong>Independent provers and kernels (external replay record, REPLAY COMPLETE):</strong> Lean's own kernel via <code>leanchecker</code> (plain), <code>leanchecker --paranoid</code>, and <code>leanchecker --fresh</code> (whole closure in a fresh environment); <code>nanoda</code> (independent Lean 4 type checker, Rust); <code>con-leche</code> (verified mode, independent checker); <code>lean4lean</code> (Lean kernel re-implemented in Lean); <code>con-ron</code> (verified mode). Bundled sandbox check also runs Lean's paranoid and default kernels with <code>lake check --from-export --paranoid</code>. Recorded replay: source commit <code>abac52b559</code> (repo <code>b1a79c3233</code>), toolchain <code>leanprover/lean4:v4.36.0</code>, 101 checked roots, 32 export groups, all six bundled checkers accepted 32/32 export groups (0 not). Nanoda and con-leche passed on declaration exports; coverage PASS.</li>
               <li><strong>MBFF80 paranoid rerun (recorded):</strong> <code>lake env leanchecker-paranoid -v MBFF80</code> exit 0, replayed 1 (2026-12-09T08:28:44Z, 79s).</li>
               <li><strong>Stack blocking needs no independence premise:</strong> <code>LayeredDefence.blocked_if_any</code> and <code>LayeredDefence.stack_floor</code> — if any layer blocks, the stack blocks and its cost is bounded by layer floors; <code>LayeredDefence.pass_all_le_pass_one</code> bounds joint pass probability by any single layer’s.</li>
@@ -435,7 +453,7 @@
               <li><strong>Derated margins are assumptions:</strong> <code>p* = 1/√35 ≈ 0.16903</code> derated to <code>0.14003</code> uses an <strong>assumed</strong> <code>0.816</code> margin factor; buildable ceiling <code>R ≈ 51</code> at <code>p_th ≈ 0.14</code> and placeholder <code>α = 1</code> are model parameters, not physical measurements.</li>
               <li><strong>Independence scope:</strong> stack blocking and floors need no independence, and union-bound budgets do not either — but interpreting <code>security(p) = −ln p</code> sums as joint failure-probability exponents <em>does</em> assume independent layers.</li>
               <li><strong>Finite horizons &amp; open items:</strong> guarantees hold over a finite energy-bounded horizon <code>T_max</code> with renewal-by-<code>N</code>; a secure-schedule constant-margin claim is not formalized here.</li>
-              <li><strong>Offline receipts do not verify signatures:</strong> <code>lwg_verify_receipt</code> always returns <code>signatureVerified: false</code>. Asymmetric Ed25519 verification belongs to the production authority pipeline (Section 3 above).</li>
+              <li><strong>Offline receipts do not verify signatures:</strong> <code>lwg_verify_receipt</code> always returns <code>signatureVerified: false</code>. Asymmetric Ed25519 verification belongs to the production authority pipeline.</li>
               <li><strong>No legal or regulatory sign-off:</strong> receipts and dossiers are mathematical checks of stated inputs, not a legal opinion or regulatory approval.</li>
             </ul>
           </article>
@@ -717,7 +735,7 @@
             <div class="pillar-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 26h24M7 26V14m6 12V9m6 17V12m6 14V6"/><path d="M6 11l6-5 6 4 8-6" stroke="#D4AF37"/></svg>
             </div>
-            <h3>Quantitative &amp; SR 11-7 Risk Floors</h3>
+            <h3>Quantitative &amp; SR 26-2 Model Risk Floors</h3>
             <p>Separate parameter precision from model-class validity. Fail-closed floor admissibility for model risk management and validation evidence.</p>
             <ul class="pillar-list">
               <li>P4 residual-structure detector: <code>z &gt; 4</code> uncertain, <code>z &gt; 6</code> false</li>

@@ -1,6 +1,6 @@
-# Ledgerwell Verification Services PLC — Verify OS
+# LedgerWell Verification Service (Abel Gutu Jemal) — Verify OS
 
-Official corporate website and interactive in-browser cryptographic receipt & boundary verifier for **Ledgerwell Verification Services PLC** (`Verify OS`).
+Official corporate website and interactive in-browser cryptographic receipt & boundary verifier for **LedgerWell Verification Service (Abel Gutu Jemal)** (`Verify OS`).
 
 **Live site:** https://trustzeledgers.github.io/ledgerwell-site/
 

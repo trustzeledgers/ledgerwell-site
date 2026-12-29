@@ -1,4 +1,4 @@
-/* Ledgerwell Verification Services PLC — Verify OS
+/* LedgerWell Verification Service (Abel Gutu Jemal) — Verify OS
    Browser Receipt, Seal & Boundary Verifier
    Pure ES2022, zero dependencies, Web Crypto only. All checks run locally. */
 (() => {
@@ -360,15 +360,42 @@
   async function verifyEd25519Hex(sigHex, messageBytes) {
     const s = subtle();
     if (!s) return { supported: false, ok: false, reason: 'Web Crypto unavailable' };
-    const key = await getEd25519PublicKey();
-    const sig = hexToBytes(sigHex);
+    let key;
+    try {
+      key = await getEd25519PublicKey();
+    } catch (e) {
+      const name = e && e.name ? String(e.name) : '';
+      if (name === 'NotSupportedError' || name === 'InvalidAccessError' || name === 'AlgorithmNotSupportedError') {
+        return { supported: false, ok: false, reason: 'This browser Web Crypto implementation does not support Ed25519 verification.' };
+      }
+      throw e;
+    }
+    let sig;
+    try {
+      sig = hexToBytes(sigHex);
+    } catch (e) {
+      return { supported: true, ok: false, reason: e && e.message ? e.message : 'Invalid signature hex' };
+    }
     if (sig.length !== 64) return { supported: true, ok: false, reason: 'Signature must be 64 bytes' };
     try {
       const ok = await s.verify({ name: 'Ed25519' }, key, sig, messageBytes);
       return { supported: true, ok };
-    } catch (_e) {
-      const ok = await s.verify('Ed25519', key, sig, messageBytes);
-      return { supported: true, ok };
+    } catch (e) {
+      const name = e && e.name ? String(e.name) : '';
+      if (name === 'NotSupportedError' || name === 'InvalidAccessError' || name === 'AlgorithmNotSupportedError') {
+        return { supported: false, ok: false, reason: 'This browser Web Crypto implementation does not support Ed25519 verification.' };
+      }
+      // Retry with string algorithm name for implementations that expect it.
+      try {
+        const ok = await s.verify('Ed25519', key, sig, messageBytes);
+        return { supported: true, ok };
+      } catch (e2) {
+        const name2 = e2 && e2.name ? String(e2.name) : '';
+        if (name2 === 'NotSupportedError' || name2 === 'InvalidAccessError' || name2 === 'AlgorithmNotSupportedError') {
+          return { supported: false, ok: false, reason: 'This browser Web Crypto implementation does not support Ed25519 verification.' };
+        }
+        return { supported: true, ok: false, reason: e2 && e2.message ? e2.message : 'Ed25519 verify error' };
+      }
     }
   }
 
@@ -387,8 +414,9 @@
   }
 
   function appendCheckItem(ul, item) {
-    const li = make('li', 'check-item ' + (item.state || 'info'));
-    const icon = make('span', 'check-icon', item.state === 'pass' ? '✓' : item.state === 'fail' ? '✕' : item.state === 'warn' ? '!' : 'i');
+    const state = item.state || 'info';
+    const li = make('li', 'check-item ' + state);
+    const icon = make('span', 'check-icon', state === 'pass' ? '✓' : (state === 'fail' ? '✕' : ((state === 'warn' || state === 'unsupported') ? '!' : 'i')));
     icon.setAttribute('aria-hidden', 'true');
     const body = document.createElement('div');
     body.appendChild(make('span', 'check-title', item.title));
@@ -1342,6 +1370,7 @@
       let boundary = null;
       let limitsExtra = '';
 
+      let edUnsupported = false;
       if (kind === 'ed25519-receipt' || kind === 'unsigned-receipt-wrapper' && rec && isPlainObj(doc.signature) && typeof doc.signature.sig_hex === 'string') {
         const sigHex = doc.signature && doc.signature.sig_hex;
         const msgBytes = encoder.encode(pyDumps(rec));
@@ -1350,16 +1379,26 @@
           try {
             ed = await verifyEd25519Hex(sigHex, msgBytes);
           } catch (e) {
-            ed = { supported: true, ok: false, reason: e && e.message ? e.message : 'Ed25519 verify error' };
+            const name = e && e.name ? String(e.name) : '';
+            if (name === 'NotSupportedError' || name === 'InvalidAccessError' || name === 'AlgorithmNotSupportedError') {
+              ed = { supported: false, ok: false, reason: 'This browser Web Crypto implementation does not support Ed25519 verification.' };
+            } else {
+              ed = { supported: true, ok: false, reason: e && e.message ? e.message : 'Ed25519 verify error' };
+            }
           }
         }
+        edUnsupported = (ed.supported === false);
         hashes.push({ label: 'SHA-256(canonical signed receipt payload)', value: await sha256HexText(pyDumps(rec)) });
+        const edState = ed.ok ? 'pass' : (ed.supported === false ? 'unsupported' : 'fail');
+        const edDetail = ed.ok
+          ? 'crypto.subtle.verify Ed25519 returned true over Python-canonical receipt bytes (sort_keys=True, UTF-8, ensure_ascii=False) using LedgerWell published public root key.'
+          : (ed.supported === false
+            ? 'This browser\'s Web Crypto has no Ed25519. SHA-256 and digest-binding checks below are still valid; use the offline verifier for the signature.'
+            : (ed.reason ? 'Ed25519 verification failed: ' + ed.reason : 'Ed25519 signature INVALID - payload differs from what the issuer signed, or key mismatch.'));
         cryptoChecks.unshift({
-          state: ed.ok ? 'pass' : 'fail',
+          state: edState,
           title: 'Issuer Ed25519 signature over canonical receipt (Web Crypto)',
-          detail: ed.ok
-            ? 'crypto.subtle.verify Ed25519 returned true over Python-canonical receipt bytes (sort_keys=True, UTF-8, ensure_ascii=False) using LedgerWell published public root key.'
-            : (ed.reason ? 'Ed25519 verification failed: ' + ed.reason : 'Ed25519 signature INVALID — payload differs from what the issuer signed, or key mismatch.')
+          detail: edDetail
         });
         if (doc.signature && doc.signature.key) {
           cryptoChecks.push({ state: 'info', title: 'Key reference recorded in receipt', detail: String(doc.signature.key) + ' (verified against site-pinned public root key, sha256 commitment cross-checked offline in bundle)' });
@@ -1416,6 +1455,7 @@
         }
 
         if (sealCrossOk === false) cryptoOk = false;
+        else if (edUnsupported) cryptoOk = null;
         else cryptoOk = !!ed.ok && sealCrossOk !== false;
 
         boundary = evaluateBoundary(doc, kind);
@@ -1600,21 +1640,32 @@
       if (rec && rec.provenance) details.push(['provenance', String(rec.provenance), true]);
       if (rec && rec.limits) details.push(['issuer limits note', String(rec.limits), false]);
 
+      const edSigUnsupported = (kind === 'ed25519-receipt' && edUnsupported === true);
       const overallValid = kind === 'unsigned-receipt-wrapper'
         ? false
-        : (!!cryptoOk && !!boundary.pass);
+        : (edSigUnsupported ? false : (!!cryptoOk && !!boundary.pass));
 
-      const badge = overallValid ? 'VALID' : 'REFUSED';
+      let badge = overallValid ? 'VALID' : 'REFUSED';
       let statusCode = boundary.statusCode || 'NO-RECEIPT';
       let headline = boundary.headline;
       let summary = boundary.summary;
 
-      if (overallValid && kind === 'ed25519-receipt') {
+      if (edSigUnsupported) {
+        badge = 'UNSUPPORTED';
+        statusCode = 'SIGNATURE-UNSUPPORTED';
+        if (boundary.pass) {
+          headline = 'Signature not checked in this browser (Ed25519 unavailable)';
+          summary = 'This browser Web Crypto implementation does not support Ed25519 verification, so the issuer signature was not checked here. SHA-256 and digest-binding checks shown below are still valid; use the offline verifier for full signature verification. ' + boundary.summary;
+        } else {
+          headline = 'Signature not checked in this browser; boundary rules refuse admission';
+          summary = 'This browser Web Crypto implementation does not support Ed25519 verification, so the issuer signature was not checked here. The recorded boundary fields still refuse admission (' + boundary.statusCode + '). ' + boundary.summary;
+        }
+      } else if (overallValid && kind === 'ed25519-receipt') {
         summary = 'Ed25519 signature VERIFIED via Web Crypto (issuer authenticity confirmed)' + (sealCrossOk === true ? ', companion seal SHA-256 cross-binding VERIFIED' : '') + '. ' + boundary.summary;
       } else if (!overallValid && kind === 'ed25519-receipt') {
         if (!cryptoOk) {
           statusCode = 'SIGNATURE-INVALID';
-          headline = 'Cryptographic integrity failed — receipt REFUSED';
+          headline = 'Cryptographic integrity failed - receipt REFUSED';
           summary = (boundary.pass
             ? 'Although the stated boundary fields read ' + boundary.statusCode + ', Ed25519 signature or seal cross-binding verification FAILED. A forged or altered payload can claim any verdict, so the artifact is REFUSED.'
             : 'Ed25519 signature or seal cross-binding verification FAILED (payload altered or wrong companion seal), and recorded boundary fields also refuse admission (' + boundary.statusCode + '). Fail-closed REFUSED.');
@@ -1692,9 +1743,11 @@
     const resultsPanel = $('verify-results');
 
     banner.classList.toggle('valid', model.badge === 'VALID');
-    banner.classList.toggle('refused', model.badge !== 'VALID');
+    banner.classList.toggle('refused', model.badge === 'REFUSED');
+    banner.classList.toggle('unsupported', model.badge === 'UNSUPPORTED');
     badge.classList.toggle('valid', model.badge === 'VALID');
-    badge.classList.toggle('refused', model.badge !== 'VALID');
+    badge.classList.toggle('refused', model.badge === 'REFUSED');
+    badge.classList.toggle('unsupported', model.badge === 'UNSUPPORTED');
     badge.textContent = model.badge;
     codeEl.textContent = model.statusCode;
     headEl.textContent = model.headline;
@@ -2018,7 +2071,7 @@
     const sprint = sprintKey ? SPRINT_PRESETS[sprintKey] : null;
 
     const lines = [
-      'LEDGERWELL VERIFICATION SERVICES PLC — VERIFY OS',
+      'LEDGERWELL VERIFICATION SERVICE (ABEL GUTU JEMAL) — VERIFY OS',
       'Pilot Audit & LEDGERWELL_API_KEY Engagement Brief',
       '============================================================',
       'Name: ' + (name || '[not filled]'),
@@ -2030,7 +2083,7 @@
     if (sprint) {
       lines.push(
         'Fixed-scope sprint order: ' + sprint.label,
-        'Sprint checkout & release: Official PDF invoice issued by Ledgerwell Verification Services PLC with USD bank transfer (domestic / same-bank USD or international SWIFT) instructions to our USD FCY account. Scope lock starts on confirmed order; production DSSE anchor and final signed release follow confirmed cleared bank credit (not screenshots or pledges). Offline verification is free forever.'
+        'Sprint checkout & release: Official PDF invoice issued by LedgerWell Verification Service (Abel Gutu Jemal) with USD bank transfer (domestic / same-bank USD or international SWIFT) instructions to our USD FCY account. Scope lock starts on confirmed order; production DSSE anchor and final signed release follow confirmed cleared bank credit (not screenshots or pledges). Offline verification is free forever.'
       );
     }
     lines.push(
@@ -2039,7 +2092,7 @@
       notes || '[none provided]',
       '',
       '------------------------------------------------------------',
-      'Prepared for Ledgerwell Verification Services PLC via Verify OS.',
+      'Prepared for LedgerWell Verification Service (Abel Gutu Jemal) via Verify OS.',
       'Confidentiality: no private keys, seed phrases, investor PII, or issued API keys are included in this brief.'
     );
     const body = lines.join('\n');
@@ -2128,7 +2181,7 @@
       const ok = await copyText(b.body);
       feedback.classList.toggle('error', !ok);
       feedback.textContent = ok
-        ? 'Engagement brief copied to clipboard. Send it to Ledgerwell Verification Services PLC or paste it into the Official GitHub Intake issue.'
+        ? 'Engagement brief copied to clipboard. Send it to LedgerWell Verification Service (Abel Gutu Jemal) or paste it into the Official GitHub Intake issue.'
         : 'Clipboard access was blocked by the browser — select the brief text in the preview panel and copy manually.';
     });
 
@@ -2768,9 +2821,11 @@
     const banner = $('lwg-verdict-banner');
     const badge = $('lwg-verdict-badge');
     banner.classList.toggle('valid', model.badge === 'VALID');
-    banner.classList.toggle('refused', model.badge !== 'VALID');
+    banner.classList.toggle('refused', model.badge === 'REFUSED');
+    banner.classList.toggle('unsupported', model.badge === 'UNSUPPORTED');
     badge.classList.toggle('valid', model.badge === 'VALID');
-    badge.classList.toggle('refused', model.badge !== 'VALID');
+    badge.classList.toggle('refused', model.badge === 'REFUSED');
+    badge.classList.toggle('unsupported', model.badge === 'UNSUPPORTED');
     badge.textContent = model.badge;
     $('lwg-verdict-code').textContent = model.statusCode;
     $('lwg-verdict-headline').textContent = model.headline;
@@ -3096,6 +3151,27 @@
     loadLwgPreset('decision', true, false).catch(() => {});
   }
 
+  async function detectEd25519Support() {
+    try {
+      const s = subtle();
+      if (!s) return false;
+      const probe = new Uint8Array(32);
+      await s.importKey('raw', probe, { name: 'Ed25519' }, false, ['verify']);
+      return true;
+    } catch (e) {
+      const name = e && e.name ? String(e.name) : '';
+      if (name === 'NotSupportedError' || name === 'InvalidAccessError' || name === 'AlgorithmNotSupportedError') return false;
+      return true;
+    }
+  }
+  async function showEd25519CapabilityNoticeIfNeeded() {
+    const ok = await detectEd25519Support();
+    if (!ok) {
+      const el = $('ed25519-capability-notice');
+      if (el) el.style.display = '';
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initNavigation();
@@ -3103,6 +3179,7 @@
       initIntakeForm();
       initVerifierControls();
       initLwgVerifier();
+      showEd25519CapabilityNoticeIfNeeded();
     });
   } else {
     initNavigation();
@@ -3110,6 +3187,7 @@
     initIntakeForm();
     initVerifierControls();
     initLwgVerifier();
+    showEd25519CapabilityNoticeIfNeeded();
   }
 
   // Minimal read-only handle for external verification harnesses.

@@ -1,4 +1,4 @@
-/* Ledgerwell Verification Services PLC — Verify OS
+/* LedgerWell Verification Service (Abel Gutu Jemal) — Verify OS
    Deep Navy + Gold Architectural Theme · Pure CSS3 · Zero external dependencies */
 
 :root {
@@ -614,6 +614,7 @@ button { cursor: pointer; }
 }
 .verdict-banner.valid { background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(17, 30, 54, 0.7)); border-color: var(--valid-border); }
 .verdict-banner.refused { background: linear-gradient(135deg, rgba(248, 113, 113, 0.13), rgba(17, 30, 54, 0.72)); border-color: var(--refused-border); }
+.verdict-banner.unsupported { background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(17, 30, 54, 0.72)); border-color: rgba(251, 191, 36, 0.45); }
 
 .verdict-banner-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 
@@ -636,6 +637,11 @@ button { cursor: pointer; }
   border-color: #6EE7B7;
   box-shadow: 0 0 28px rgba(52, 211, 153, 0.3);
 }
+.verdict-badge.unsupported {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+}
 .verdict-badge.refused {
   background: #B91C1C;
   color: #FFF5F5;
@@ -646,6 +652,7 @@ button { cursor: pointer; }
 .verdict-titles { flex: 1 1 220px; min-width: 0; }
 .verdict-status-code { font-size: 1.08rem; font-weight: 700; color: var(--gold-bright); word-break: break-word; }
 .verdict-banner.valid .verdict-status-code { color: #6EE7B7; }
+.verdict-banner.unsupported .verdict-status-code { color: #FCD34D; }
 .verdict-headline { font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-top: 2px; }
 .verdict-summary { margin: 14px 0 0; font-size: 0.93rem; line-height: 1.6; color: #D5DCE8; }
 
@@ -689,6 +696,7 @@ button { cursor: pointer; }
 .check-item.pass .check-icon { background: var(--valid-bg); color: var(--valid); border: 1px solid var(--valid-border); }
 .check-item.fail .check-icon { background: var(--refused-bg); color: var(--refused); border: 1px solid var(--refused-border); }
 .check-item.warn .check-icon { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.38); }
+.check-item.unsupported .check-icon { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.38); }
 .check-item.info .check-icon { background: rgba(148, 163, 184, 0.1); color: var(--muted); border: 1px solid var(--border-slate); }
 .check-title { font-weight: 600; color: var(--offwhite); display: block; }
 .check-detail { color: var(--muted); font-size: 0.8rem; margin-top: 2px; line-height: 1.5; word-break: break-word; }

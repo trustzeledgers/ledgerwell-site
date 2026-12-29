@@ -1988,6 +1988,24 @@
     return 'Pilot boundary audit engagement';
   }
 
+  const SPRINT_PRESETS = {
+    D: {
+      label: 'Decision Boundary Sprint — USD $1,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
+      short: 'Decision Boundary Sprint',
+      useCase: 'Decision Line Pilot'
+    },
+    G: {
+      label: 'Governance Boundary Sprint — USD $1,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
+      short: 'Governance Boundary Sprint',
+      useCase: 'Governance Core Pilot'
+    },
+    C: {
+      label: 'Compliance Dossier Sprint — USD $1,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
+      short: 'Compliance Dossier Sprint',
+      useCase: 'Compliance Dossier Pilot'
+    }
+  };
+
   function buildBrief() {
     const name = $('f-name').value.trim();
     const email = $('f-email').value.trim();
@@ -1995,6 +2013,9 @@
     const useCase = $('f-usecase').value;
     const notes = $('f-notes').value.trim();
     const recipient = $('mailto-recipient').value.trim();
+    const sprintEl = $('f-sprint');
+    const sprintKey = sprintEl && SPRINT_PRESETS[sprintEl.value] ? sprintEl.value : '';
+    const sprint = sprintKey ? SPRINT_PRESETS[sprintKey] : null;
 
     const lines = [
       'LEDGERWELL VERIFICATION SERVICES PLC — VERIFY OS',
@@ -2004,7 +2025,15 @@
       'Work Email: ' + (email || '[not filled]'),
       'Organization: ' + (org || '[not filled]'),
       'Use Case: ' + useCase,
-      'Requested access: ' + buildAccessLine(useCase),
+      'Requested access: ' + buildAccessLine(useCase)
+    ];
+    if (sprint) {
+      lines.push(
+        'Fixed-scope sprint order: ' + sprint.label,
+        'Sprint checkout & release: Official PDF invoice issued by Ledgerwell Verification Services PLC with USD bank transfer (domestic / same-bank USD or international SWIFT) instructions to our USD FCY account. Scope lock starts on confirmed order; production DSSE anchor and final signed release follow confirmed cleared bank credit (not screenshots or pledges). Offline verification is free forever.'
+      );
+    }
+    lines.push(
       '',
       'Notes / Scope:',
       notes || '[none provided]',
@@ -2012,15 +2041,20 @@
       '------------------------------------------------------------',
       'Prepared for Ledgerwell Verification Services PLC via Verify OS.',
       'Confidentiality: no private keys, seed phrases, investor PII, or issued API keys are included in this brief.'
-    ];
+    );
     const body = lines.join('\n');
 
-    const subject = useCase === 'Enterprise API Key'
-      ? 'API key request: ledgerwell-predict-mcp — ' + (org || 'Enterprise inquiry')
-      : 'Pilot audit inquiry (' + useCase + ') — ' + (org || name || 'Ledgerwell Verify OS');
+    const subject = sprint
+      ? 'Sprint invoice request: ' + sprint.short + ' ($1,000 USD) — ' + (org || name || 'Ledgerwell Verify OS')
+      : useCase === 'Enterprise API Key'
+        ? 'API key request: ledgerwell-predict-mcp — ' + (org || 'Enterprise inquiry')
+        : 'Pilot audit inquiry (' + useCase + ') — ' + (org || name || 'Ledgerwell Verify OS');
 
-    const mailto = 'mailto:' + (recipient ? encodeURIComponent(recipient) : '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    return { body, subject, mailto, name, email, org, useCase, notes, recipient };
+    let mailto = 'mailto:' + (recipient ? encodeURIComponent(recipient) : '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    if (recipient === 'trustledgers@gmail.com') {
+      mailto += '&cc=' + encodeURIComponent('abelgutu@gmail.com');
+    }
+    return { body, subject, mailto, name, email, org, useCase, notes, recipient, sprintKey };
   }
 
   function isBriefValid(brief, showErrors) {
@@ -3032,6 +3066,29 @@
         if (has) {
           sel.value = val;
           sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-sprint-preset]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const key = link.getAttribute('data-sprint-preset');
+        const preset = SPRINT_PRESETS[key];
+        if (!preset) return;
+        const sprintSel = $('f-sprint');
+        if (sprintSel) {
+          sprintSel.value = key;
+          sprintSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const useCaseSel = $('f-usecase');
+        if (useCaseSel && Array.from(useCaseSel.options).some(o => o.value === preset.useCase)) {
+          useCaseSel.value = preset.useCase;
+          useCaseSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const pilotForm = $('pilot-form');
+        if (pilotForm && typeof pilotForm.scrollIntoView === 'function') {
+          pilotForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
     });

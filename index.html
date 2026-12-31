@@ -1037,6 +1037,125 @@
       </div>
     </section>
 
+    <!-- Both Operating Systems side by side -->
+    <section class="section lp-section" id="two-os" aria-labelledby="two-os-heading">
+      <div class="container">
+        <div class="section-head" style="text-align:center; max-width:720px; margin:0 auto;">
+          <span class="section-kicker">Two Operating Systems · One Formal Rail</span>
+          <h2 id="two-os-heading">LedgerPy OS <span class="gold-text">+</span> SCRV-ACE Console</h2>
+          <p>LedgerPy OS seals and executes workflows with checkpointed, content-addressed evidence. The SCRV-ACE console is the dark mission-control fleet monitor that watches every instance, replays integrity, and runs the Automation Studio. One formal rail — verify free forever, certify when you need it.</p>
+        </div>
+        <div class="two-os-grid">
+          <article class="os-card os-card-a">
+            <div class="os-card-head">
+              <span class="os-badge os-badge-free">Free / MIT</span>
+              <div class="os-identity">
+                <span class="os-mark" aria-hidden="true">🐍</span>
+                <div>
+                  <span class="os-name">LedgerPy OS</span>
+                  <span class="os-sub">Workflow operating system</span>
+                </div>
+              </div>
+            </div>
+            <div class="os-card-mock">
+              <div class="mock-frame lp-mockup-fleet-body">
+                <div class="mock-title-bar">
+                  <span class="mock-title">ledgerpy-os · fleet monitor</span>
+                  <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+                </div>
+                <div class="mock-body" style="padding:10px;">
+                  <div class="mock-toolbar" style="margin-bottom:8px;">
+                    <span class="mock-chip active">159 instances</span><span class="mock-chip">221 processes</span><span class="mock-chip">45 attention</span>
+                  </div>
+                  <div class="mock-grid" style="gap:6px;">
+                    <div class="mock-card"><span class="k">blocked</span><span class="v red">23</span></div>
+                    <div class="mock-card"><span class="k">failed</span><span class="v red">10</span></div>
+                    <div class="mock-card"><span class="k">suspended</span><span class="v amber">6</span></div>
+                    <div class="mock-card"><span class="k">walls</span><span class="v cyan">40</span></div>
+                    <div class="mock-card"><span class="k">claims</span><span class="v green">129</span></div>
+                    <div class="mock-card"><span class="k">leaf pass</span><span class="v green">281/473</span></div>
+                  </div>
+                  <div class="mock-divider"></div>
+                  <table class="mock-table">
+                    <thead><tr><th>pid</th><th>instance</th><th>state</th><th>pieces</th><th>verdict</th></tr></thead>
+                    <tbody>
+                      <tr><td>p_0001</td><td>AUTO-KIT-01</td><td><span class="mock-badge ok">decided</span></td><td>6 run / 0 reused</td><td>resolved</td></tr>
+                      <tr><td>p_0002</td><td>TAMPER-KIT-01</td><td><span class="mock-badge red">certifiedNo</span></td><td>2 run / 1 reused</td><td>wall</td></tr>
+                      <tr><td>p_0003</td><td>PAT-PAYONCE-01</td><td><span class="mock-badge ok">decided</span></td><td>1 run / 2 reused</td><td>pay-once</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="os-card-body">
+              <h3>What it does</h3>
+              <ul class="os-list">
+                <li><strong>Sealed specs</strong> — plain JSON workflow specs with semantic digest; execution changes are inside the digest, doc edits are not.</li>
+                <li><strong>Pay-once checkpoint reuse</strong> — resume from remaining work; same-namespace rerun executes 0 pieces and reuses all valid PASS checkpoints.</li>
+                <li><strong>Offline verification</strong> — stdlib-only <code>verify_kit.py</code> re-computes dossier digests and re-hashes CAS artifacts.</li>
+                <li><strong>Unsealed local runner</strong> — <code>sign=false</code>, <code>save=false</code>, no authority, no production rail.</li>
+              </ul>
+              <a href="ledgerpy-os.html" class="btn btn-gold btn-small" style="margin-top:8px">Open LedgerPy OS →</a>
+            </div>
+          </article>
+          <article class="os-card os-card-b">
+            <div class="os-card-head">
+              <span class="os-badge os-badge-paid">Certified</span>
+              <div class="os-identity">
+                <span class="os-mark" aria-hidden="true">🖥️</span>
+                <div>
+                  <span class="os-name">SCRV-ACE Console</span>
+                  <span class="os-sub">Mission control fleet monitor</span>
+                </div>
+              </div>
+            </div>
+            <div class="os-card-mock">
+              <div class="mock-frame lp-mockup-fleet-body">
+                <div class="mock-title-bar">
+                  <span class="mock-title">scrv-ace · mission control</span>
+                  <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+                </div>
+                <div class="mock-body" style="padding:10px;">
+                  <div class="mock-toolbar" style="margin-bottom:8px;">
+                    <span class="mock-chip">Side rail only</span><span class="mock-chip active">Hello gate</span><span class="mock-chip">Read-only</span>
+                  </div>
+                  <div class="mock-grid" style="gap:6px;">
+                    <div class="mock-card"><span class="k">gauge</span><span class="v cyan">5 rings</span></div>
+                    <div class="mock-card"><span class="k">workflows</span><span class="v green">8</span></div>
+                    <div class="mock-card"><span class="k">executions</span><span class="v cyan">80 rows</span></div>
+                    <div class="mock-card"><span class="k">replay</span><span class="v red">MISMATCH-RED</span></div>
+                  </div>
+                  <div class="mock-divider"></div>
+                  <table class="mock-table">
+                    <thead><tr><th>panel</th><th>purpose</th><th>status</th><th>tier</th></tr></thead>
+                    <tbody>
+                      <tr><td>Overview</td><td>gauge deck + sparkline</td><td><span class="mock-badge ok">dark</span></td><td>free</td></tr>
+                      <tr><td>Automation</td><td>n8n-style studio</td><td><span class="mock-badge ok">dark</span></td><td>free</td></tr>
+                      <tr><td>Regulatory</td><td>D/G/C matrix</td><td><span class="mock-badge ok">dark</span></td><td>free</td></tr>
+                      <tr><td>LedgerPy</td><td>fleet + replay</td><td><span class="mock-badge ok">dark</span></td><td>certified</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="os-card-body">
+              <h3>What it does</h3>
+              <ul class="os-list">
+                <li><strong>Side-rail mission control</strong> — one dark side rail, top telemetry bar, same-origin iframe work area; no duplicate top+side nav.</li>
+                <li><strong>Windows Hello gate</strong> — page-level and API-level sign-in with <code>lw_console</code> session cookie + <code>X-Console-Check</code> header.</li>
+                <li><strong>Integrity Replay</strong> — digest + CAS re-hash + real WAL <code>piece.reused</code> events + downloadable certificate (<code>OFFLINE-INTEGRITY-OK</code> / <code>MISMATCH-RED</code>).</li>
+                <li><strong>Read-only by design</strong> — reads journals/dossiers/CAS and re-hashes; never runs the engine or proprietary core.</li>
+              </ul>
+              <a href="#intake" class="btn btn-ghost btn-small" style="margin-top:8px">Request console demo →</a>
+            </div>
+          </article>
+        </div>
+        <p class="os-foot" style="margin-top:18px; text-align:center; color:#8CA3C4; font-size:0.88rem;">
+          One formal rail — LedgerPy OS seals the work, SCRV-ACE Console watches it. Verification is free forever; certification is paid.
+        </p>
+      </div>
+    </section>
+
     <!-- 5. 1-Click IDE & Agent Quickstart Copy-Paste Tabs -->
     <section class="section quickstart-section" id="quickstart" aria-labelledby="quickstart-heading">
       <div class="container">

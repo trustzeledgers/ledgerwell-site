@@ -969,6 +969,57 @@
       </div>
     </section>
 
+    <!-- Safety-case architecture: critical-infrastructure model -->
+    <section class="section safety-section" id="safety-case" aria-labelledby="safety-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Safety-case architecture · Critical-infrastructure model</span>
+          <h2 id="safety-heading">The same proof-and-fail-safe pattern as rail, avionics and secure kernels</h2>
+          <p>Formal proof does not replace sensors, redundancy or safe-state defaults — it proves the decision logic is correct, and the runtime is built to fail safe when a premise breaks. That is exactly how safety-critical infrastructure is assured, and how this stack is built.</p>
+        </div>
+
+        <div class="safety-grid">
+          <article class="safety-layer">
+            <span class="safety-layer-num">01 · PROVEN LOGIC</span>
+            <h3>Lean-checked decision rules</h3>
+            <p>Lean 4.36 machine-checks the boundary rules — <strong>1,313 theorems · 103 modules · 0 sorry</strong>, standard axioms only. The recorded external replay checks every declaration again through multiple independent kernels.</p>
+            <div class="safety-kernel-chips" aria-label="Replay kernels and checkers">
+              <span>lean default</span><span>lean --paranoid</span><span>lean4lean</span><span>nanoda · Rust</span><span>con-leche</span><span>con-ron</span>
+            </div>
+            <p class="safety-meta">32/32 export groups accepted by all six checker modes · 101 roots · 2,538 declarations · source abac52b559 · <strong>REPLAY COMPLETE</strong></p>
+          </article>
+
+          <article class="safety-layer">
+            <span class="safety-layer-num">02 · OPERATOR PREMISES</span>
+            <h3>Measured inputs stay honest</h3>
+            <p>Measurements, calibration, data quality, independence and real-world thresholds are <strong>operator premises</strong> — the equivalent of avionics sensors and rail track circuits. They are never presented as conclusions of the proof.</p>
+          </article>
+
+          <article class="safety-layer">
+            <span class="safety-layer-num">03 · FAIL-SAFE RUNTIME</span>
+            <h3>When a premise breaks, it stops</h3>
+            <p>Exact-rational arithmetic with no float drift, run budgets and human gates; missing evidence returns <code>NO-RECEIPT</code> / <code>THRESHOLD-REQUIRED</code>, tampering returns <code>REFUSED</code> / <code>MISMATCH-RED</code>, and a missing private core returns <code>LICENSE-REQUIRED</code>. The default is a safe stop — never a guessed pass.</p>
+          </article>
+
+          <article class="safety-layer">
+            <span class="safety-layer-num">04 · INDEPENDENT EVIDENCE</span>
+            <h3>An auditor re-checks offline</h3>
+            <p>Every run yields a content-addressed receipt; the free offline verifier, Replay certificates and the signed dossier let an external auditor recompute digests and replay integrity without trusting us or our servers.</p>
+          </article>
+        </div>
+
+        <div class="kernel-note">
+          <p><strong>How the multi-kernel replay works:</strong> <code>leanchecker</code> re-runs Lean's own kernel as an environment-tamper guard; <strong>lean4lean</strong> (Lean re-implemented in Lean), <strong>nanoda</strong> (an independent Rust checker), <strong>con-leche</strong> and <strong>con-ron</strong> (verified-mode checkers) are independent implementations — a false proof would have to fool all of them. The six sandboxed checker modes accepted all 32 export groups.</p>
+          <p class="precedent-line"><strong>Same assurance tradition as</strong> seL4 (Isabelle/HOL) · CompCert (Coq) · B-method rail interlocking · SPARK/Ada · TLA+ — each is checked by its own prover; those ecosystems' artifacts are not replayed by our kernels.</p>
+          <p class="safety-disclaimer">Multi-kernel replay strengthens our proof against a single-kernel defect. It is <strong>not</strong> DO-178C, EN 50128 or Common Criteria certification, and it does not certify the physical measurements — those remain a separate, independently assessed safety case.</p>
+          <div class="cta-row safety-cta">
+            <a class="btn btn-gold btn-small" href="https://github.com/trustzeledgers/ledgerwell-proof-bundle" target="_blank" rel="noopener noreferrer">Inspect the public proof bundle ↗</a>
+            <a class="btn btn-outline btn-small" href="#verifier">Run the live verifier</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Interactive Browser Receipt & Boundary Verifier -->
     <section class="section verifier-section" id="verifier" aria-labelledby="verifier-heading">
       <div class="container">

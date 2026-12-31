@@ -2119,3 +2119,35 @@ body.lightbox-open { overflow: hidden; }
   .ladder-price { font-size: 1.8rem; }
   .faq-item summary { font-size: 0.92rem; }
 }
+
+/* ---------- Safety-case / critical-infrastructure band ---------- */
+.safety-section { border-top: 1px solid var(--border-slate); }
+.safety-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+.safety-layer {
+  flex: 1 1 252px; min-width: 0; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(21, 36, 63, 0.6) 0%, rgba(17, 30, 54, 0.97) 100%);
+  border: 1px solid var(--border-slate); border-top: 2px solid rgba(212, 175, 55, 0.5);
+  border-radius: var(--radius); padding: 22px;
+}
+.safety-layer-num { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 10px; }
+.safety-layer h3 { margin: 0 0 10px; font-size: 1.04rem; line-height: 1.35; color: var(--offwhite); }
+.safety-layer p { margin: 0 0 10px; color: #C3CDDC; font-size: 0.87rem; line-height: 1.62; }
+.safety-layer p:last-child { margin-bottom: 0; }
+.safety-kernel-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.safety-kernel-chips span {
+  font-family: var(--font-mono); font-size: 0.66rem; color: #D7E0EE;
+  background: rgba(148, 163, 184, 0.1); border: 1px solid var(--border-slate);
+  border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+}
+.safety-meta { font-family: var(--font-mono) !important; font-size: 0.7rem !important; color: #8FA3C0 !important; line-height: 1.65 !important; }
+.kernel-note { margin-top: 20px; border: 1px solid var(--border-slate); border-radius: 14px; background: rgba(11, 21, 38, 0.55); padding: 18px 20px; }
+.kernel-note p { margin: 0 0 10px; color: #A9B8CE; font-size: 0.84rem; line-height: 1.68; }
+.kernel-note p:last-of-type { margin-bottom: 0; }
+.kernel-note code { font-size: 0.82em; }
+.precedent-line { padding-top: 10px; border-top: 1px dashed var(--border-slate); }
+.safety-disclaimer { color: #8FA3C0 !important; }
+.safety-cta { margin-top: 14px; }
+@media (max-width: 560px) {
+  .safety-layer { flex-basis: 100%; }
+  .kernel-note { padding: 16px; }
+}

@@ -796,6 +796,247 @@
       </div>
     </section>
 
+    <!-- LedgerPy OS — open-format workflow OS, free to verify, paid to certify -->
+    <section class="section lp-section" id="ledgerpy-os" aria-labelledby="lp-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">LedgerPy OS · Workflow Operating System</span>
+          <h2 id="lp-heading">Checked Work, <span class="gold-text">Paid Once</span>.</h2>
+          <p>A stdlib-only Python workflow OS that seals workflows, executes them in checkpointed pieces, and binds PASS results to content-addressed evidence. Verify offline forever — certify through the LedgerWell authority when you need it.</p>
+        </div>
+
+        <div class="lp-hero">
+          <div class="lp-hero-copy">
+            <span class="lp-eyebrow">Free to verify · Paid to certify</span>
+            <h3>Mission Control: Fleet, Replay &amp; Studio</h3>
+            <p>Read-only journal viewer, live fleet snapshot, integrity Replay with downloadable certificates, and n8n-style Automation Studio — never re-runs the certified core.</p>
+            <a href="ledgerpy-os.html" class="btn btn-gold btn-small">Open LedgerPy OS →</a>
+          </div>
+          <div class="lp-hero-screenshot lp-mockup-fleet">
+            <div class="lp-mockup lp-mockup-fleet-body">
+              <div class="mock-title-bar">
+                <span class="mock-title">ledgerpy-os · fleet monitor</span>
+                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+              </div>
+              <div class="mock-body">
+                <div class="mock-toolbar">
+                  <span class="mock-chip">159 instances</span>
+                  <span class="mock-chip">221 processes</span>
+                  <span class="mock-chip active">45 attention</span>
+                  <span class="mock-chip">44 reused</span>
+                  <span class="mock-chip">3 security</span>
+                </div>
+                <div class="mock-grid">
+                  <div class="mock-card"><span class="k">blocked</span><span class="v red">23</span></div>
+                  <div class="mock-card"><span class="k">failed</span><span class="v red">10</span></div>
+                  <div class="mock-card"><span class="k">suspended</span><span class="v amber">6</span></div>
+                  <div class="mock-card"><span class="k">walls</span><span class="v cyan">40</span></div>
+                  <div class="mock-card"><span class="k">claims</span><span class="v green">129</span></div>
+                  <div class="mock-card"><span class="k">leaf pass</span><span class="v green">281/473</span></div>
+                </div>
+                <div class="mock-divider"></div>
+                <table class="mock-table">
+                  <thead><tr><th>pid</th><th>instance</th><th>state</th><th>pieces</th><th>verdict</th></tr></thead>
+                  <tbody>
+                    <tr><td>p_0001</td><td>AUTO-KIT-01</td><td><span class="mock-badge ok">decided</span></td><td>6 run / 0 reused</td><td>resolved</td></tr>
+                    <tr><td>p_0002</td><td>TAMPER-KIT-01</td><td><span class="mock-badge red">certifiedNo</span></td><td>2 run / 1 reused</td><td>wall</td></tr>
+                    <tr><td>p_0003</td><td>PAT-PAYONCE-01</td><td><span class="mock-badge ok">decided</span></td><td>1 run / 2 reused</td><td>pay-once</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-features">
+          <article class="lp-feat-card">
+            <span class="lp-feat-icon" aria-hidden="true">🔒</span>
+            <h4>Sealed, content-addressed runs</h4>
+            <p>Plain JSON specs with a semantic digest — anything that changes execution is inside the digest; doc edits are not.</p>
+            <span class="lp-feat-tag free">Open format</span>
+          </article>
+          <article class="lp-feat-card">
+            <span class="lp-feat-icon" aria-hidden="true">🔄</span>
+            <h4>Pay-once checkpoint reuse</h4>
+            <p>Resume from remaining work. Same-namespace rerun executes 0 pieces and reuses all valid PASS checkpoints.</p>
+            <span class="lp-feat-tag free">Open runner</span>
+          </article>
+          <article class="lp-feat-card">
+            <span class="lp-feat-icon" aria-hidden="true">✅</span>
+            <h4>Offline integrity verification</h4>
+            <p>Exported kits ship stdlib-only <code>verify_kit.py</code> — <code>OFFLINE-INTEGRITY-OK</code> or loud <code>MISMATCH-RED</code>.</p>
+            <span class="lp-feat-tag free">Verify free forever</span>
+          </article>
+          <article class="lp-feat-card">
+            <span class="lp-feat-icon" aria-hidden="true">🛡️</span>
+            <h4>Human-in-the-loop governance</h4>
+            <p>CLI-only approval decisions and oversight capacity. Fail-closed: blocked, refused, or halted processes never silently retry.</p>
+            <span class="lp-feat-tag paid">Certified tier</span>
+          </article>
+          <article class="lp-feat-card">
+            <span class="lp-feat-icon" aria-hidden="true">📜</span>
+            <h4>Signed policy profiles</h4>
+            <p>Locked, authority-signed domain profiles with <code>profileSha256</code> bound into every receipt; unsigned or stale profiles fail closed.</p>
+            <span class="lp-feat-tag paid">Certified tier</span>
+          </article>
+          <article class="lp-feat-card">
+            <span class="lp-feat-icon" aria-hidden="true">📊</span>
+            <h4>Fleet monitor &amp; Replay</h4>
+            <p>Read-only journal viewer, live fleet snapshot, and integrity Replay with downloadable certificates — never re-runs the certified core.</p>
+            <span class="lp-feat-tag free">Open viewer</span>
+          </article>
+        </div>
+
+        <div class="lp-gallery">
+          <article class="lp-gallery-item">
+            <div class="mock-frame lp-mockup-fleet-body">
+              <div class="mock-title-bar">
+                <span class="mock-title">fleet · dashboard</span>
+                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+              </div>
+              <div class="mock-body" style="padding:10px;">
+                <div class="mock-toolbar" style="margin-bottom:8px;">
+                  <span class="mock-chip active">45 attention</span><span class="mock-chip">40 walls</span><span class="mock-chip">129 claims</span>
+                </div>
+                <div class="mock-grid" style="gap:6px;">
+                  <div class="mock-card"><span class="k">blocked</span><span class="v red">23</span></div>
+                  <div class="mock-card"><span class="k">failed</span><span class="v red">10</span></div>
+                  <div class="mock-card"><span class="k">suspended</span><span class="v amber">6</span></div>
+                  <div class="mock-card"><span class="k">reused</span><span class="v green">44</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <h4>Fleet dashboard</h4>
+              <p>Live read-only snapshot — instances, processes, attention feed, walls, claims, and piece reuse.</p>
+            </div>
+          </article>
+          <article class="lp-gallery-item">
+            <div class="mock-frame lp-mockup-fleet-body">
+              <div class="mock-title-bar">
+                <span class="mock-title">replay · integrity certificate</span>
+                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+              </div>
+              <div class="mock-body" style="padding:10px;">
+                <div class="mock-toolbar" style="margin-bottom:8px;">
+                  <span class="mock-badge red" style="margin-right:8px;">MISMATCH-RED</span>
+                  <span class="mock-chip">dossier digest</span>
+                </div>
+                <div class="mock-grid" style="gap:6px;">
+                  <div class="mock-card"><span class="k">sealed</span><span class="v red">1bea…9ea3</span></div>
+                  <div class="mock-card"><span class="k">recomputed</span><span class="v red">a4c1…ff22</span></div>
+                  <div class="mock-card"><span class="k">checkpoints</span><span class="v green">2/2 PASS</span></div>
+                  <div class="mock-card"><span class="k">artifacts</span><span class="v green">ok</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <h4>Replay integrity certificate</h4>
+              <p>Loud red on digest disagreement — never averaged into green. Downloadable JSON certificate.</p>
+            </div>
+          </article>
+          <article class="lp-gallery-item">
+            <div class="mock-frame lp-mockup-fleet-body">
+              <div class="mock-title-bar">
+                <span class="mock-title">automation · studio</span>
+                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+              </div>
+              <div class="mock-body" style="padding:10px;">
+                <div class="mock-toolbar" style="margin-bottom:8px;">
+                  <span class="mock-chip">8 workflows</span><span class="mock-chip active">canvas</span><span class="mock-chip">80 executions</span>
+                </div>
+                <div class="mock-grid" style="gap:6px;">
+                  <div class="mock-card"><span class="k">nodes</span><span class="v cyan">72</span></div>
+                  <div class="mock-card"><span class="k">edges</span><span class="v cyan">104</span></div>
+                  <div class="mock-card"><span class="k">zoom</span><span class="v">Fit</span></div>
+                  <div class="mock-card"><span class="k">pan</span><span class="v">drag</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <h4>Automation Studio</h4>
+              <p>n8n-style node canvas with typed nodes, bezier edges, zoom/pan/Fit, and live executions.</p>
+            </div>
+          </article>
+          <article class="lp-gallery-item">
+            <div class="mock-frame lp-mockup-fleet-body">
+              <div class="mock-title-bar">
+                <span class="mock-title">regulatory · matrix</span>
+                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
+              </div>
+              <div class="mock-body" style="padding:10px;">
+                <div class="mock-toolbar" style="margin-bottom:8px;">
+                  <span class="mock-chip">5 domains</span><span class="mock-chip active">20 clauses</span><span class="mock-chip">D/G/C</span>
+                </div>
+                <div class="mock-grid" style="gap:6px;">
+                  <div class="mock-card"><span class="k">SR 11-7</span><span class="v green">G</span></div>
+                  <div class="mock-card"><span class="k">AI Act</span><span class="v amber">D</span></div>
+                  <div class="mock-card"><span class="k">MiCA/RWA</span><span class="v cyan">C</span></div>
+                  <div class="mock-card"><span class="k">CBAM</span><span class="v amber">D</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <h4>Regulatory mapping matrix</h4>
+              <p>Control-mapping D/G/C cells with L1–L7 layer dots — control mappings only, not legal sign-off.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="lp-section-head" style="margin:28px 0 10px; font-size:1.15rem; color:var(--offwhite); display:flex; align-items:center; gap:8px;">
+          <span style="width:28px;height:28px;border-radius:6px;background:var(--gold);color:#0B1526;display:inline-flex;align-items:center;justify-content:center;font:700 0.85rem var(--font-mono);">T</span>
+          Free vs Certified
+        </h3>
+        <p style="color:#8CA3C4;font-size:0.9rem;max-width:60ch;margin-bottom:14px;">Verify free forever; certify when you need a signed authority anchor.</p>
+        <div class="lp-tiers">
+          <article class="lp-tier-card">
+            <span class="lp-tier-name">Free / MIT</span>
+            <div class="lp-tier-price">$0<sup>forever</sup></div>
+            <div class="lp-tier-sub">Open format, journal viewer, Replay runner, offline verifier, unsealed local runner.</div>
+            <ul class="lp-tier-list">
+              <li><span class="k">journal viewer</span><span class="v ok">read-only fleet monitor</span></li>
+              <li><span class="k">offline verifier</span><span class="v ok">verify_kit.py, stdlib-only</span></li>
+              <li><span class="k">unsealed runner</span><span class="v ok">sign=false, save=false</span></li>
+              <li><span class="k">replay</span><span class="v ok">MISMATCH-RED on body tamper</span></li>
+              <li><span class="k">license</span><span class="v">MIT-licensed surfaces only</span></li>
+            </ul>
+            <div class="lp-tier-sep"><span>never published</span></div>
+            <ul class="lp-tier-list" style="color:#FC8181;">
+              <li><span class="k">sealed kernel</span><span class="v limited">private core only</span></li>
+              <li><span class="k">signed profiles</span><span class="v limited">locked authority profiles</span></li>
+              <li><span class="k">production rail</span><span class="v limited">Ed25519/DSSE custody</span></li>
+              <li><span class="k">assurance dossier</span><span class="v limited">cleared-funds gate</span></li>
+            </ul>
+            <a href="ledgerpy-os.html#boundary" class="lp-tier-cta ghost">Read boundary doc →</a>
+          </article>
+          <article class="lp-tier-card featured">
+            <span class="lp-tier-badge">Best value</span>
+            <span class="lp-tier-name">Certified</span>
+            <div class="lp-tier-price">Contact<sup>per line</sup></div>
+            <div class="lp-tier-sub">Sealed kernel runs, approvals &amp; governance, signed policy profiles, production rail anchor, assurance dossier.</div>
+            <ul class="lp-tier-list">
+              <li><span class="k">sealed kernel</span><span class="v ok">dossiers + signed ledger rows</span></li>
+              <li><span class="k">approvals &amp; governor</span><span class="v ok">human-in-the-loop, CLI-only</span></li>
+              <li><span class="k">signed profiles</span><span class="v ok">profileSha256, validity windows</span></li>
+              <li><span class="k">production rail</span><span class="v ok">Ed25519 anchor + burn binding</span></li>
+              <li><span class="k">assurance dossier</span><span class="v ok">Trust Story PDF (cleared funds)</span></li>
+            </ul>
+            <div class="lp-tier-sep"><span>never published</span></div>
+            <ul class="lp-tier-list" style="color:#68D391;">
+              <li><span class="k">private core</span><span class="v ok">hash-pinned, never shipped</span></li>
+              <li><span class="k">proof scripts</span><span class="v ok">never exposed</span></li>
+              <li><span class="k">keys/seeds</span><span class="v ok">never copied or logged</span></li>
+            </ul>
+            <a href="index.html#intake" class="lp-tier-cta gold">Request certified demo →</a>
+          </article>
+        </div>
+
+        <p class="lp-tier-foot" style="margin-top:22px; text-align:center;">
+          Honesty: <code>productionDsseLeavesSpent: 0</code> in exported kits · HMAC dev bindings are not signatures · no Lean kernel proof of any run · core represented by SHA-256 pin only · control mappings are not legal/CBAM sign-off.
+        </p>
+      </div>
+    </section>
+
     <!-- 5. 1-Click IDE & Agent Quickstart Copy-Paste Tabs -->
     <section class="section quickstart-section" id="quickstart" aria-labelledby="quickstart-heading">
       <div class="container">

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LedgerPy OS — Checked Work, Paid Once | LedgerWell Verification Service (Abel Gutu Jemal)</title>
+  <meta name="description" content="LedgerPy OS is a stdlib-only Python workflow operating system for checked work that should be paid once: sealed workflows, checkpointed execution, content-addressed evidence, and offline verification. Verification is free forever; certification is paid.">
+  <meta name="theme-color" content="#0B1526">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="canonical" href="https://trustzeledgers.github.io/ledgerwell-site/ledgerpy-os.html">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation (matches index.html) -->
+  <header class="site-header" id="top">
+    <nav class="nav-inner container" id="site-nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="LedgerWell Verification Service (Abel Gutu Jemal) — Verify OS home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./logo.png" alt="" width="40" height="40" class="brand-logo" decoding="async">
+        </span>
+        <span class="brand-text">
+          <span class="brand-company">LedgerWell Verification Service (Abel Gutu Jemal)</span>
+          <span class="brand-sub"><span class="brand-os">Verify OS</span> <span class="brand-sep">·</span> Boundary &amp; Receipt Rail</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#governance" title="Formalized Decision, Governance &amp; Compliance">G · C · D</a></li>
+        <li><a href="index.html#proof" title="Proof">Proof</a></li>
+        <li><a href="index.html#verifier" title="Live Verifier">Live Verifier</a></li>
+        <li><a href="index.html#pillars" title="Offerings">Offerings</a></li>
+        <li><a href="ledgerpy-os.html" class="nav-cta" title="LedgerPy OS — open-format workflow OS, free to verify, paid to certify">LedgerPy OS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="lp-hero-heading">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            LedgerPy OS &nbsp;<span class="eyebrow-pill">Verify OS</span>
+          </div>
+          <h1 id="lp-hero-heading">Checked work, <span class="gold-text">paid once</span>.</h1>
+          <p class="hero-sub">A stdlib-only Python workflow OS that seals a workflow, executes it in checkpointed pieces, and binds PASS results to content-addressed evidence. Resume from checkpoints, reuse valid PASS results, and verify offline forever. Certification through the LedgerWell authority is paid.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#tiers">
+              Free vs Certified
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn btn-outline" href="index.html#intake">Request Certified Demo</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel card-glow" aria-label="LedgerPy OS free/certified boundary">
+          <div class="hero-panel-head">
+            <span class="mono-tag">LEDGERPY OS · WORKFLOW OS</span>
+            <span class="pill pill-gold">VERIFY FREE FOREVER</span>
+          </div>
+          <ol class="rail-steps">
+            <li class="rail-step">
+              <span class="rail-num">01</span>
+              <div><strong>Sealed workflow spec</strong><p>Plain JSON spec with a semantic digest — doc edits don’t invalidate proof namespaces; execution changes do.</p></div>
+              <code class="rail-chip">open format</code>
+            </li>
+            <li class="rail-step">
+              <span class="rail-num">02</span>
+              <div><strong>Checkpointed execution + pay-once reuse</strong><p>Resume from remaining work; re-run the same namespace and valid PASS checkpoints are reused instead of re-executed.</p></div>
+              <code class="rail-chip ok">reuse</code>
+            </li>
+            <li class="rail-step">
+              <span class="rail-num">03</span>
+              <div><strong>Content-addressed evidence</strong><p>Every checkpoint and artifact addressed by SHA-256; exported kits ship stdlib-only `verify_kit.py` for offline re-hash.</p></div>
+              <code class="rail-chip ok">CAS</code>
+            </li>
+            <li class="rail-step">
+              <span class="rail-num">04</span>
+              <div><strong>Certified authority layer</strong><p>Sealed dossiers, human-in-the-loop approvals, signed policy profiles, and production rail anchor — paid tier only.</p></div>
+              <code class="rail-chip">certified</code>
+            </li>
+          </ol>
+          <div class="hero-panel-foot mono-line">
+            <span>OFFLINE-INTEGRITY-OK</span><span>·</span><span>MISMATCH-RED</span><span>·</span><span>DOUBLE-COUNT-REFUSED</span>
+          </div>
+          <p class="hero-panel-note">Hard stops, never soft warnings. Missing evidence never upgrades to a pass.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="lp-features-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">LedgerPy OS · Features</span>
+          <h2 id="lp-features-heading">What the OS does</h2>
+          <p>Domain-free by design: the exact-rational floor rules never assume a business domain — your workflow spec supplies the workpieces, gates, thresholds, and evidence.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">⚡</div>
+            <h3>Sealed, content-addressed runs</h3>
+            <p>Workflow specs are plain JSON with a semantic digest. Anything that changes execution is inside the digest; doc edits are not.</p>
+            <ul class="pillar-list">
+              <li><strong>Free:</strong> open format &amp; spec schema</li>
+            </ul>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🔄</div>
+            <h3>Pay-once checkpoint reuse</h3>
+            <p>Stopped, suspended, or crashed runs resume from remaining work. Same-namespace rerun executes 0 pieces and reuses all valid PASS checkpoints.</p>
+            <ul class="pillar-list">
+              <li><strong>Free:</strong> open runner</li>
+            </ul>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">✅</div>
+            <h3>Offline integrity verification</h3>
+            <p>Exported kits ship stdlib-only `verify_kit.py` that re-computes dossier digests and re-hashes CAS artifacts — `OFFLINE-INTEGRITY-OK` or loud `MISMATCH-RED`.</p>
+            <ul class="pillar-list">
+              <li><strong>Free:</strong> verify free forever</li>
+            </ul>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🛡️</div>
+            <h3>Human-in-the-loop governance</h3>
+            <p>CLI-only approval decisions and oversight capacity. Fail-closed: blocked, refused, or halted processes never silently retry.</p>
+            <ul class="pillar-list">
+              <li><strong>Certified:</strong> paid tier only</li>
+            </ul>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">📜</div>
+            <h3>Signed policy profiles</h3>
+            <p>Locked, authority-signed domain profiles with `profileSha256` bound into every receipt; unsigned or stale profiles fail closed.</p>
+            <ul class="pillar-list">
+              <li><strong>Certified:</strong> paid tier only</li>
+            </ul>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">📊</div>
+            <h3>Fleet monitor &amp; Replay</h3>
+            <p>Read-only journal viewer, live fleet snapshot, and integrity Replay with downloadable certificates — never re-runs the certified core.</p>
+            <ul class="pillar-list">
+              <li><strong>Free:</strong> open viewer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaser screenshots -->
+    <section class="section" id="screenshots" aria-labelledby="lp-screenshots-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">LedgerPy OS · See it</span>
+          <h2 id="lp-screenshots-heading">Sample screens from the console</h2>
+          <p>Placeholder frames from the dark mission-control console. Replace with real captures before publish — none reveal internal paths, keys, or the certified core.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card" style="min-height:340px;display:flex;flex-direction:column">
+            <h3 style="margin-top:0">Mission Control console</h3>
+            <p class="label-muted">Side-rail fleet view, gauges, attention feed, workflow cards — dark digital HUD.</p>
+            <div style="flex:1;background:linear-gradient(135deg,#061427,#0a2140);border:1px solid var(--border-slate);border-radius:var(--radius-sm);display:grid;place-items:center;color:var(--muted);font-family:var(--font-mono);font-size:0.82rem;margin-top:12px">Screenshot: console mission shell / fleet overview</div>
+          </div>
+          <div class="pillar-card" style="min-height:340px;display:flex;flex-direction:column">
+            <h3 style="margin-top:0">Replay integrity certificate</h3>
+            <p class="label-muted">Dossier digest match, checkpoint PASS count, CAS re-hash, loud red MISMATCH when the sealed body disagrees.</p>
+            <div style="flex:1;background:linear-gradient(135deg,#061427,#0a2140);border:1px solid var(--border-slate);border-radius:var(--radius-sm);display:grid;place-items:center;color:var(--muted);font-family:var(--font-mono);font-size:0.82rem;margin-top:12px">Screenshot: Replay certificate — OK / MISMATCH-RED</div>
+          </div>
+          <div class="pillar-card" style="min-height:340px;display:flex;flex-direction:column">
+            <h3 style="margin-top:0">Automation Studio canvas</h3>
+            <p class="label-muted">Typed node palette, bezier edges, zoom/pan/Fit, live executions, six-strip Node Inspector.</p>
+            <div style="flex:1;background:linear-gradient(135deg,#061427,#0a2140);border:1px solid var(--border-slate);border-radius:var(--radius-sm);display:grid;place-items:center;color:var(--muted);font-family:var(--font-mono);font-size:0.82rem;margin-top:12px">Screenshot: n8n-style studio canvas + executions</div>
+          </div>
+          <div class="pillar-card" style="min-height:340px;display:flex;flex-direction:column">
+            <h3 style="margin-top:0">Regulatory mapping matrix</h3>
+            <p class="label-muted">D/G/C control-mapping cells with L1–L7 layer dots, evidence drawer, standing “not legal sign-off” disclaimer.</p>
+            <div style="flex:1;background:linear-gradient(135deg,#061427,#0a2140);border:1px solid var(--border-slate);border-radius:var(--radius-sm);display:grid;place-items:center;color:var(--muted);font-family:var(--font-mono);font-size:0.82rem;margin-top:12px">Screenshot: regulatory matrix view</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiers -->
+    <section class="intake-section" id="tiers" aria-labelledby="lp-tiers-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">LedgerPy OS · Pricing</span>
+          <h2 id="lp-tiers-heading">Free vs Certified</h2>
+          <p>Verify free forever; certify when you need a signed authority anchor.</p>
+        </div>
+        <div class="intake-grid">
+          <div class="brief-preview-card card-glow">
+            <div class="brief-preview-head">
+              <span class="mono-tag">FREE / MIT</span>
+            </div>
+            <h3 style="margin-top:6px">Free / MIT — $0, forever</h3>
+            <ul class="pillar-list gcd-list" style="color:#CBD5E1;font-size:0.9rem;line-height:1.7">
+              <li>Journal viewer, fleet monitor, Replay runner</li>
+              <li>Offline `verify_kit.py` (stdlib-only)</li>
+              <li>Unsealed local runner (`sign=false`)</li>
+              <li>Open spec / canonical hashing format</li>
+              <li>MIT-licensed surfaces only</li>
+            </ul>
+            <a href="#boundary" class="btn btn-gold btn-small" style="margin-top:10px">Read the boundary doc</a>
+          </div>
+          <div class="brief-preview-card card-glow" style="border:1px solid var(--border-gold)">
+            <div class="brief-preview-head">
+              <span class="mono-tag">CERTIFIED · PAID</span>
+            </div>
+            <h3 style="margin-top:6px">Certified — contact for terms</h3>
+            <ul class="pillar-list gcd-list" style="color:#CBD5E1;font-size:0.9rem;line-height:1.7">
+              <li>Sealed kernel runs + signed dossiers</li>
+              <li>Human-in-the-loop approvals &amp; governance</li>
+              <li>Locked authority-signed policy profiles</li>
+              <li>Production rail anchor &amp; burn binding</li>
+              <li>Certified Trust Story dossier (cleared funds)</li>
+            </ul>
+            <a href="index.html#intake" class="btn btn-gold btn-small" style="margin-top:10px">Request certified demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honesty boundary -->
+    <section class="section gcd-section" id="verify" aria-labelledby="lp-verify-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Honesty boundary</span>
+          <h2 id="lp-verify-heading">Verify offline — free forever</h2>
+          <p>No paywall, no phone-home, no license key required to verify. Public keys plus a copyable append-only registry.</p>
+        </div>
+        <div class="gcd-panel gcd-premises" style="max-width:820px">
+          <h3 class="gcd-panel-title">Honesty boundaries that travel with every artifact</h3>
+          <ul class="pillar-list gcd-list">
+            <li><strong>`productionDsseLeavesSpent: 0`</strong> in exported kits.</li>
+            <li>HMAC bindings are labeled `HMAC-SHA256-dev-binding` and never count as digital signatures (`signatureVerified: false`).</li>
+            <li>A passing Python run does <strong>not</strong> claim a Lean kernel proof of that run (`leanKernelCheckedHere: false`).</li>
+            <li>`verify_kit.py` is stdlib-only and re-runs AST-extracted pure law independently of `kernel.py`.</li>
+            <li>Regulatory cells are control mappings only — never legal, statutory, CBAM, or accredited sign-off.</li>
+            <li>The core is represented by a SHA-256 pin only (`coreSha256` / `trust_manifest.json`); it is never executed or copied by open surfaces.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release boundary link -->
+    <section class="section" id="boundary" aria-labelledby="lp-boundary-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Release boundary</span>
+          <h2 id="lp-boundary-heading">What’s open, what’s certified, what’s never published</h2>
+          <p>The exact free/certified file split, the CLI factoring plan, and the pre-publish gate live in the release boundary document.</p>
+        </div>
+        <div class="gcd-panel card-glow" style="max-width:860px">
+          <h3 class="gcd-panel-title">LEDGERPY_OS_RELEASE_BOUNDARY.md</h3>
+          <p class="gcd-panel-note">Free tier: format &amp; spec schema, journal viewer + Replay runner, offline verifier, unsealed local runner. Certified tier: sealed kernel runs, approvals &amp; governor, signed policy profiles, production rail anchor, assurance dossier.</p>
+          <p class="gcd-panel-note">Never published: private core, proof scripts, methodology, calibration internals, keys/seeds, `configs/local-machine/`, console check key / rail token.</p>
+          <div style="margin-top:16px">
+            <a class="btn btn-gold btn-small" href="#">Download boundary doc</a>
+            <a class="btn btn-ghost btn-small" href="index.html#intake">Request certified demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (matches index.html) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-title">
+        <img src="./logo.png" alt="" width="32" height="32" class="footer-logo" decoding="async">
+        <div>
+          <strong>LedgerWell Verification Service (Abel Gutu Jemal)</strong>
+          <p>LedgerPy OS · stdlib-only workflow operating system · Verification is free forever · Certification is paid</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#verifier">Live Verifier</a>
+        <a href="index.html#governance">G · C · D</a>
+        <a href="https://github.com/trustzeledgers" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="ledgerpy-os.html#boundary">Release boundary</a>
+      </div>
+      <div class="footer-bottom">
+        <p>LedgerPy OS · stdlib-only workflow operating system · LedgerWell Verification Service (Abel Gutu Jemal) · Addis Ababa, ET · trustledgers@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle (matches index.html behavior)
+    (function(){
+      var toggle = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', function(){
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open === true ? 'true' : 'false');
+      });
+      // Close on link click
+      links.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

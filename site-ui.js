@@ -240,3 +240,17 @@
     }
   });
 })();
+
+/* Proof teaser deep-links: select the matching real verifier preset as the anchor scrolls to it. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest('[data-proof-preset]') : null;
+    if (!trigger) return;
+    var key = trigger.getAttribute('data-proof-preset');
+    var presetBtn = document.getElementById('preset-' + key);
+    if (presetBtn) {
+      // Defer so the default anchor navigation (#verifier) proceeds; the preset's own handler loads + verifies.
+      setTimeout(function () { presetBtn.click(); }, 0);
+    }
+  });
+})();

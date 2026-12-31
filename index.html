@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LedgerPy OS + SCRV-ACE Console | LedgerWell Verify OS — Checked Work, Verified Free Forever</title>
-  <meta name="description" content="LedgerPy OS (checked-work workflow OS) and SCRV-ACE Console (read-only mission control) on one formal rail: Lean 4.36 proofs (1,313 theorems, 103 modules, 0 sorry), live and offline receipt verifiers. Verification is free forever; certification is paid.">
+  <title>Prove Every Run. Never Redo Work. | LedgerWell Verification</title>
+  <meta name="description" content="When your model run, audit or carbon report finishes, prove to anyone — offline and forever — that this exact result came from this exact process. Checkpointed workflows resume in seconds; tamper-evident receipts and a free offline verifier.">
   <meta name="theme-color" content="#0B1526">
-  <meta property="og:title" content="LedgerPy OS + SCRV-ACE Console — Checked Work, Verified Free Forever">
-  <meta property="og:description" content="LedgerPy OS workflow OS and SCRV-ACE mission-control console on one formal rail. Try the live verifier free or download the free offline verifier.">
+  <meta property="og:title" content="Prove Every Run. Never Redo Work. — LedgerWell Verification">
+  <meta property="og:description" content="Prove the exact result came from the exact process — offline, forever. Checkpointed runs, tamper-evident receipts, and a free offline verifier for quant, carbon, RWA and AI-agent work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trustzeledgers.github.io/ledgerwell-site/">
   <meta property="og:site_name" content="LedgerWell Verification Service — Verify OS">
@@ -23,8 +23,8 @@
   <script src="./site-ui.js" defer></script>
   <link rel="canonical" href="https://trustzeledgers.github.io/ledgerwell-site/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LedgerPy OS + SCRV-ACE Console — Checked Work, Verified Free Forever">
-  <meta name="twitter:description" content="Two operating systems on one formal rail. Verification is free forever; certification is paid.">
+  <meta name="twitter:title" content="Prove Every Run. Never Redo Work. — LedgerWell">
+  <meta name="twitter:description" content="Prove the exact result came from the exact process — offline, forever. Free verifier; paid Proof Sprints, Pilots and enterprise rail.">
   <meta name="twitter:image" content="https://trustzeledgers.github.io/ledgerwell-site/assets/og-card.jpg">
   <script type="application/ld+json">
   {
@@ -148,6 +148,67 @@
           </div>
           <p class="hero-panel-note">Real capture from the local SCRV-ACE mission-control console (read-only viewer surfaces). LedgerPy OS seals and checkpoints the work; SCRV-ACE watches it — never re-runs the certified core.</p>
         </aside>      </div>
+    </section>
+
+    <!-- Buyer pain -> outcome strip (plain English) -->
+    <section class="section buyer-strip-section" id="buyer-outcomes" aria-label="Why buyers use LedgerWell">
+      <div class="container">
+        <h2 class="sr-only">Why buyers use LedgerWell</h2>
+        <div class="buyer-pain-grid">
+          <article class="buyer-pain-card">
+            <span class="buyer-pain-num" aria-hidden="true">01</span>
+            <h3>Stop scrambling for audits</h3>
+            <p>Regulators, banks, and clients don't trust screenshots. Hand them a single offline receipt that proves your output matches the exact code and inputs — and loudly flags any tampering.</p>
+          </article>
+          <article class="buyer-pain-card">
+            <span class="buyer-pain-num" aria-hidden="true">02</span>
+            <h3>Never pay for the same run twice</h3>
+            <p>Checked steps are saved automatically. If a 5-hour job crashes or a rerun shares the same inputs, you resume from the last verified checkpoint in seconds instead of starting over.</p>
+          </article>
+          <article class="buyer-pain-card">
+            <span class="buyer-pain-num" aria-hidden="true">03</span>
+            <h3>Zero vendor lock-in. Zero data uploaded.</h3>
+            <p>Everything runs locally inside your own walls. Anyone can verify your proof bundle offline using a free, open script — no cloud account, no hidden API, no data exposure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-second proof teaser: deep-links into the real Web Crypto verifier presets -->
+    <section class="section proof-band" id="proof-30s" aria-labelledby="proof-30s-heading">
+      <div class="container">
+        <div class="section-head proof-head">
+          <span class="section-kicker">See it in 30 seconds · No signup</span>
+          <h2 id="proof-30s-heading">Don't trust our claims. Watch the system catch a bad result.</h2>
+          <p>Three real receipts are checked entirely in your browser with Web Crypto. Pick a scenario, read the verdict, then change one number and watch it refuse.</p>
+        </div>
+        <div class="proof-grid">
+          <a class="proof-teaser" href="#verifier" data-proof-preset="carbon">
+            <span class="proof-tag bad">DOUBLE-COUNT-REFUSED</span>
+            <h3>Carbon credit claimed twice</h3>
+            <p>Two projects claim the same tonne across registries. The cross-registry gate refuses the retirement before it becomes a credit.</p>
+            <span class="proof-run">Run this proof →</span>
+          </a>
+          <a class="proof-teaser" href="#verifier" data-proof-preset="manifold">
+            <span class="proof-tag warn">NO-RECEIPT · z = 10.74</span>
+            <h3>Model drift past the risk floor</h3>
+            <p>A volume-regime model drifts beyond its threshold with no valid receipt. The gate returns NO-RECEIPT — never a fabricated pass.</p>
+            <span class="proof-run">Run this proof →</span>
+          </a>
+          <a class="proof-teaser" href="#verifier" data-proof-preset="polymarket">
+            <span class="proof-tag ok">VALID → TAMPER → REFUSED</span>
+            <h3>One changed number in an audit body</h3>
+            <p>A clean receipt verifies VALID. In the verifier, click <strong>Tamper Body Value</strong> — a single edited field breaks the digest and it refuses.</p>
+            <span class="proof-run">Open the live verifier →</span>
+          </a>
+        </div>
+        <ol class="proof-steps">
+          <li><span class="proof-step-num" aria-hidden="true">1</span><div><strong>Seal the run</strong> — code, inputs and thresholds are bound by one content digest.</div></li>
+          <li><span class="proof-step-num" aria-hidden="true">2</span><div><strong>Receipt + checkpoint</strong> — every step is saved; a crash resumes in seconds, not hours.</div></li>
+          <li><span class="proof-step-num" aria-hidden="true">3</span><div><strong>Anyone verifies offline</strong> — one receipt and one free open verifier, forever.</div></li>
+        </ol>
+        <p class="proof-note">Runs locally in your browser — nothing is uploaded. The downloadable offline HTML verifier works with no connection at all.</p>
+      </div>
     </section>
 
     <!-- 4b. Formalized Decision, Governance & Compliance (Three Lines, One Rail) -->
@@ -1043,17 +1104,17 @@
     <section class="section pillars-section" id="pillars" aria-labelledby="pillars-heading">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">Commercial Pillars</span>
-          <h2 id="pillars-heading">Audit &amp; Verification Offerings</h2>
-          <p>Four institutional rails built on the same Lean 4.36 boundary semantics and fail-closed cryptographic discipline.</p>
+          <span class="section-kicker">What it does for your team</span>
+          <h2 id="pillars-heading">Proof for the four places a wrong number is expensive</h2>
+          <p>Pick the outcome you need to defend. Every engagement ends in an offline-verifiable receipt and an auditor-ready dossier — not a slide deck. The technical detail stays one layer down for your engineers and auditors.</p>
         </div>
         <div class="pillars-grid">
           <article class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 26h24M7 26V14m6 12V9m6 17V12m6 14V6"/><path d="M6 11l6-5 6 4 8-6" stroke="#D4AF37"/></svg>
             </div>
-            <h3>Quantitative &amp; SR 26-2 Model Risk Floors</h3>
-            <p>Separate parameter precision from model-class validity. Fail-closed floor admissibility for model risk management and validation evidence.</p>
+            <h3>Model-risk floors &amp; reproducible quant evidence</h3>
+            <p>Prove the floor, drift gate and exact inputs behind a trading or risk call — and refuse cleanly when the receipt is missing. Separate a precise number from a model-class-valid result.</p>
             <ul class="pillar-list">
               <li>P4 residual-structure detector: <code>z &gt; 4</code> uncertain, <code>z &gt; 6</code> false</li>
               <li>Anti-TBC separation against shuffle nulls (<code>anti_tbc_separates</code>)</li>
@@ -1066,8 +1127,8 @@
             <div class="pillar-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="14" width="22" height="13" rx="3"/><path d="M10 14V9a6 6 0 0 1 12 0v5"/><circle cx="16" cy="20" r="2" fill="currentColor"/></svg>
             </div>
-            <h3>Tokenized RWA &amp; Zero-PII Private Pool Audits</h3>
-            <p>Issuer-signed invariant attestations over committed pool aggregates. Investors and auditors verify offline without accessing investor PII.</p>
+            <h3>RWA &amp; private-pool proof without exposing investors</h3>
+            <p>Show issuers, custodians and auditors that reserves, buffers and concentration limits hold — using committed aggregate attestations that reveal no investor PII.</p>
             <ul class="pillar-list">
               <li>Collateral ratio, liquidity buffer, and borrower concentration bounds</li>
               <li>Salted SHA-256 aggregate commitments bound to Ed25519 receipts</li>
@@ -1080,8 +1141,8 @@
             <div class="pillar-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3l10 5v8c0 6.5-4.2 11-10 13C10.2 27 6 22.5 6 16V8l10-5z"/><path d="M11 16l3.5 3.5L21 13" stroke="#D4AF37" stroke-width="2"/></svg>
             </div>
-            <h3>Carbon Credit &amp; Registry Double-Count Audits</h3>
-            <p>Strict serial-level and cross-registry integrity gates. Duplicate serials, double retirements, and bridge lock conflicts short-circuit certification.</p>
+            <h3>Carbon &amp; compliance audits that survive scrutiny</h3>
+            <p>Prove a credit wasn't double-counted, a bridge retirement matched, or a reported number wasn't quietly changed — with one receipt an auditor verifies offline.</p>
             <ul class="pillar-list">
               <li><code>DOUBLE-COUNT-REFUSED</code> on duplicate serials, double retirement, or lock conflicts</li>
               <li>Unverified bridges, parcel/vintage overlaps, and status drift fail closed</li>
@@ -1094,8 +1155,8 @@
             <div class="pillar-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h24M4 20h24M12 4v24M20 4v24" opacity="0.45"/><rect x="9" y="9" width="14" height="14" rx="3" fill="#0B1526" stroke="#D4AF37"/></svg>
             </div>
-            <h3>Freemium Prediction &amp; Agent Guardrail MCP Suite (<code>16</code> Free / <code>36</code> Certified)</h3>
-            <p>Drop-in stdio MCP servers for coding agents and quant desks: 13 fail-closed guardrail tools plus 52 formalized prediction capabilities.</p>
+            <h3>AI agents that can't quietly overstep</h3>
+            <p>Give every agent action a budget, an approval gate and a receipt. Blocked, refused or halted steps never silently retry — and the whole run is replayable.</p>
             <ul class="pillar-list">
               <li><code>16</code> free offline deterministic modes — zero API key, zero network calls</li>
               <li><code>36</code> certified modes gated by <code>LEDGERWELL_API_KEY</code> — fail closed <code>NO-RECEIPT</code> without a key</li>
@@ -1229,6 +1290,108 @@ python3 verifier/verify_bundle.py</code></pre>
             </div>
             <p class="footnote">On Windows, run <code>python verifier/verify_bundle.py</code>. Rail-MCP receipts with Lamport-Merkle and physical-cost burn signatures require the rail vendor modules and fail closed as not verifiable when those primitives are absent.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ways to work with us / offer ladder -->
+    <section class="section offers-section" id="offers" aria-labelledby="offers-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Ways to work with us</span>
+          <h2 id="offers-heading">Start free. Prove us on one scope. Scale to the rail.</h2>
+          <p>Verification is free forever. You pay only for done-for-you operator work, signed dossiers, and production authority — never for the ability to check the result yourself.</p>
+        </div>
+        <div class="ladder-grid">
+          <article class="ladder-card">
+            <span class="ladder-tier">Free · Forever</span>
+            <div class="ladder-price">$0</div>
+            <p class="ladder-desc">Verify any receipt offline, use the open format and 16 free MCP modes, and the read-only console viewers.</p>
+            <ul class="ladder-list">
+              <li>Live + offline receipt verifier</li>
+              <li>Open spec, decision rules, kit verifier</li>
+              <li>Read-only fleet, Replay &amp; regulatory views</li>
+            </ul>
+            <a class="btn btn-outline btn-small ladder-cta" href="#verifier">Try the live proof</a>
+          </article>
+          <article class="ladder-card ladder-featured">
+            <span class="ladder-tier">Proof Sprint · Fixed scope</span>
+            <div class="ladder-price">$5,000</div>
+            <p class="ladder-desc">One workflow or one audit scope — a carbon batch, an RWA pool, a model decision, or an agent policy — sealed and delivered with a signed dossier.</p>
+            <ul class="ladder-list">
+              <li>One scope, fixed price, ~5 business days</li>
+              <li>Offline-verifiable receipt + PDF dossier</li>
+              <li>One review call · bank transfer / PDF invoice</li>
+            </ul>
+            <a class="btn btn-gold btn-small ladder-cta" href="#sprint-checkout">Order a Proof Sprint</a>
+          </article>
+          <article class="ladder-card">
+            <span class="ladder-tier">30-Day Pilot / Audit</span>
+            <div class="ladder-price">from $15K</div>
+            <p class="ladder-desc">Team-, registry-, pool- or platform-wide proof with the console, Replay, auditor-ready mapping and a signed bundle. Typical scopes $25K–$50K.</p>
+            <ul class="ladder-list">
+              <li>Carbon &amp; RWA first, then AI agents; quant last</li>
+              <li>Console + fleet replay + control mappings</li>
+              <li>Human-in-the-loop governance setup</li>
+            </ul>
+            <a class="btn btn-outline btn-small ladder-cta" href="#intake">Book a 30-Day Pilot</a>
+          </article>
+          <article class="ladder-card">
+            <span class="ladder-tier">Enterprise Rail · Annual</span>
+            <div class="ladder-price">$50K–$250K+<span class="ladder-per">/yr</span></div>
+            <p class="ladder-desc">Org-wide license, private sealed core, locked signed profiles, production DSSE/rail anchors, SLA and integration support.</p>
+            <ul class="ladder-list">
+              <li>Private core via pinned hash + license key</li>
+              <li>Production anchor only after cleared funds</li>
+              <li>Console SSO, audit support, training</li>
+            </ul>
+            <a class="btn btn-ghost btn-small ladder-cta" href="#intake">Talk to us</a>
+          </article>
+        </div>
+        <p class="ladder-foot">Prices are starting-list scope, not a final quote. Production DSSE/rail anchors are issued only after cleared bank credit; regulatory cells are control mappings, not legal, statutory, CBAM or accredited sign-off.</p>
+      </div>
+    </section>
+
+    <!-- Buyer FAQ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-kicker">Questions buyers &amp; auditors ask</span>
+          <h2 id="faq-heading">Straight answers before you book</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I have to trust you or your servers?</summary>
+            <div class="faq-answer"><p>No. Verification runs in your browser or an offline HTML file using SHA-256 and signature checks on your own machine. Receipts are content-addressed and the reference verifier is open source. Nothing in the live verifier is uploaded.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is this a blockchain or a token?</summary>
+            <div class="faq-answer"><p>No token and no crypto payment. It uses ordinary cryptographic hashes, Ed25519 signatures and an optional append-only rail anchor. Sprints and pilots are paid by USD bank transfer against an official PDF invoice.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What data leaves my environment?</summary>
+            <div class="faq-answer"><p>The browser verifier sends nothing. Operator-run sprints work only on the scope you provide; receipts bind digests and can use salted aggregate commitments so investor PII stays out. Never send private keys, seed phrases or secret API keys with an order.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What does the Lean proof actually guarantee?</summary>
+            <div class="faq-answer"><p>Lean 4.36 proves the boundary rules relative to stated hypotheses — 1,313 theorems, 103 modules, 0 sorry. Real-world measurements, calibration, independence and thresholds are operator premises, not proof conclusions; a Python run is not a Lean kernel proof (<code>leanKernelCheckedHere: false</code>). Those limits are printed in every dossier.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What if a run crashes, or someone tampers with a result?</summary>
+            <div class="faq-answer"><p>Checkpointed workflows resume from the last verified step in seconds and reuse valid PASS pieces. If a sealed body or digest is altered, the verifier returns <code>REFUSED</code> / <code>MISMATCH-RED</code> — tampering is loud, never averaged into a pass.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is free, and what do I pay for?</summary>
+            <div class="faq-answer"><p>Free forever: the offline verifier, open format and decision rules, the kit verifier, 16 MCP modes and read-only console viewers. Paid: done-for-you Proof Sprints, signed dossiers, the 30-Day Pilot, the private sealed core, locked signed profiles and production rail anchors.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How fast do I get something, and how do I pay?</summary>
+            <div class="faq-answer"><p>A fixed-scope Proof Sprint typically delivers within 5 business days of scope lock; a Pilot runs about 30 days. We issue a PDF invoice with USD bank / SWIFT instructions; the production anchor and final signed release follow confirmed cleared credit — never screenshots or pledges.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can it fit our existing stack?</summary>
+            <div class="faq-answer"><p>Yes: stdlib Python, an offline HTML verifier, VS Code and Open VSX extensions, stdio MCP servers, and a local read-only web console. Deeper integration, SSO and rail deployment are scoped inside a Pilot or Enterprise agreement.</p></div>
+          </details>
         </div>
       </div>
     </section>

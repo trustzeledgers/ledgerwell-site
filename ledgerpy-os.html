@@ -6,10 +6,41 @@
   <title>LedgerPy OS — Checked Work, Paid Once | LedgerWell Verification Service (Abel Gutu Jemal)</title>
   <meta name="description" content="LedgerPy OS is a stdlib-only Python workflow operating system for checked work that should be paid once: sealed workflows, checkpointed execution, content-addressed evidence, and offline verification. Verification is free forever; certification is paid.">
   <meta name="theme-color" content="#0B1526">
+  <meta property="og:title" content="LedgerPy OS — Checked Work, Paid Once | Free to Verify, Paid to Certify">
+  <meta property="og:description" content="Stdlib-only Python workflow OS: sealed specs, pay-once checkpoint reuse, content-addressed evidence, offline verification. Runs alongside the read-only SCRV-ACE Console on one formal rail.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://trustzeledgers.github.io/ledgerwell-site/ledgerpy-os.html">
+  <meta property="og:site_name" content="LedgerWell Verification Service — Verify OS">
+  <meta property="og:image" content="https://trustzeledgers.github.io/ledgerwell-site/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Checked work. Verified free. — LedgerPy OS and SCRV-ACE Console beside a real mission-control console capture">
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.add('js-enabled');</script>
+  <script src="./site-ui.js" defer></script>
   <link rel="canonical" href="https://trustzeledgers.github.io/ledgerwell-site/ledgerpy-os.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LedgerPy OS — Checked Work, Paid Once | Verification is free forever">
+  <meta name="twitter:description" content="Open-format workflow OS with offline kit verification and free read-only console viewers; paid certification on one formal rail.">
+  <meta name="twitter:image" content="https://trustzeledgers.github.io/ledgerwell-site/assets/og-card.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LedgerPy OS",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Platform-independent (Python 3 standard library)",
+    "url": "https://trustzeledgers.github.io/ledgerwell-site/ledgerpy-os.html",
+    "description": "Stdlib-only Python workflow operating system with sealed specs, checkpointed pay-once reuse, content-addressed evidence, and offline kit verification.",
+    "author": { "@type": "Organization", "name": "LedgerWell Verification Service" },
+    "offers": [
+      { "@type": "Offer", "name": "Free open-format and verifier tier", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Certified authority tier (pilot scope)", "priceSpecification": { "@type": "PriceSpecification", "description": "Contact for certification scope and quote" } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -34,7 +65,8 @@
         <li><a href="index.html#proof" title="Proof">Proof</a></li>
         <li><a href="index.html#verifier" title="Live Verifier">Live Verifier</a></li>
         <li><a href="index.html#pillars" title="Offerings">Offerings</a></li>
-        <li><a href="ledgerpy-os.html" class="nav-cta" title="LedgerPy OS — open-format workflow OS, free to verify, paid to certify">LedgerPy OS</a></li>
+        <li><a href="ledgerpy-os.html" aria-current="page" title="LedgerPy OS — open-format workflow OS, free to verify, paid to certify">LedgerPy OS</a></li>
+        <li><a href="index.html#intake" class="nav-cta">Pilot Audit</a></li>
       </ul>
     </nav>
   </header>
@@ -58,6 +90,10 @@
             </a>
             <a class="btn btn-outline" href="index.html#intake">Request Certified Demo</a>
           </div>
+          <div class="hero-dl-row">
+            <a href="downloads/ledgerwell-governance-verifier.html" download>Download Free Offline Verifier</a>
+            <a href="#screenshots">See real console captures ↓</a>
+          </div>
         </div>
 
         <aside class="hero-panel card-glow" aria-label="LedgerPy OS free/certified boundary">
@@ -78,7 +114,7 @@
             </li>
             <li class="rail-step">
               <span class="rail-num">03</span>
-              <div><strong>Content-addressed evidence</strong><p>Every checkpoint and artifact addressed by SHA-256; exported kits ship stdlib-only `verify_kit.py` for offline re-hash.</p></div>
+              <div><strong>Content-addressed evidence</strong><p>Every checkpoint and artifact addressed by SHA-256; exported kits ship stdlib-only <code>verify_kit.py</code> for offline re-hash.</p></div>
               <code class="rail-chip ok">CAS</code>
             </li>
             <li class="rail-step">
@@ -123,7 +159,7 @@
           <div class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">✅</div>
             <h3>Offline integrity verification</h3>
-            <p>Exported kits ship stdlib-only `verify_kit.py` that re-computes dossier digests and re-hashes CAS artifacts — `OFFLINE-INTEGRITY-OK` or loud `MISMATCH-RED`.</p>
+            <p>Exported kits ship stdlib-only <code>verify_kit.py</code> that re-computes dossier digests and re-hashes CAS artifacts — <code>OFFLINE-INTEGRITY-OK</code> or loud <code>MISMATCH-RED</code>.</p>
             <ul class="pillar-list">
               <li><strong>Free:</strong> verify free forever</li>
             </ul>
@@ -139,7 +175,7 @@
           <div class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">📜</div>
             <h3>Signed policy profiles</h3>
-            <p>Locked, authority-signed domain profiles with `profileSha256` bound into every receipt; unsigned or stale profiles fail closed.</p>
+            <p>Locked, authority-signed domain profiles with <code>profileSha256</code> bound into every receipt; unsigned or stale profiles fail closed.</p>
             <ul class="pillar-list">
               <li><strong>Certified:</strong> paid tier only</li>
             </ul>
@@ -161,101 +197,53 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">LedgerPy OS · See it</span>
-          <h2 id="lp-screenshots-heading">Sample screens from the console</h2>
-          <p>Placeholder frames from the dark mission-control console. Replace with real captures before publish — none reveal internal paths, keys, or the certified core.</p>
+          <h2 id="lp-screenshots-heading">Real screens from the SCRV-ACE Console</h2>
+          <p>Real captures from the local SCRV-ACE mission-control console (not mockups). Read-only viewer surfaces are part of the Free tier. Click any screenshot to zoom; no local paths, keys, or private core internals are shown.</p>
         </div>
         <div class="lp-gallery">
-          <article class="lp-gallery-item">
-            <div class="mock-frame lp-mockup-fleet-body">
-              <div class="mock-title-bar">
-                <span class="mock-title">fleet · dashboard</span>
-                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
-              </div>
-              <div class="mock-body" style="padding:10px;">
-                <div class="mock-toolbar" style="margin-bottom:8px;">
-                  <span class="mock-chip active">45 attention</span><span class="mock-chip">40 walls</span><span class="mock-chip">129 claims</span>
-                </div>
-                <div class="mock-grid" style="gap:6px;">
-                  <div class="mock-card"><span class="k">blocked</span><span class="v red">23</span></div>
-                  <div class="mock-card"><span class="k">failed</span><span class="v red">10</span></div>
-                  <div class="mock-card"><span class="k">suspended</span><span class="v amber">6</span></div>
-                  <div class="mock-card"><span class="k">reused</span><span class="v green">44</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="mock-caption">
-              <h4>Fleet dashboard</h4>
-              <p>Live read-only snapshot — instances, processes, attention feed, walls, claims, and piece reuse.</p>
+          <article class="lp-gallery-item shot-card">
+            <button type="button" class="shot-zoom" data-lightbox aria-label="Zoom screenshot: Overview HUD — mission control">
+              <img class="shot-img" src="./assets/screenshots/scrv-ace-overview.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Real SCRV-ACE Console Overview HUD showing 93% fleet health rings, KPI tiles, and green decision counters">
+            </button>
+            <div class="shot-caption">
+              <h4>Overview HUD — mission control</h4>
+              <p>Real read-only Overview HUD: 93% fleet health across 222 processes (10 failed) and 82 green decisions on one dark rail.</p>
             </div>
           </article>
-          <article class="lp-gallery-item">
-            <div class="mock-frame lp-mockup-fleet-body">
-              <div class="mock-title-bar">
-                <span class="mock-title">replay · integrity certificate</span>
-                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
-              </div>
-              <div class="mock-body" style="padding:10px;">
-                <div class="mock-toolbar" style="margin-bottom:8px;">
-                  <span class="mock-badge red" style="margin-right:8px;">MISMATCH-RED</span>
-                  <span class="mock-chip">dossier digest</span>
-                </div>
-                <div class="mock-grid" style="gap:6px;">
-                  <div class="mock-card"><span class="k">sealed</span><span class="v red">1bea…9ea3</span></div>
-                  <div class="mock-card"><span class="k">recomputed</span><span class="v red">a4c1…ff22</span></div>
-                  <div class="mock-card"><span class="k">checkpoints</span><span class="v green">2/2 PASS</span></div>
-                  <div class="mock-card"><span class="k">artifacts</span><span class="v green">ok</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="mock-caption">
-              <h4>Replay integrity certificate</h4>
-              <p>Loud red on digest disagreement — never averaged into green. Downloadable JSON certificate.</p>
+          <article class="lp-gallery-item shot-card">
+            <button type="button" class="shot-zoom" data-lightbox aria-label="Zoom screenshot: LedgerPy fleet KPI header">
+              <img class="shot-img" src="./assets/screenshots/ledgerpy-fleet-kpi.webp" width="1800" height="482" loading="lazy" decoding="async" alt="Real LedgerPy fleet KPI header showing 160 instances, 222 processes, 130 claims, 40 walls and 44 reused pieces">
+            </button>
+            <div class="shot-caption">
+              <h4>LedgerPy fleet KPI header</h4>
+              <p>Live read-only fleet header: 160 instances, 222 processes, 130 claims, 40 walls, 23 blocked, 10 failed, 6 suspended, and 44 reused pieces (cropped above local path columns).</p>
             </div>
           </article>
-          <article class="lp-gallery-item">
-            <div class="mock-frame lp-mockup-fleet-body">
-              <div class="mock-title-bar">
-                <span class="mock-title">automation · studio</span>
-                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
-              </div>
-              <div class="mock-body" style="padding:10px;">
-                <div class="mock-toolbar" style="margin-bottom:8px;">
-                  <span class="mock-chip">8 workflows</span><span class="mock-chip active">canvas</span><span class="mock-chip">80 executions</span>
-                </div>
-                <div class="mock-grid" style="gap:6px;">
-                  <div class="mock-card"><span class="k">nodes</span><span class="v cyan">72</span></div>
-                  <div class="mock-card"><span class="k">edges</span><span class="v cyan">104</span></div>
-                  <div class="mock-card"><span class="k">zoom</span><span class="v">Fit</span></div>
-                  <div class="mock-card"><span class="k">pan</span><span class="v">drag</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="mock-caption">
-              <h4>Automation Studio</h4>
-              <p>n8n-style node canvas with typed nodes, bezier edges, zoom/pan/Fit, and live executions.</p>
+          <article class="lp-gallery-item shot-card">
+            <button type="button" class="shot-zoom" data-lightbox aria-label="Zoom screenshot: Integrity Replay — red wall (tamper drill)">
+              <img class="shot-img" src="./assets/screenshots/replay-mismatch-red.webp" width="1700" height="932" loading="lazy" decoding="async" alt="Real Integrity Replay screen showing MISMATCH-RED during controlled tamper drill RED-TAMPER-BODY-01">
+            </button>
+            <div class="shot-caption">
+              <h4>Integrity Replay — red wall (tamper drill)</h4>
+              <p>Controlled tamper drill <code>RED-TAMPER-BODY-01</code>: a body edit trips loud <code>MISMATCH-RED</code> on sealed body digest change with a downloadable JSON certificate.</p>
             </div>
           </article>
-          <article class="lp-gallery-item">
-            <div class="mock-frame lp-mockup-fleet-body">
-              <div class="mock-title-bar">
-                <span class="mock-title">regulatory · matrix</span>
-                <div class="mock-dots"><div class="mock-dot red"></div><div class="mock-dot amber"></div><div class="mock-dot green"></div></div>
-              </div>
-              <div class="mock-body" style="padding:10px;">
-                <div class="mock-toolbar" style="margin-bottom:8px;">
-                  <span class="mock-chip">5 domains</span><span class="mock-chip active">20 clauses</span><span class="mock-chip">D/G/C</span>
-                </div>
-                <div class="mock-grid" style="gap:6px;">
-                  <div class="mock-card"><span class="k">SR 11-7</span><span class="v green">G</span></div>
-                  <div class="mock-card"><span class="k">AI Act</span><span class="v amber">D</span></div>
-                  <div class="mock-card"><span class="k">MiCA/RWA</span><span class="v cyan">C</span></div>
-                  <div class="mock-card"><span class="k">CBAM</span><span class="v amber">D</span></div>
-                </div>
-              </div>
+          <article class="lp-gallery-item shot-card">
+            <button type="button" class="shot-zoom" data-lightbox aria-label="Zoom screenshot: Automation Studio canvas">
+              <img class="shot-img" src="./assets/screenshots/automation-studio.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Real Automation Studio canvas showing typed workflow nodes and edges">
+            </button>
+            <div class="shot-caption">
+              <h4>Automation Studio canvas</h4>
+              <p>Typed node canvas with bezier edges and execution history. Studio viewer and Replay are free read-only surfaces; certified execution belongs to the sealed kernel.</p>
             </div>
-            <div class="mock-caption">
+          </article>
+          <article class="lp-gallery-item shot-card">
+            <button type="button" class="shot-zoom" data-lightbox aria-label="Zoom screenshot: Regulatory mapping matrix">
+              <img class="shot-img" src="./assets/screenshots/regulatory-matrix.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Real Regulatory mapping matrix showing D/G/C control-mapping cells">
+            </button>
+            <div class="shot-caption">
               <h4>Regulatory mapping matrix</h4>
-              <p>Control-mapping D/G/C cells with L1–L7 layer dots — control mappings only, not legal sign-off.</p>
+              <p>D/G/C control-mapping cells with L1–L7 layer dots — control mappings only, never legal, statutory, CBAM, or accredited sign-off.</p>
             </div>
           </article>
         </div>
@@ -275,10 +263,10 @@
             <span class="lp-tier-name">Free / MIT</span>
             <div class="lp-tier-price">$0<sup>forever</sup></div>
             <div class="lp-tier-sub">Open format, journal viewer, Replay runner, offline verifier, unsealed local runner.</div>
-            <ul class="lp-tier-list">
+            <ul class="lp-tier-list grow">
               <li><span class="k">journal viewer</span><span class="v ok">read-only fleet monitor</span></li>
               <li><span class="k">offline verifier</span><span class="v ok">verify_kit.py, stdlib-only</span></li>
-              <li><span class="k">unsealed runner</span><span class="v ok">sign=false, save=false</span></li>
+              <li><span class="k">unsealed runner</span><span class="v ok"><code>run-local</code> with <code>sign=false</code></span></li>
               <li><span class="k">replay</span><span class="v ok">MISMATCH-RED on body tamper</span></li>
               <li><span class="k">license</span><span class="v">MIT-licensed surfaces only</span></li>
             </ul>
@@ -289,14 +277,16 @@
               <li><span class="k">production rail</span><span class="v limited">Ed25519/DSSE custody</span></li>
               <li><span class="k">assurance dossier</span><span class="v limited">cleared-funds gate</span></li>
             </ul>
-            <a href="#boundary" class="lp-tier-cta ghost">Read boundary doc →</a>
+            <a href="downloads/ledgerwell-governance-verifier.html" download class="lp-tier-cta gold">Download Free Offline Verifier</a>
+            <a href="index.html#verifier" class="lp-tier-cta ghost">Try Live Verifier (free)</a>
+            <a href="index.html#intake" class="lp-tier-cta ghost">Request Free Tier (early access)</a>
           </article>
           <article class="lp-tier-card featured">
             <span class="lp-tier-badge">Best value</span>
             <span class="lp-tier-name">Certified</span>
             <div class="lp-tier-price">Contact<sup>per line</sup></div>
             <div class="lp-tier-sub">Sealed kernel runs, approvals &amp; governance, signed policy profiles, production rail anchor, assurance dossier.</div>
-            <ul class="lp-tier-list">
+            <ul class="lp-tier-list grow">
               <li><span class="k">sealed kernel</span><span class="v ok">dossiers + signed ledger rows</span></li>
               <li><span class="k">approvals &amp; governor</span><span class="v ok">human-in-the-loop, CLI-only</span></li>
               <li><span class="k">signed profiles</span><span class="v ok">profileSha256, validity windows</span></li>
@@ -305,7 +295,7 @@
             </ul>
             <div class="lp-tier-sep"><span>never published</span></div>
             <ul class="lp-tier-list" style="color:#68D391;">
-              <li><span class="k">private core</span><span class="v ok">hash-pinned, never shipped</span></li>
+              <li><span class="k">private core</span><span class="v ok">hash-pinned (<code>coreSha256</code>), never shipped</span></li>
               <li><span class="k">proof scripts</span><span class="v ok">never exposed</span></li>
               <li><span class="k">keys/seeds</span><span class="v ok">never copied or logged</span></li>
             </ul>
@@ -313,7 +303,7 @@
           </article>
         </div>
         <p class="lp-tier-foot" style="margin-top:22px; text-align:center;">
-          Honesty: <code>productionDsseLeavesSpent: 0</code> in exported kits · HMAC dev bindings are not signatures · no Lean kernel proof of any run · core represented by SHA-256 pin only · control mappings are not legal/CBAM sign-off.
+          Honesty: <code>productionDsseLeavesSpent: 0</code> in exported kits · HMAC dev bindings labeled <code>HMAC-SHA256-dev-binding</code> are not digital signatures (<code>signatureVerified: false</code>) · Python runs report <code>leanKernelCheckedHere: false</code> (no Lean kernel proof of a Python run) · proprietary core referenced by <code>coreSha256</code> pin name only · control mappings are not legal/statutory/CBAM sign-off.
         </p>
       </div>
     </section>
@@ -329,12 +319,12 @@
         <div class="gcd-panel gcd-premises" style="max-width:820px">
           <h3 class="gcd-panel-title">Honesty boundaries that travel with every artifact</h3>
           <ul class="pillar-list gcd-list">
-            <li><strong>`productionDsseLeavesSpent: 0`</strong> in exported kits.</li>
-            <li>HMAC bindings are labeled `HMAC-SHA256-dev-binding` and never count as digital signatures (`signatureVerified: false`).</li>
-            <li>A passing Python run does <strong>not</strong> claim a Lean kernel proof of that run (`leanKernelCheckedHere: false`).</li>
-            <li>`verify_kit.py` is stdlib-only and re-runs AST-extracted pure law independently of `kernel.py`.</li>
+            <li><strong><code>productionDsseLeavesSpent: 0</code></strong> in exported kits.</li>
+            <li>HMAC bindings are labeled <code>HMAC-SHA256-dev-binding</code> and never count as digital signatures (<code>signatureVerified: false</code>).</li>
+            <li>A passing Python run does <strong>not</strong> claim a Lean kernel proof of that run (<code>leanKernelCheckedHere: false</code>).</li>
+            <li><code>verify_kit.py</code> is stdlib-only and re-runs AST-extracted pure law independently of <code>kernel.py</code>.</li>
             <li>Regulatory cells are control mappings only — never legal, statutory, CBAM, or accredited sign-off.</li>
-            <li>The core is represented by a SHA-256 pin only (`coreSha256` / `trust_manifest.json`); it is never executed or copied by open surfaces.</li>
+            <li>The proprietary core is referenced by a SHA-256 pin name only (<code>coreSha256</code> in the trust manifest); it is never executed or copied by open surfaces.</li>
           </ul>
         </div>
       </div>
@@ -346,14 +336,16 @@
         <div class="section-head">
           <span class="section-kicker">Release boundary</span>
           <h2 id="lp-boundary-heading">What’s open, what’s certified, what’s never published</h2>
-          <p>The exact free/certified file split, the CLI factoring plan, and the pre-publish gate live in the release boundary document.</p>
+          <p>This section summarizes our local release boundary policy (an internal governance document, not published for download). Below is the public summary of the Free vs Certified split.</p>
         </div>
         <div class="gcd-panel card-glow" style="max-width:860px">
-          <h3 class="gcd-panel-title">LEDGERPY_OS_RELEASE_BOUNDARY.md</h3>
-          <p class="gcd-panel-note">Free tier: format &amp; spec schema, journal viewer + Replay runner, offline verifier, unsealed local runner. Certified tier: sealed kernel runs, approvals &amp; governor, signed policy profiles, production rail anchor, assurance dossier.</p>
-          <p class="gcd-panel-note">Never published: private core, proof scripts, methodology, calibration internals, keys/seeds, `configs/local-machine/`, console check key / rail token.</p>
-          <div style="margin-top:16px">
-            <a class="btn btn-gold btn-small" href="#">Download boundary doc</a>
+          <h3 class="gcd-panel-title">Release boundary summary</h3>
+          <p class="gcd-panel-note"><strong>Free / MIT surfaces:</strong> spec &amp; canonical format, <code>decision.py</code>, <code>laws/*</code>, journal/VFS/checkpoint/process/resource modules, <code>kit.py</code> + stdlib-only <code>verify_kit.py</code>, read-only console viewer surfaces (Overview, Automation viewer/Replay, LedgerPy fleet viewer, regulatory mappings, mission shell), and unsealed local runs (<code>run-local</code> with <code>sign=false</code>).</p>
+          <p class="gcd-panel-note"><strong>Certified (paid) surfaces:</strong> sealed kernel, governor &amp; approvals, ledger &amp; caps modules, private-key signing, locked signed policy profiles, paid MCP tools, fail-closed licensed proprietary core (<code>coreSha256</code> pin), production Ed25519/DSSE rail anchor, and the certified Trust Story PDF dossier (cleared-funds gate).</p>
+          <p class="gcd-panel-note"><strong>Never published:</strong> private core, proof scripts, methodology, calibration internals, keys/seeds, local machine configurations, console session secrets, or rail tokens.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold btn-small" href="index.html#verifier">Try Live Verifier</a>
+            <a class="btn btn-ghost btn-small" href="downloads/ledgerwell-governance-verifier.html" download>Download Offline Verifier</a>
             <a class="btn btn-ghost btn-small" href="index.html#intake">Request certified demo</a>
           </div>
         </div>
@@ -383,6 +375,15 @@
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close screenshot preview">&times;</button>
+      <div class="lightbox-img-wrap"><img id="lightbox-img" alt=""></div>
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script>
     // Mobile nav toggle (matches index.html behavior)

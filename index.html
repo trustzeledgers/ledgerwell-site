@@ -1488,6 +1488,72 @@ python3 verifier/verify_bundle.py</code></pre>
       </div>
     </section>
 
+    <!-- Vendor verification, procurement & payment trust -->
+    <section class="section trust-section" id="trust" aria-labelledby="trust-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Vendor verification · Procurement &amp; AP</span>
+          <h2 id="trust-heading">Verify the company, the invoice, and the payment — before you pay.</h2>
+          <p>Institutional buyers and auditors need a verifiable vendor, not a free-mail invoice. Here is the public vendor record and our anti-fraud payment procedure. Every technical deliverable is independently verifiable offline.</p>
+        </div>
+        <div class="pillars-grid trust-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🏛️</div>
+            <h3>Registered vendor</h3>
+            <p><strong>LedgerWell Verification Service (Abel Gutu Jemal)</strong> is a registered sole proprietorship in Addis Ababa, Ethiopia.</p>
+            <ul class="pillar-list">
+              <li>Business license <code>MT/AA/14/707/50355613/2018</code></li>
+              <li>Principal registration <code>AACATB/1/0268081/2018</code></li>
+              <li>Commercial &amp; trade-name registration <code>AACATB/1/0268081/2018</code></li>
+              <li>Verified contact <code>+251 911 157 857</code></li>
+            </ul>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🧾</div>
+            <h3>What you buy &amp; how you pay</h3>
+            <p>Fixed-scope <strong>$5,000 Proof Sprints</strong>, <strong>$15K+ 30-day pilots/audits</strong>, and enterprise rail agreements.</p>
+            <ul class="pillar-list">
+              <li>USD bank transfer (SWIFT / FCY) against an official PDF invoice</li>
+              <li>Milestone billing available (e.g. 50/50; 30/40/30 on pilots)</li>
+              <li>W-8BEN and registration documents available for vendor onboarding</li>
+              <li>No crypto required; this site never handles card data</li>
+            </ul>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🔏</div>
+            <h3>Signed invoices &amp; anti-BEC</h3>
+            <p>Bank details appear <strong>only on the signed invoice</strong> — never in a plain email or chat message.</p>
+            <ul class="pillar-list">
+              <li>Invoices are Ed25519-signed and verifiable with the free offline verifier</li>
+              <li>We never change bank details by email alone</li>
+              <li>Any change is confirmed by phone/video to <code>+251 911 157 857</code> plus a pre-shared verification word</li>
+              <li>Match the beneficiary name to the registered vendor before paying</li>
+            </ul>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🛡️</div>
+            <h3>Independent verification &amp; security</h3>
+            <p>You do not have to trust this website or our email. Every receipt, seal and signed bundle verifies offline.</p>
+            <ul class="pillar-list">
+              <li><a class="inline-link" href="#verifier">Run the live receipt verifier</a> or download the offline HTML</li>
+              <li><a class="inline-link" href="https://github.com/trustzeledgers/ledgerwell-proof-bundle" target="_blank" rel="noopener noreferrer">Public proof bundle ↗</a></li>
+              <li>Send no private keys, seeds, card data or investor PII by email or form</li>
+              <li>Security reports via a private GitHub security advisory on the proof bundle</li>
+            </ul>
+          </article>
+        </div>
+        <div class="gcd-panel trust-onboard">
+          <h3 class="gcd-panel-title">AP / vendor-onboarding checklist</h3>
+          <p class="gcd-panel-note">Procurement can request, before PO or payment: certificate of registration, tax identification, a bank confirmation letter matching the legal beneficiary, a W-8BEN (foreign sole proprietor), a mutual NDA / data-handling note, and an MSA/SOW with milestone terms. Each invoice carries a unique number, scope, milestone, currency and a signed bank-detail fingerprint. First-time buyers may use milestone terms or an independent escrow service agreed in the SOW. Production work is released against cleared funds — never against a screenshot or a remittance claim.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold btn-small" href="#intake">Start a pilot / request invoice</a>
+            <a class="btn btn-outline btn-small" href="#verifier">Verify a receipt first</a>
+            <a class="btn btn-ghost btn-small" href="https://github.com/trustzeledgers/ledgerwell-proof-bundle" target="_blank" rel="noopener noreferrer">Inspect proof bundle ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. Pilot Audit & LEDGERWELL_API_KEY Request Form -->
     <section class="section intake-section" id="intake" aria-labelledby="intake-heading">
       <div class="container">
@@ -1685,6 +1751,7 @@ python3 verifier/verify_bundle.py</code></pre>
         <a href="https://github.com/trustzeledgers/ledgerwell-mcp" target="_blank" rel="noopener noreferrer">13-Tool MCP</a>
         <a href="https://github.com/trustzeledgers/ledgerwell-predict-mcp" target="_blank" rel="noopener noreferrer">Predict MCP</a>
         <a href="https://github.com/trustzeledgers/ledgerwell-site" target="_blank" rel="noopener noreferrer">Site Source</a>
+        <a href="#trust">Vendor &amp; payments</a>
         <a href="https://marketplace.visualstudio.com/items?itemName=trustzeledgers.ledgerwell-verifiers" target="_blank" rel="noopener noreferrer">VS Marketplace</a>
         <a href="https://open-vsx.org/namespace/trustzeledgers" target="_blank" rel="noopener noreferrer">Open VSX</a>
       </div>

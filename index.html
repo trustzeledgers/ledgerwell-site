@@ -1020,6 +1020,44 @@
       </div>
     </section>
 
+    <!-- Quantum-aware physical-cost defence (public-safe summary of the L4/L5/L7 stack) -->
+    <section class="section qdef-section" id="quantum-defence" aria-labelledby="qdef-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Quantum-aware defence · Physical cost, not conjecture</span>
+          <h2 id="qdef-heading">When the algorithm breaks, the physics still holds.</h2>
+          <p>Most quantum defences ask you to trust that a mathematical problem stays hard. This stack prices the attacker's physical work instead — so the floor does not depend on guessing which algorithms a future machine will run.</p>
+        </div>
+        <div class="qdef-grid">
+          <article class="qdef-card">
+            <span class="qdef-num">01 · ENERGY FLOOR</span>
+            <h3>A cost no computation removes</h3>
+            <p>Every irreversible operation has a thermodynamic minimum energy cost. A finite attacker budget therefore caps the work — and the bound is the same whether the attacker runs classical or quantum hardware, because it never inspects the algorithm.</p>
+          </article>
+          <article class="qdef-card">
+            <span class="qdef-num">02 · SEQUENTIAL CHAIN</span>
+            <h3>No parallel shortcut to forgery</h3>
+            <p>Forging a receipt requires traversing a burn chain whose steps depend on the previous one. Wall-clock time is at least linear in depth for any schedule and any number of processors — the same <code>chain_makespan</code> law the Lean stack proves.</p>
+          </article>
+          <article class="qdef-card">
+            <span class="qdef-num">03 · ONE EXACT GATE</span>
+            <h3><code>p* = 1/√35 ≈ 0.169</code></h3>
+            <p>Below the 15-to-1 distillation threshold, error contracts round after round; at or above the gate, no coherent shortcut exists at any cost. The exact value is proven; the deployed <code>0.14</code> setting is an explicitly labelled prudence derating, not a theorem.</p>
+          </article>
+          <article class="qdef-card">
+            <span class="qdef-num">04 · RENEWABLE DEPTH</span>
+            <h3>No fixed lifetime</h3>
+            <p>For every attacker advance there is a deeper defence depth that defeats it. Security at scale comes from the defender's ability to raise the depth <code>N</code> — the defence is renewed, not replaced, with no fixed lifetime.</p>
+          </article>
+        </div>
+        <p class="qdef-honest"><strong>Honest boundary:</strong> we do <em>not</em> claim “quantum-proof” or “unbreakable”. This is a physical-cost defence whose bounds are conditional on named premises — a finite energy budget, an irreducible per-step cost, a sequential burn chain and the exact gate. The deployed derating is an assumption, the physical measurements are operator premises, and the defence renews by increasing depth. What is proven is the structure; the rest is labelled, measured and replayed.</p>
+        <div class="cta-row qdef-cta">
+          <a class="btn btn-gold btn-small" href="#fold-layers-panel">Explore the seven-layer proof →</a>
+          <a class="btn btn-outline btn-small" href="https://github.com/trustzeledgers/ledgerwell-proof-bundle" target="_blank" rel="noopener noreferrer">Inspect the public proof bundle ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Interactive Browser Receipt & Boundary Verifier -->
     <section class="section verifier-section" id="verifier" aria-labelledby="verifier-heading">
       <div class="container">

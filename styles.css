@@ -2151,3 +2151,29 @@ body.lightbox-open { overflow: hidden; }
   .safety-layer { flex-basis: 100%; }
   .kernel-note { padding: 16px; }
 }
+
+/* ---------- Quantum-aware physical-cost defence band ---------- */
+#fold-layers-panel { scroll-margin-top: 92px; }
+.qdef-section { border-top: 1px solid var(--border-slate); }
+.qdef-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+.qdef-card {
+  flex: 1 1 252px; min-width: 0; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(13, 34, 52, 0.62) 0%, rgba(12, 26, 44, 0.97) 100%);
+  border: 1px solid var(--border-slate); border-top: 2px solid rgba(73, 227, 255, 0.45);
+  border-radius: var(--radius); padding: 22px;
+}
+.qdef-num { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em; color: #7fdcff; margin-bottom: 10px; }
+.qdef-card h3 { margin: 0 0 10px; font-size: 1.04rem; line-height: 1.35; color: var(--offwhite); }
+.qdef-card p { margin: 0; color: #C3CDDC; font-size: 0.87rem; line-height: 1.62; }
+.qdef-card code { font-size: 0.86em; }
+.qdef-honest {
+  margin: 20px 0 0; padding: 15px 18px; border-radius: 12px;
+  border-left: 3px solid var(--gold); background: rgba(212, 175, 55, 0.07);
+  color: #D7E0EE; font-size: 0.86rem; line-height: 1.65;
+}
+.qdef-honest strong { color: var(--gold-bright); }
+.qdef-cta { margin-top: 16px; }
+@media (max-width: 560px) {
+  .qdef-card { flex-basis: 100%; }
+  .qdef-honest { padding: 13px 14px; font-size: 0.82rem; }
+}

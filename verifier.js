@@ -2043,17 +2043,17 @@
 
   const SPRINT_PRESETS = {
     D: {
-      label: 'Decision Boundary Sprint — USD $1,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
+      label: 'Decision Boundary Sprint — USD $5,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
       short: 'Decision Boundary Sprint',
       useCase: 'Decision Line Pilot'
     },
     G: {
-      label: 'Governance Boundary Sprint — USD $1,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
+      label: 'Governance Boundary Sprint — USD $5,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
       short: 'Governance Boundary Sprint',
       useCase: 'Governance Core Pilot'
     },
     C: {
-      label: 'Compliance Dossier Sprint — USD $1,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
+      label: 'Compliance Dossier Sprint — USD $5,000 fixed scope (operator-run; payment by USD bank transfer to FCY account)',
       short: 'Compliance Dossier Sprint',
       useCase: 'Compliance Dossier Pilot'
     }
@@ -2098,7 +2098,7 @@
     const body = lines.join('\n');
 
     const subject = sprint
-      ? 'Sprint invoice request: ' + sprint.short + ' ($1,000 USD) — ' + (org || name || 'Ledgerwell Verify OS')
+      ? 'Sprint invoice request: ' + sprint.short + ' ($5,000 USD) — ' + (org || name || 'Ledgerwell Verify OS')
       : useCase === 'Enterprise API Key'
         ? 'API key request: ledgerwell-predict-mcp — ' + (org || 'Enterprise inquiry')
         : 'Pilot audit inquiry (' + useCase + ') — ' + (org || name || 'Ledgerwell Verify OS');

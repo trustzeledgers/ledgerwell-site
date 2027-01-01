@@ -71,7 +71,7 @@
 
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}
   .card h3{margin:0 0 6px;font-size:17px}
   .card p{margin:6px 0;color:var(--mut);font-size:13.5px}
   .metrics{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
@@ -93,6 +93,7 @@
   .verdict .code{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:15px}
   .verdict.good{border-color:#1d6b4f;background:linear-gradient(180deg,#0c2a20,#0a1d18)}
   .verdict.bad{border-color:#7a2c3a;background:linear-gradient(180deg,#2c1219,#1d0d12)}
+.verdict.warn{border-color:#8a6420;background:linear-gradient(180deg,#2b2110,#1b160c)}
   .receipt{margin-top:11px;font-size:11.5px;color:var(--dim);background:#060a12;border:1px dashed var(--line);border-radius:10px;padding:10px;word-break:break-all}
   .receipt .k{color:var(--cyan)}
   .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
@@ -129,6 +130,7 @@
   figcaption{font-size:11.5px;color:var(--dim);margin-top:7px}
   footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--dim);font-size:12.5px}
   .kvs{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:12.5px;margin-top:8px}
+.kvs>*{min-width:0;overflow-wrap:anywhere}
   .kvs dt{color:var(--dim)}.kvs dd{margin:0;color:var(--mut)}
   @media (max-width:920px){.hero .row,.grid2,.grid3,.stack,.copygrid{grid-template-columns:1fr}.twocol{columns:1}.switchgrid{grid-template-columns:1fr}nav.links{display:none}}
 </style>
@@ -161,7 +163,7 @@
         <a class="btn ghost" href="#verify">How verification works</a>
       </div>
       <div class="badges">
-        <span class="pill green">Pilot tests 12/12</span>
+        <span class="pill green">Pilot tests 24/24</span>
         <span class="pill green">Compose e2e 9/9 · Postgres</span>
         <span class="pill violet">Lean replay 32/32 · 6 checkers</span>
         <span class="pill cyan">LeanPy kits offline-verified</span>
@@ -208,7 +210,7 @@
         </div>
         <label class="f">Failure class</label>
         <select id="c01-class">
-          <option>Fingerprint mismatch</option><option>Record mismatch</option><option>FIN mismatch</option>
+          <option value="fingerprint">Fingerprint mismatch</option><option value="record">Record mismatch</option><option value="fin">FIN mismatch</option>
         </select>
         <label class="f">Counter language (packet tag)</label>
         <select id="c01-lang">
@@ -269,7 +271,7 @@
         </ul>
         <div class="note">Scope is <b>partner onboarding only</b> — not citizen enrolment. The reusable connector + verifier SDK is the product; the Fayda sandbox/eSignet connection is confirmed during immersion.</div>
         <h3 style="margin-top:18px">Reusable assets already in the stack</h3>
-        <p>DSSE PAE sign/verify · JSON Schema contract · golden test-vector plan · offline kit verifier · containerised reference services · public receipt verifier.</p>
+        <p>DSSE PAE sign/verify · JSON Schema contract · 10 offline-verified golden vectors · local C01/C02 scenario service · offline kit verifier · containerised reference services · public receipt verifier.</p>
       </div>
     </div>
   </div>
@@ -297,7 +299,7 @@
           <li><b>First-instalment repayment</b><span>Outcome can be bound to the same receipt chain.</span></li>
           <li><b>Decision time + consent completion</b><span>One-call verify; nonce-bound consent prevents replay.</span></li>
         </ul>
-        <div class="note info">Real run today: <span class="mono">python test_pilot.py</span> (12/12) and the Compose e2e (9/9 with Postgres). The in-browser law is the same precedence, but uses a non-cryptographic demo fingerprint.</div>
+        <div class="note info">Real runs today: 24/24 host tests (including live gateway integration), Compose e2e 9/9 with Postgres, and 512/512 live parity across all 2^9 switch combinations against the hardened pinned verifier (0 mismatches). This public page runs the in-browser model (non-cryptographic demo fingerprint); the one-command Python live runner (<span class="mono">tools/live_demo.py</span>) serves the real Ed25519 DSSE + SQL services locally.</div>
       </div>
     </div>
   </div>
@@ -311,7 +313,7 @@
   <div class="copygrid">
     <div class="card">
       <h3>1 · Runtime pilot (real crypto + DB)</h3>
-      <pre class="cmd"><span class="c"># host suite: 12 tests incl. concurrent replay</span>
+      <pre class="cmd"><span class="c"># host suite: 24 tests incl. live gateway + concurrent parity</span>
 python -m unittest discover -p "test_*.py"
 
 <span class="c"># container e2e: 9 checks + Postgres receipt</span>
@@ -396,7 +398,7 @@ python verifier/verify_bundle.py</pre>
     <div class="card tier">
       <span class="tag kernel">Cost law</span>
       <h4>Pay-once economics, measured</h4>
-      <p>Shared-base law C/N+p vs C+p measured at N=500/750/1000 (357–628× process/keygen setup ratio) with a hash-pinned validator — kept distinct from verifier latency, which is still to benchmark.</p>
+      <p>Shared-base law C/N+p vs C+p measured at N=500/750/1000 (357–628× process/keygen setup ratio) with a hash-pinned validator — kept distinct from real /verify latency (now measured: p50 16.6 ms / p95 35.0 ms loopback HTTP + SQLite, no IT-ZK proof).</p>
       <div class="where">MEASURED_SHARED_BASE.md · validate_benchmark_reporting.py</div>
     </div>
   </div>
@@ -418,7 +420,7 @@ python verifier/verify_bundle.py</pre>
       </dl>
     </div>
     <div class="card">
-      <h3>Roadmap &amp; standards</h3><ul class="twocol"><li>Golden vectors + a portable <span class="mono">verify_vectors</span> script.</li><li>Lean commit/module manifest pinned to each evidence release.</li><li>Extend the finite FaydaPilot model to the full failure-code table.</li><li>Multilingual (EN / Amharic / Oromo / Tigrinya) counter content packs.</li><li>Verifier latency benchmark p50/p95/max on declared hardware.</li><li>Real Fayda sandbox / eSignet / VeriFayda integration in immersion.</li><li>C01 case-resolution and C02 onboarding-certificate services.</li><li>Partner onboarding connector + offline verifier SDK.</li></ul><p style="margin-top:10px">Built on open standards: DSSE PAE, Ed25519, canonical JSON, zero-PII receipts and offline-verifiable evidence kits.</p>
+      <h3>Roadmap &amp; standards</h3><ul class="twocol"><li><b>Delivered:</b> 10 golden vectors + offline verify_vectors scripts (10/10 PASS).</li><li>Lean commit/module manifest pinned to each evidence release.</li><li>Extend the finite FaydaPilot model to the full failure-code table.</li><li>Multilingual (EN / Amharic / Oromo / Tigrinya) counter content packs.</li><li><b>Delivered:</b> real /verify p50/p95/max latency on declared hardware (benchmark_verify_latency.json).</li><li>Real Fayda sandbox / eSignet / VeriFayda integration in immersion.</li><li><b>Delivered locally:</b> C01 counter + C02 onboarding scenario service; real Fayda connector still open.</li><li>Partner onboarding connector + offline verifier SDK.</li></ul><p style="margin-top:10px">Built on open standards: DSSE PAE, Ed25519, canonical JSON, zero-PII receipts and offline-verifiable evidence kits.</p>
     </div>
   </div>
   <div class="note"><b>Source availability:</b> this page is an interactive, deterministic specification of the shared receipt rail. The production reference services, the formal Lean library and the signed proof-kit are part of the LedgerWell &times; FaydaVerse pilot delivery and are shared with partners under the programme. No real Fayda data or PII is used in this demonstration.</div>
@@ -430,7 +432,8 @@ python verifier/verify_bundle.py</pre>
   <h2>From this page to a running pilot in minutes</h2>
   <div class="grid3">
     <div class="card"><h3>1 · Host tests</h3><p>Python 3.10+, install two deps, run the suite.</p><pre class="cmd">pip install -r requirements.txt
-python test_pilot.py</pre></div>
+<span class="c"># 24 tests (python test_pilot.py = 2-test smoke)</span>
+python -m unittest discover -p "test_*.py"</pre></div>
     <div class="card"><h3>2 · Containers</h3><p>Internal network, no host ports, Postgres included.</p><pre class="cmd">docker compose -f deploy/docker-compose.pilot.yml `
   up -d --build</pre></div>
     <div class="card"><h3>3 · Evidence kits</h3><p>Re-run the sealed workflows and verify offline.</p><pre class="cmd">python run_track.py
@@ -458,7 +461,7 @@ function fp(str){let h1=0x811c9dc5,h2=0x1e35a7bd;for(let i=0;i<str.length;i++){c
 function nowZ(){return new Date().toISOString().replace(/\.\d{3}Z$/,"Z");}
 function receipt(kind,fields){const body=Object.assign({receiptType:kind,synthetic:true,issuedAt:nowZ(),policy:"pilot-synthetic/v1"},fields);
   const canon=JSON.stringify(body,Object.keys(body).sort());return {body,id:fp(canon),canon};}
-function show(el,ok,code,title,rows){el.hidden=false;el.className="verdict "+(ok?"good":"bad");
+function show(el,state,code,title,rows){el.hidden=false;el.className="verdict "+state;
   el.innerHTML='<div class="code">'+code+'</div><div style="font-size:13px;margin-top:3px">'+title+'</div>'+
    '<div class="receipt"><span class="k">receipt_id</span> '+rows.id+'<br><span class="k">sha256(demo canonical)</span> '+rows.hash+'<br>'+rows.extra+'</div>';}
 
@@ -474,9 +477,9 @@ document.getElementById("c01-run").addEventListener("click",()=>{
   const caseId="CASE-"+fp(cls+lang+Date.now()).slice(0,10).toUpperCase();
   const r=receipt("counter-case-resolution/v1",{caseId,failureClass:cls,language:lang,resolutionRoute:route,
     recheckPassed:recheck,status:recheck?"CLOSED-RESOLVED":"OPEN-RECHECK-REQUIRED"});
-  show(document.getElementById("c01-out"),recheck,
+  show(document.getElementById("c01-out"),recheck?"good":"warn",
     recheck?"FA-CASE-RESOLVED-001":"FA-CASE-OPEN-002",
-    recheck?"Case closed with successful re-check; resolution receipt issued.":"Case routed; receipt records an open re-check (fail-closed).",
+    recheck?"Case closed with successful re-check; terminal receipt (HTTP 200, accepted=true, terminal=true).":"Non-terminal receipt issued (HTTP 200, accepted=true, terminal=false): open — re-check or correction required.",
     {id:r.id,hash:r.id,extra:'<span class="k">case</span> '+caseId+' · <span class="k">lang</span> '+lang+' · <span class="k">route</span> '+route});
 });
 
@@ -502,9 +505,9 @@ document.getElementById("c02-run").addEventListener("click",()=>{
   const {n,pct,days}=c02refresh(); const complete=n===STAGES.length;
   const r=receipt("onboarding-certification/v1",{stagesComplete:n,stagesTotal:STAGES.length,
     percent:pct,elapsedDays:Number(days),baselineDays:14,status:complete?"CERTIFIED-GO-LIVE":"IN-PROGRESS"});
-  show(document.getElementById("c02-out"),complete,
-    complete?"FA-ONBOARD-CERTIFIED-001":"FA-ONBOARD-INCOMPLETE-002",
-    complete?"All gates passed; reusable connector certified for go-live.":"Certification withheld: complete every stage gate first.",
+  show(document.getElementById("c02-out"),complete?"good":"warn",
+    complete?"FA-ONBOARD-CERTIFIED-001":"FA-ONBOARD-IN-PROGRESS-002",
+    complete?"All six gates passed; terminal receipt (HTTP 200, accepted=true, terminal=true).":"Non-terminal receipt issued (HTTP 200, accepted=true, terminal=false): onboarding in progress (certification not yet issued).",
     {id:r.id,hash:r.id,extra:'<span class="k">stages</span> '+n+"/"+STAGES.length+' · <span class="k">elapsed</span> '+days+"d vs 14d baseline"});
 });
 
@@ -537,7 +540,7 @@ function decide(f){
 function c03run(){const f={};sw.querySelectorAll("input").forEach(i=>f[i.dataset.k]=i.checked);
   const [code,ok,title]=decide(f);
   const r=receipt("credit-result/v1",{decisionCode:code,creditTier:50,policyVersion:"pilot-synthetic/v1"});
-  show(document.getElementById("c03-out"),ok,code,title,
+  show(document.getElementById("c03-out"),ok?"good":"bad",code,title,
     {id:r.id,hash:r.id,extra:'<span class="k">tier</span> 50 · <span class="k">zero-PII fields only</span> · holder/nonce/repayment never stored'});}
 document.getElementById("c03-run").addEventListener("click",c03run); c03run();
 </script>

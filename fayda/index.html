@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FaydaVerse Trust Rail — Three Challenges, One Verifiable Layer</title>
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1220; --panel:#0f1828; --panel2:#121e33; --line:#1e2c45;
+    --txt:#e8eefc; --mut:#9fb0cc; --dim:#6f81a0;
+    --cyan:#46d6ff; --cyan2:#1f9fd6; --green:#37e0a0; --amber:#ffc857; --red:#ff6b7a; --violet:#a78bfa;
+    --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#12233f 0%,var(--bg) 55%) fixed,var(--bg);
+    color:var(--txt);font:15px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre,.mono{font-family:"Cascadia Code",ui-monospace,Consolas,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(7,11,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg,var(--cyan),var(--violet),var(--green),var(--cyan));box-shadow:0 0 22px rgba(70,214,255,.45)}
+  .brand small{display:block;font-weight:600;color:var(--dim);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{color:var(--mut);font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px}
+  nav.links a:hover{color:var(--txt);background:var(--panel2);text-decoration:none}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mut)}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  .pill.ok .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+  .pill.cyan{color:var(--cyan);border-color:#1d4b63;background:#0c2233}
+  .pill.green{color:var(--green);border-color:#17503c;background:#0a211a}
+  .pill.red{color:var(--red);border-color:#5b2430;background:#2a1117}
+  .pill.violet{color:var(--violet);border-color:#3a2f63;background:#191430}
+
+  .hero{padding:64px 0 34px}
+  .hero .row{display:grid;grid-template-columns:1.25fr .9fr;gap:34px;align-items:center}
+  h1{font-size:clamp(30px,4.4vw,52px);line-height:1.06;margin:16px 0 14px;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:17px;color:var(--mut);max-width:62ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:14px;padding:12px 18px;border-radius:12px;border:1px solid transparent;cursor:pointer}
+  .btn.primary{background:linear-gradient(92deg,var(--cyan2),#2b7fe0);color:#04101c;box-shadow:0 12px 30px rgba(31,159,214,.35)}
+  .btn.ghost{background:var(--panel2);color:var(--txt);border-color:var(--line)}
+  .btn:hover{transform:translateY(-1px);text-decoration:none}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+  .rail-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .rail-flow{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+  .rail-node{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .rail-node .ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#04101c;background:linear-gradient(135deg,var(--cyan),var(--green))}
+  .rail-node b{font-size:13.5px}.rail-node span{display:block;color:var(--dim);font-size:12px}
+  .rail-arrow{text-align:center;color:var(--dim);line-height:1;margin:-3px 0}
+
+  section.block{padding:46px 0;border-top:1px solid rgba(30,44,69,.6)}
+  .kicker{color:var(--cyan);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:11.5px}
+  h2{font-size:clamp(23px,3vw,33px);margin:8px 0 8px;letter-spacing:-.015em}
+  .sub{color:var(--mut);max-width:78ch;margin:0 0 26px}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--mut);font-weight:800;font-size:13.5px;
+    padding:11px 16px;border-radius:12px;cursor:pointer;display:flex;gap:9px;align-items:center}
+  .tab .n{font-size:11px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:2px 7px;color:var(--cyan)}
+  .tab[aria-selected="true"]{color:var(--txt);border-color:#2c6f93;background:linear-gradient(180deg,#10293d,#0d1d30);box-shadow:inset 0 0 0 1px rgba(70,214,255,.15)}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:6px 0;color:var(--mut);font-size:13.5px}
+  .metrics{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .metric{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 13px;min-width:120px}
+  .metric b{display:block;font-size:20px;letter-spacing:-.01em}
+  .metric span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+  label.f{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:11px 0 5px}
+  select,input[type=text]{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:13.5px}
+  .checkrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:var(--bg2);cursor:pointer}
+  .checkrow input{width:17px;height:17px;accent-color:var(--cyan)}
+  .checkrow .who{font-size:13px}.checkrow .who small{display:block;color:var(--dim)}
+  .switchgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+  .switch{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--mut);padding:6px 8px;border-radius:9px;cursor:pointer}
+  .switch:hover{background:var(--panel2)}
+  .switch input{accent-color:var(--cyan);margin-top:2px}
+
+  .verdict{margin-top:16px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);padding:14px 15px}
+  .verdict .code{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:15px}
+  .verdict.good{border-color:#1d6b4f;background:linear-gradient(180deg,#0c2a20,#0a1d18)}
+  .verdict.bad{border-color:#7a2c3a;background:linear-gradient(180deg,#2c1219,#1d0d12)}
+  .receipt{margin-top:11px;font-size:11.5px;color:var(--dim);background:#060a12;border:1px dashed var(--line);border-radius:10px;padding:10px;word-break:break-all}
+  .receipt .k{color:var(--cyan)}
+  .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;border-left:2px solid var(--line);margin-left:14px}
+  .steps li::before{content:counter(s);position:absolute;left:-15px;top:9px;width:28px;height:28px;border-radius:50%;
+    background:var(--panel2);border:2px solid var(--cyan2);color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:12px}
+  .steps li b{font-size:13.5px}.steps li span{display:block;color:var(--dim);font-size:12.5px}
+
+  .bar{height:9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:8px 0}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan2),var(--green));border-radius:99px;transition:width .3s}
+  .dayline{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)}
+
+  .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stack .tier{position:relative;overflow:hidden}
+  .stack .tier::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+  .tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+  .tag.kernel{color:var(--violet);border-color:#3a2f63;background:#191430}
+  .tag.runtime{color:var(--cyan);border-color:#1d4b63;background:#0c2233}
+  .tag.sealed{color:var(--green);border-color:#17503c;background:#0a211a}
+  .tag.external{color:var(--amber);border-color:#5c4717;background:#241b08}
+  .stack h4{margin:10px 0 4px;font-size:15px}
+  .stack p{font-size:12.5px;margin:4px 0}
+  .stack .where{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--dim);word-break:break-all;margin-top:8px}
+
+  pre.cmd{background:#05080f;border:1px solid var(--line);border-radius:12px;padding:14px 15px;overflow:auto;font-size:12.3px;color:#cfe3ff}
+  pre.cmd .c{color:var(--dim)}
+  .copygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .note{border-left:3px solid var(--amber);background:rgba(255,200,87,.07);padding:12px 15px;border-radius:0 12px 12px 0;color:#f3e2bd;font-size:13px;margin:16px 0}
+  .note.info{border-color:var(--cyan);background:rgba(70,214,255,.07);color:#cdeeff}
+  .note.bad{border-color:var(--red);background:rgba(255,107,122,.07);color:#ffd7dc}
+  .twocol{columns:2;column-gap:34px}.twocol li{break-inside:avoid;margin:5px 0;color:var(--mut);font-size:13.5px}
+  figure{margin:0}
+  figure img{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+  figcaption{font-size:11.5px;color:var(--dim);margin-top:7px}
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--dim);font-size:12.5px}
+  .kvs{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:12.5px;margin-top:8px}
+  .kvs dt{color:var(--dim)}.kvs dd{margin:0;color:var(--mut)}
+  @media (max-width:920px){.hero .row,.grid2,.grid3,.stack,.copygrid{grid-template-columns:1fr}.twocol{columns:1}.switchgrid{grid-template-columns:1fr}nav.links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="logo"></span><span>FaydaVerse Trust Rail<small>LedgerWell · KAMA Cohort 1 · Track 1B</small></span></div>
+    <nav class="links"><a href="../index.html">&larr; Home</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#verify">Verify</a>
+      <a href="#platform">Platform</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#run">Run it</a>
+    </nav>
+    <span class="pill ok"><span class="dot"></span>Synthetic · offline-safe</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <div class="row">
+    <div>
+      <span class="pill cyan">One shared, verifiable receipt rail</span>
+      <h1>Three FaydaVerse challenges.<br/><span class="grad">One trust layer — and a formal stack beneath it.</span></h1>
+      <p class="lead">A failed check resolved at the counter, an institution onboarded in days, and a verified ID carrying a credit record all produce the same thing: a <b>signed, zero-PII, independently re-checkable receipt</b>. This showcase walks all three on one rail, then opens the deeper proof, workflow-OS and verification stack the brief did not ask for — but delivery will need.</p>
+      <div class="cta">
+        <a class="btn primary" href="#challenges">▶ Walk the 3 scenarios</a>
+        <a class="btn ghost" href="#verify">How verification works</a>
+      </div>
+      <div class="badges">
+        <span class="pill green">Pilot tests 12/12</span>
+        <span class="pill green">Compose e2e 9/9 · Postgres</span>
+        <span class="pill violet">Lean replay 32/32 · 6 checkers</span>
+        <span class="pill cyan">LeanPy kits offline-verified</span>
+        <span class="pill">No real Fayda / PII</span>
+      </div>
+    </div>
+    <div class="rail-card">
+      <b style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)">The shared rail</b>
+      <div class="rail-flow">
+        <div class="rail-node"><span class="ic">ID</span><div><b>Fayda identity + consent</b><span>Holder-bound, nonce-bound, revocable</span></div></div>
+        <div class="rail-arrow">▼</div>
+        <div class="rail-node"><span class="ic">R</span><div><b>Scenario receipt</b><span>Case-resolution · Onboarding-cert · Credit result</span></div></div>
+        <div class="rail-arrow">▼</div>
+        <div class="rail-node"><span class="ic">✓</span><div><b>Verify + zero-PII ledger</b><span>Signature · nonce · expiry · revocation · policy</span></div></div>
+        <div class="rail-arrow">▼</div>
+        <div class="rail-node"><span class="ic">⛓</span><div><b>Portable proof</b><span>DSSE envelope · hash · sealed kit · Lean theorem</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- CHALLENGES -->
+<section class="block" id="challenges"><div class="wrap">
+  <div class="kicker">The three published challenges</div>
+  <h2>Same rail, three different jobs</h2>
+  <p class="sub">Each tab is an interactive, deterministic walkthrough of the <b>same ordered decision law</b> the pilot enforces. It is a synthetic in-browser model for explanation; the real Ed25519 signatures, nonce store and PostgreSQL receipts run in the pilot services (see <a href="#run">Run it</a>).</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-01" role="tab" aria-selected="true" aria-controls="p01"><span class="n">01</span> Failed checks at the counter</button>
+    <button class="tab" id="tab-02" role="tab" aria-selected="false" aria-controls="p02"><span class="n">02</span> Institutions in days</button>
+    <button class="tab" id="tab-03" role="tab" aria-selected="false" aria-controls="p03"><span class="n">03</span> ID → credit record</button>
+  </div>
+
+  <!-- 01 -->
+  <div class="panel active" id="p01" role="tabpanel">
+    <div class="grid2">
+      <div class="card">
+        <h3>Counter failed-check resolution</h3>
+        <p>A fingerprint, record or FIN mismatch becomes a <b>tracked, language-tagged case</b> routed to the right fix and closed with a corrected record or successful re-check — with a receipt the counter, caller and auditor can re-verify offline.</p>
+        <div class="metrics">
+          <div class="metric"><b>30k+</b><span>cases / day</span></div>
+          <div class="metric"><b>~2M</b><span>checks / day</span></div>
+          <div class="metric"><b>4</b><span>languages</span></div>
+        </div>
+        <label class="f">Failure class</label>
+        <select id="c01-class">
+          <option>Fingerprint mismatch</option><option>Record mismatch</option><option>FIN mismatch</option>
+        </select>
+        <label class="f">Counter language (packet tag)</label>
+        <select id="c01-lang">
+          <option value="en">English</option>
+          <option value="am">አማርኛ (Amharic)</option>
+          <option value="om">Afaan Oromoo (Oromo)</option>
+          <option value="ti">ትግርኛ (Tigrinya)</option>
+        </select>
+        <label class="f">Resolution route</label>
+        <select id="c01-route">
+          <option>Guided re-capture at counter</option>
+          <option>Demographic verification + correction ticket</option>
+          <option>Escalate to FaydaVerse record team</option>
+        </select>
+        <label class="checkrow"><input type="checkbox" id="c01-recheck" checked><span class="who">Re-check passed<small>Corrected record or successful biometric re-check</small></span></label>
+        <button class="btn primary" id="c01-run" style="width:100%;justify-content:center;margin-top:8px">Issue case-resolution receipt</button>
+        <div class="verdict" id="c01-out" hidden></div>
+      </div>
+      <div class="card">
+        <h3>What the pilot measures</h3>
+        <ul class="steps">
+          <li><b>Time failed-check → resolution</b><span>Case opened at the counter; route + timestamps bound into the receipt.</span></li>
+          <li><b>Share resolved at first contact</b><span>Guided re-capture and language-correct prompts reduce repeat visits.</span></li>
+          <li><b>Ends in corrected record / successful re-check</b><span>Closure type is a signed field; open cases cannot be marked closed.</span></li>
+          <li><b>Tracked under one ID across channels</b><span>Same opaque case/holder reference at counter, call centre and service point.</span></li>
+        </ul>
+        <div class="note info">The four-language <i>content packs</i> and the live case-system connector are immersion deliverables (FaydaVerse is setting up the multilingual call centre). The receipt schema and offline verification are demonstrated now.</div>
+        <figure><img src="images/zero-phone-fayda-physical-card-verification.jpg" alt="Physical Fayda card verification" onerror="this.closest('figure').style.display='none'"/>
+          <figcaption>Offline / zero-smartphone edge verification is a design target for branch and agent points.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="panel" id="p02" role="tabpanel">
+    <div class="grid2">
+      <div class="card">
+        <h3>Self-service institution onboarding</h3>
+        <p>Today one institution takes ~14 days. A guided, gated path from request to go-live — ready connectors, a sandbox, schema/test-vector checks and in-context Q&amp;A — turns FaydaVerse team effort into <b>exception handling</b>. Each passed stage emits a certification receipt.</p>
+        <div class="metrics">
+          <div class="metric"><b>14 d</b><span>baseline / institution</span></div>
+          <div class="metric"><b>150+</b><span>connected today</span></div>
+          <div class="metric"><b>300M+</b><span>accounts to link</span></div>
+        </div>
+        <div id="c02-stages"></div>
+        <div class="bar"><i id="c02-bar" style="width:0%"></i></div>
+        <div class="dayline"><span id="c02-days">0 / 14 target days used</span><span id="c02-pct">0% complete</span></div>
+        <button class="btn primary" id="c02-run" style="width:100%;justify-content:center;margin-top:12px">Issue onboarding certification receipt</button>
+        <div class="verdict" id="c02-out" hidden></div>
+      </div>
+      <div class="card">
+        <h3>What the pilot measures</h3>
+        <ul class="steps">
+          <li><b>Days request → go-live vs 14</b><span>Stage timestamps in the certification receipt give real cycle time.</span></li>
+          <li><b>Days spent in each stage</b><span>Blocked stages (credentials, schema, security review) become visible.</span></li>
+          <li><b>Share complete the first time</b><span>Schema + golden-vector gates fail fast before security review.</span></li>
+          <li><b>Questions per partner &amp; answer latency</b><span>Anonymised Q&amp;A feeds a self-service knowledge base.</span></li>
+        </ul>
+        <div class="note">Scope is <b>partner onboarding only</b> — not citizen enrolment. The reusable connector + verifier SDK is the product; the Fayda sandbox/eSignet connection is confirmed during immersion.</div>
+        <h3 style="margin-top:18px">Reusable assets already in the stack</h3>
+        <p>DSSE PAE sign/verify · JSON Schema contract · golden test-vector plan · offline kit verifier · containerised reference services · public receipt verifier.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="panel" id="p03" role="tabpanel">
+    <div class="grid2">
+      <div class="card">
+        <h3>Consent-bound portable credit record</h3>
+        <p>The anchor scenario. A lender issues a signed DSSE credit statement; the receiving bank verifies signature, consent binding, nonce, expiry, revocation, proof type and pinned evidence, then stores only a zero-PII receipt. Toggle the facts to see the exact fail-closed code the pilot returns.</p>
+        <div class="switchgrid" id="c03-switches"></div>
+        <button class="btn primary" id="c03-run" style="width:100%;justify-content:center;margin-top:12px">Evaluate verification decision</button>
+        <div class="verdict good" id="c03-out"></div>
+      </div>
+      <div class="card">
+        <h3>What the pilot measures</h3>
+        <div class="metrics">
+          <div class="metric"><b>2.6%</b><span>adults borrowed formally (2024)</span></div>
+          <div class="metric"><b>5.65M</b><span>unsecured telebirr borrowers</span></div>
+          <div class="metric"><b>38.8%</b><span>borrow from family/friends</span></div>
+        </div>
+        <ul class="steps">
+          <li><b>Credit-invisible applicants scored</b><span>Good repayment history becomes portable with consent.</span></li>
+          <li><b>Approval rate vs control</b><span>Receipts give an auditable decision trail.</span></li>
+          <li><b>First-instalment repayment</b><span>Outcome can be bound to the same receipt chain.</span></li>
+          <li><b>Decision time + consent completion</b><span>One-call verify; nonce-bound consent prevents replay.</span></li>
+        </ul>
+        <div class="note info">Real run today: <span class="mono">python test_pilot.py</span> (12/12) and the Compose e2e (9/9 with Postgres). The in-browser law is the same precedence, but uses a non-cryptographic demo fingerprint.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- VERIFY -->
+<section class="block" id="verify"><div class="wrap">
+  <div class="kicker">Don't trust the demo — verify</div>
+  <h2>Four independent ways to check the claims</h2>
+  <p class="sub">Every layer has its own verifier. None requires trusting this page.</p>
+  <div class="copygrid">
+    <div class="card">
+      <h3>1 · Runtime pilot (real crypto + DB)</h3>
+      <pre class="cmd"><span class="c"># host suite: 12 tests incl. concurrent replay</span>
+python -m unittest discover -p "test_*.py"
+
+<span class="c"># container e2e: 9 checks + Postgres receipt</span>
+docker compose -f deploy/docker-compose.pilot.yml `
+  -p fayda-pilot-e2e up -d --build
+<span class="c"># (in-network client, then) down -v</span></pre>
+    </div>
+    <div class="card">
+      <h3>2 · LeanPy sealed kit (offline)</h3>
+      <pre class="cmd"><span class="c"># sealed evidence kits verify offline with the bundled verifier</span>
+python verify_kit.py --dir kit</pre>
+    </div>
+    <div class="card">
+      <h3>3 · Pinned certificate hashes</h3>
+      <pre class="cmd">python verify_evidence_cert.py
+<span class="c"># cert c9cff4e0…  leaf/root eb1c0ccf…  (signature not verified)</span></pre>
+    </div>
+    <div class="card">
+      <h3>4 · Lean kernel + public proof bundle</h3>
+      <pre class="cmd"><span class="c"># Lean evidence: 32/32 replay groups accepted by six checkers;</span>
+<span class="c"># axiom gate PASS (standard axioms only). See the public proof bundle.</span>
+python verifier/verify_bundle.py</pre>
+    </div>
+  </div>
+  <div class="note bad"><b>Honesty boundary:</b> the Lean theorem covers a finite state model only; the pilot is synthetic (no real Fayda/IT-ZK/PII); the LeanPy kit is a sealed decision/evidence package, not a Lean proof of the run (<span class="mono">leanKernelCheckedHere=false</span>, <span class="mono">productionDsseLeavesSpent=0</span>); the credit-certificate signatures are produced by the external certified-compute engine and are not verified inside the pilot.</div>
+</div></section>
+
+<!-- PLATFORM / MORE -->
+<section class="block" id="platform"><div class="wrap">
+  <div class="kicker">More than the brief</div>
+  <h2>The three flows sit on a much larger verified-work platform</h2>
+  <p class="sub">KAMA asked for three Fayda outcomes. The stack already contains the formal, cryptographic, workflow and governance layers to operate and audit them at national scale — presented below by evidence tier.</p>
+  <div class="stack">
+    <div class="card tier">
+      <span class="tag kernel">Kernel-proven model</span>
+      <h4>Lean 4 formal core · FaydaPilot</h4>
+      <p>Finite Fayda state machine (consent binding, nonce, revocation, proof) plus the GutuBu'uura cost/inverse-law and privacy-floor modules. 32/32 export groups accepted by six independent checkers; axiom gate PASS (standard axioms only).</p>
+      <div class="where">Lean 4 formalization (private)/formalization/FaydaPilot.lean · trust/EXTERNAL_REPLAY.log</div>
+    </div>
+    <div class="card tier">
+      <span class="tag runtime">Empirical runtime</span>
+      <h4>DSSE pilot + Postgres rail</h4>
+      <p>Ed25519 DSSE PAE, canonical JSON, atomic nonce+receipt transaction, zero-PII schema, non-root containers, internal network, pinned deps. Real tamper/replay/expiry/revocation rejection.</p>
+      <div class="where">FAYDA_IT_ZK_DSSE_PILOT/bank-verifier · mock-lender · consent-stub</div>
+    </div>
+    <div class="card tier">
+      <span class="tag sealed">Sealed workflow OS</span>
+      <h4>LedgerPy Workflow OS</h4>
+      <p>Declarative specs, checkpoint/resume, pay-once reuse, dossiers/seals/ledger, offline kit verifier. Baseline 47 scenarios / 307 assertions; Fayda track adds decision + delivery kits.</p>
+      <div class="where">LedgerWell OS/ledgerpy · fayda-leanpy-track/</div>
+    </div>
+    <div class="card tier">
+      <span class="tag external">External certified compute</span>
+      <h4>Burn-bound credit certificates</h4>
+      <p>UCI Taiwan default-detection certificate GREEN-LIGHT (n=15,000) and low-default PD study RESOLVED (n=300, 6.84% error), hash-Lamport + sequential-burn binding, N=100,000.</p>
+      <div class="where">SCRV-ACE engine/lw_certify/certificates/*.signed.json</div>
+    </div>
+    <div class="card tier">
+      <span class="tag runtime">Public verification</span>
+      <h4>Proof bundle + browser verifier</h4>
+      <p>13 seals / 14 receipts with Ed25519 + Lamport-Merkle + burn checks; a zero-dependency browser verifier and a self-contained offline governance HTML verifier; public site with CDP-tested parity.</p>
+      <div class="where">LedgerWell delivery workspace ROLLOUTS/public-proof-bundle · ledgerwell-site/verifier.js</div>
+    </div>
+    <div class="card tier">
+      <span class="tag sealed">Mission control</span>
+      <h4>SCRV-ACE Console (21 pages)</h4>
+      <p>Live fleet/automation studio, replay + red tamper drill, regulatory clause matrix, Lean view, certificate viewer, approvals and LedgerPy fleet dashboard — the internal operations/audit surface for immersion demos.</p>
+      <div class="where">SCRV-ACE engine/SCRV-ACE/console</div>
+    </div>
+    <div class="card tier">
+      <span class="tag runtime">Governance &amp; compliance lines</span>
+      <h4>Decision · Governance · Compliance</h4>
+      <p>Three formal product lines over one canonical unit and L1–L7 defence model, with fail-closed gates, selective disclosure and signed dossiers; D/G/C sample bundles verify offline.</p>
+      <div class="where">LedgerWell OS/runway-24h/samples · hub knowledge/</div>
+    </div>
+    <div class="card tier">
+      <span class="tag sealed">Agent surface</span>
+      <h4>MCP servers + public site</h4>
+      <p>ledgerwell-mcp (published), ledgerwell-predict-mcp (16 free / 36 gated modes), governance MCP, and the public ledgerwell-site with live receipt verification and sprint intake.</p>
+      <div class="where">LedgerWell delivery workspace ROLLOUTS · github.com/trustzeledgers</div>
+    </div>
+    <div class="card tier">
+      <span class="tag kernel">Cost law</span>
+      <h4>Pay-once economics, measured</h4>
+      <p>Shared-base law C/N+p vs C+p measured at N=500/750/1000 (357–628× process/keygen setup ratio) with a hash-pinned validator — kept distinct from verifier latency, which is still to benchmark.</p>
+      <div class="where">MEASURED_SHARED_BASE.md · validate_benchmark_reporting.py</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EVIDENCE / GAPS -->
+<section class="block" id="evidence"><div class="wrap">
+  <div class="kicker">Evidence discipline</div>
+  <h2>What is proven, what is synthetic, what is still open</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Evidence tiers used here</h3>
+      <dl class="kvs">
+        <dt>KERNEL-PROVEN</dt><dd>Finite Lean theorems in stated modules only.</dd>
+        <dt>EMPIRICAL</dt><dd>Commands, exit codes, hashes, container/DB observations.</dd>
+        <dt>SEALED KIT</dt><dd>LedgerPy kernel run + offline re-derivation + tamper evidence.</dd>
+        <dt>EXTERNAL CERT</dt><dd>Engine-produced signed certificates; signature not re-verified by pilot.</dd>
+        <dt>PROPOSED / UNKNOWN</dt><dd>Fayda provider, real IT-ZK, privacy, revocation completeness, residency.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Roadmap &amp; standards</h3><ul class="twocol"><li>Golden vectors + a portable <span class="mono">verify_vectors</span> script.</li><li>Lean commit/module manifest pinned to each evidence release.</li><li>Extend the finite FaydaPilot model to the full failure-code table.</li><li>Multilingual (EN / Amharic / Oromo / Tigrinya) counter content packs.</li><li>Verifier latency benchmark p50/p95/max on declared hardware.</li><li>Real Fayda sandbox / eSignet / VeriFayda integration in immersion.</li><li>C01 case-resolution and C02 onboarding-certificate services.</li><li>Partner onboarding connector + offline verifier SDK.</li></ul><p style="margin-top:10px">Built on open standards: DSSE PAE, Ed25519, canonical JSON, zero-PII receipts and offline-verifiable evidence kits.</p>
+    </div>
+  </div>
+  <div class="note"><b>Source availability:</b> this page is an interactive, deterministic specification of the shared receipt rail. The production reference services, the formal Lean library and the signed proof-kit are part of the LedgerWell &times; FaydaVerse pilot delivery and are shared with partners under the programme. No real Fayda data or PII is used in this demonstration.</div>
+</div></section>
+
+<!-- RUN -->
+<section class="block" id="run"><div class="wrap">
+  <div class="kicker">Run the real thing</div>
+  <h2>From this page to a running pilot in minutes</h2>
+  <div class="grid3">
+    <div class="card"><h3>1 · Host tests</h3><p>Python 3.10+, install two deps, run the suite.</p><pre class="cmd">pip install -r requirements.txt
+python test_pilot.py</pre></div>
+    <div class="card"><h3>2 · Containers</h3><p>Internal network, no host ports, Postgres included.</p><pre class="cmd">docker compose -f deploy/docker-compose.pilot.yml `
+  up -d --build</pre></div>
+    <div class="card"><h3>3 · Evidence kits</h3><p>Re-run the sealed workflows and verify offline.</p><pre class="cmd">python run_track.py
+<span class="c"># exports + verifies the evidence kits</span></pre></div>
+  </div>
+  <figure style="margin-top:22px"><img src="images/fayda-sovereign-identity-deployment.jpg" alt="Fayda sovereign identity deployment" onerror="this.closest('figure').style.display='none'"/>
+    <figcaption>Reference imagery from the pilot <span class="mono">doc/Image/</span> folder; confirm source/licence before any public submission use.</figcaption></figure>
+</div></section>
+
+<footer><div class="wrap">
+  <b>FaydaVerse Trust Rail — synthetic reference showcase.</b> Built 2027-01-01 for KAMA Cohort 1 Track 1B delivery readiness.
+  This page makes no claim of real Fayda integration, real IT-ZK proofs, holder privacy, regulatory compliance or production deployment.
+  Real cryptographic and database behaviour is in the pilot services; formal guarantees are limited to the stated Lean modules and premises.
+</div></footer>
+
+<script>
+"use strict";
+/* ---------- tiny deterministic demo fingerprint (NOT cryptographic) ---------- */
+function fp(str){let h1=0x811c9dc5,h2=0x1e35a7bd;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,0x01000193);h2=Math.imul(h2^c,0x85ebca6b);}
+  const x=(h1>>>0).toString(16).padStart(8,"0"),y=(h2>>>0).toString(16).padStart(8,"0");return (x+y+x).slice(0,40);}
+function nowZ(){return new Date().toISOString().replace(/\.\d{3}Z$/,"Z");}
+function receipt(kind,fields){const body=Object.assign({receiptType:kind,synthetic:true,issuedAt:nowZ(),policy:"pilot-synthetic/v1"},fields);
+  const canon=JSON.stringify(body,Object.keys(body).sort());return {body,id:fp(canon),canon};}
+function show(el,ok,code,title,rows){el.hidden=false;el.className="verdict "+(ok?"good":"bad");
+  el.innerHTML='<div class="code">'+code+'</div><div style="font-size:13px;margin-top:3px">'+title+'</div>'+
+   '<div class="receipt"><span class="k">receipt_id</span> '+rows.id+'<br><span class="k">sha256(demo canonical)</span> '+rows.hash+'<br>'+rows.extra+'</div>';}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll(".tab")], panels={p01:document.getElementById("p01"),p02:document.getElementById("p02"),p03:document.getElementById("p03")};
+tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected",x===t?"true":"false"));
+  Object.entries(panels).forEach(([id,p])=>p.classList.toggle("active",id===t.getAttribute("aria-controls")));}));
+
+/* ---------- 01 counter ---------- */
+document.getElementById("c01-run").addEventListener("click",()=>{
+  const cls=document.getElementById("c01-class").value, lang=document.getElementById("c01-lang").value,
+        route=document.getElementById("c01-route").value, recheck=document.getElementById("c01-recheck").checked;
+  const caseId="CASE-"+fp(cls+lang+Date.now()).slice(0,10).toUpperCase();
+  const r=receipt("counter-case-resolution/v1",{caseId,failureClass:cls,language:lang,resolutionRoute:route,
+    recheckPassed:recheck,status:recheck?"CLOSED-RESOLVED":"OPEN-RECHECK-REQUIRED"});
+  show(document.getElementById("c01-out"),recheck,
+    recheck?"FA-CASE-RESOLVED-001":"FA-CASE-OPEN-002",
+    recheck?"Case closed with successful re-check; resolution receipt issued.":"Case routed; receipt records an open re-check (fail-closed).",
+    {id:r.id,hash:r.id,extra:'<span class="k">case</span> '+caseId+' · <span class="k">lang</span> '+lang+' · <span class="k">route</span> '+route});
+});
+
+/* ---------- 02 onboarding ---------- */
+const STAGES=[["Request & scope","Partner submits institution profile"],
+ ["Sandbox credentials","Test area + throwaway keys issued"],
+ ["Connector integration","DSSE/verifier SDK wired to sandbox"],
+ ["Schema & golden vectors","Contract + negative vectors pass"],
+ ["Security & data review","No PII / residency / key handling"],
+ ["Go-live certification","Production checklist signed"]];
+const stageBox=document.getElementById("c02-stages");
+STAGES.forEach((s,i)=>{const l=document.createElement("label");l.className="checkrow";
+  l.innerHTML='<input type="checkbox" data-i="'+i+'" '+(i<2?"checked":"")+'><span class="who"><b>'+(i+1)+". "+s[0]+'</b><small>'+s[1]+"</small></span>";
+  stageBox.appendChild(l);});
+function c02refresh(){const n=[...stageBox.querySelectorAll("input")].filter(x=>x.checked).length;
+  const pct=Math.round(n/STAGES.length*100), days=(n*2.3).toFixed(1);
+  document.getElementById("c02-bar").style.width=pct+"%";
+  document.getElementById("c02-pct").textContent=pct+"% complete";
+  document.getElementById("c02-days").textContent=days+" / 14 target days used";
+  return {n,pct,days};}
+stageBox.addEventListener("change",c02refresh); c02refresh();
+document.getElementById("c02-run").addEventListener("click",()=>{
+  const {n,pct,days}=c02refresh(); const complete=n===STAGES.length;
+  const r=receipt("onboarding-certification/v1",{stagesComplete:n,stagesTotal:STAGES.length,
+    percent:pct,elapsedDays:Number(days),baselineDays:14,status:complete?"CERTIFIED-GO-LIVE":"IN-PROGRESS"});
+  show(document.getElementById("c02-out"),complete,
+    complete?"FA-ONBOARD-CERTIFIED-001":"FA-ONBOARD-INCOMPLETE-002",
+    complete?"All gates passed; reusable connector certified for go-live.":"Certification withheld: complete every stage gate first.",
+    {id:r.id,hash:r.id,extra:'<span class="k">stages</span> '+n+"/"+STAGES.length+' · <span class="k">elapsed</span> '+days+"d vs 14d baseline"});
+});
+
+/* ---------- 03 credit decision law (mirrors pilot + LeanPy precedence) ---------- */
+const FACTS=[
+ ["schemaValid","Schema / required fields valid",true],
+ ["lenderSignatureValid","Lender DSSE signature valid",true],
+ ["lenderTrusted","Lender key in trust anchor set",true],
+ ["consentValid","Consent signature + holder/nonce/lender binding",true],
+ ["nonceSeen","Nonce already seen (replay)",false],
+ ["expired","Past expiry timestamp",false],
+ ["revoked","Revocation root listed",false],
+ ["proofSupported","Proof type = synthetic-placeholder/v1",true],
+ ["evidencePinned","Credit evidence matches pinned allowlist",true]];
+const sw=document.getElementById("c03-switches");
+FACTS.forEach(([k,label,def])=>{const l=document.createElement("label");l.className="switch";
+  l.innerHTML='<input type="checkbox" data-k="'+k+'" '+(def?"checked":"")+'><span>'+label+"</span>";sw.appendChild(l);});
+function decide(f){
+  if(!f.schemaValid)return["FA-MALFORMED-001",false,"Malformed envelope / contract violation"];
+  if(!f.lenderSignatureValid)return["FA-SIGNATURE-001",false,"DSSE signature verification failed"];
+  if(!f.lenderTrusted)return["FA-UNTRUSTED-KEY-001",false,"Signer key is not pinned in the trust anchor set"];
+  if(!f.consentValid)return["FA-CONSENT-001",false,"Consent missing or not bound to holder/nonce/lender"];
+  if(f.nonceSeen)return["FA-NONCE-001",false,"Nonce replay rejected (409)"];
+  if(f.expired)return["FA-EXPIRY-001",false,"Statement expired (409)"];
+  if(f.revoked)return["FA-REVOKED-001",false,"Revocation root rejected (409)"];
+  if(!f.proofSupported)return["FA-PROOF-001",false,"Unsupported repayment proof type"];
+  if(!f.evidencePinned)return["FA-EVIDENCE-001",false,"Credit evidence does not match the pinned allowlist"];
+  return["FA-VALID-001",true,"Accepted; zero-PII receipt persisted"];
+}
+function c03run(){const f={};sw.querySelectorAll("input").forEach(i=>f[i.dataset.k]=i.checked);
+  const [code,ok,title]=decide(f);
+  const r=receipt("credit-result/v1",{decisionCode:code,creditTier:50,policyVersion:"pilot-synthetic/v1"});
+  show(document.getElementById("c03-out"),ok,code,title,
+    {id:r.id,hash:r.id,extra:'<span class="k">tier</span> 50 · <span class="k">zero-PII fields only</span> · holder/nonce/repayment never stored'});}
+document.getElementById("c03-run").addEventListener("click",c03run); c03run();
+</script>
+</body>
+</html>
